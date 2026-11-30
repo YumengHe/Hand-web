@@ -13,8 +13,8 @@
   .fig { margin: 14px 0; }
   .fig img { display: block; width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); border-radius: 10px; }
   .fig figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
-  #train-tab td:last-child { min-width: 180px; }
-  .fig.narrow img { max-width: 640px; }
+  #train-tab td:last-child { min-width: 270px; }
+  .fig.narrow img { max-width: 480px; }
   .tag-inf { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-right: 4px; white-space: nowrap; }
   .fig svg { display: block; width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fffdf8; }
   td.pos { border-left: 5px solid #2f7d6b; font-weight: 600; }
@@ -26,6 +26,11 @@
   #reward-tab td.w { min-width: 180px; }
   .svgscroll { overflow-x: auto; max-width: 900px; }
   .svgscroll svg { min-width: 680px; }
+  .ori { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 20px; align-items: start; margin: 14px 0; }
+  .ori .vids { margin: 0; max-width: 640px; }
+  #ori-tab { min-width: 0; }
+  #ori-tab td:nth-child(n+2), #ori-tab th:nth-child(n+2) { text-align: center; white-space: normal; }
+  @media (max-width: 900px) { .ori { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -49,76 +54,81 @@
 
   <nav class="toc" aria-label="目录">
     <a href="#now">1. 现在做到哪</a>
-    <a href="#sticks">2. 筷子</a>
-    <a href="#method">3. 现在的做法</a>
-    <a href="#train">4. 训练记录</a>
-    <a href="#open">5. 没解决的</a>
-    <a href="#works">6. 文献：机器人和仿真工作</a>
-    <a href="#human">7. 文献：人手怎么握、难在哪</a>
-    <a href="#us">8. 对 Sharpa Wave 的推断（调研时）</a>
-    <a href="#skipped">9. 搜到但没收的</a>
+    <a href="#orient">2. 换手的朝向</a>
+    <a href="#sticks">3. 筷子</a>
+    <a href="#method">4. 现在的做法</a>
+    <a href="#train">5. 训练记录</a>
+    <a href="#open">6. 没解决的</a>
+    <a href="#works">7. 文献：机器人和仿真工作</a>
+    <a href="#human">8. 文献：人手怎么握、难在哪</a>
+    <a href="#us">9. 对 Sharpa Wave 的推断（调研时）</a>
+    <a href="#skipped">10. 搜到但没收的</a>
   </nav>
 
   <section id="now">
-    <h2>1. 现在做到哪（2026-11-29）</h2>
+    <h2>1. 现在做到哪（2026-11-30）</h2>
     <ul class="find">
-      <li><strong>仿真里老师模型能明确地开和关了。</strong>START 筷子，手心朝上，正常重力，随机化全开；目标每 3 秒在关（0）和开（30 mm）之间切，512 只手 × 60 秒：
-        <ul>
-          <li>筷尖间隙中位：开 30.5 mm，关 0.9 mm。1 秒内到位：开 98%、关 95%；到位用时中位 0.35 s / 0.25 s。</li>
-          <li>465 / 512 全程不掉。两根交叉 0% 的步，筷身（筷尖段以外）相碰约 1% 的步。</li>
-          <li>每次开合下筷筷尖动 1.2 mm，上筷筷尖动 29.7 mm。</li>
-        </ul>
-      </li>
-      <li><strong>口径：</strong>上面是在这个模型自己筛出来的 65 个握姿上测的，偏乐观。在全部 113 个开、关都做得到的握姿上：409 不掉，1 秒内到位 86% / 88%，筷身相碰 1.8% 的步。</li>
-      <li>只有老师（能看到筷子位姿），没有能上真手的学生模型；只在手心朝上评估过。</li>
+      <li><strong>只在手心朝上用：v8 最好。</strong>START 筷子，正常重力，随机化全开，目标每 3 秒在关（0）和开（30 mm）之间切，512 只手 × 60 秒：在它自己筛出的 65 个握姿上 465 只不掉，1 秒内到位开 98% / 关 95%，筷尖间隙中位开 30.5 / 关 0.9 mm；全部 113 个握姿上 409 只不掉、86% / 88%。每次开合下筷筷尖只动 1.2 mm，上筷 29.7 mm。</li>
+      <li><strong>要换手的朝向：v10b 是候选，但手心朝上退步了。</strong>各朝向大多能拿住、能张开，逆着重力“合上”还不够好；手心朝上比 v8 少 64 只不掉（第 2 节）。</li>
+      <li>只有老师（能看到筷子位姿），没有能上真手的学生模型。</li>
     </ul>
     <div class="vids">
-      <figure><video src="media/chop_v8_openclose_side.mp4" poster="media/chop_v8_openclose_side.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>侧面：</strong>每 2 秒切一次开 / 关。橙 = 下筷（不动），蓝 = 上筷（开合）。</figcaption></figure>
-      <figure><video src="media/chop_v8_openclose_tip.mp4" poster="media/chop_v8_openclose_tip.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>同一模型，从筷尖一端看：</strong>两根不交叉，关上时只有筷尖相碰。</figcaption></figure>
+      <figure><video src="media/chop_v8_openclose_side.mp4" poster="media/chop_v8_openclose_side.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>v8，侧面：</strong>每 2 秒切一次开 / 关。橙 = 下筷（不动），蓝 = 上筷（开合）。</figcaption></figure>
+      <figure><video src="media/chop_v8_openclose_tip.mp4" poster="media/chop_v8_openclose_tip.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>v8，从筷尖一端看：</strong>两根不交叉，关上时只有筷尖相碰。</figcaption></figure>
     </div>
 
     <h3 class="sub">下一步</h3>
     <ol class="find">
-      <li>训练时随机化手的朝向；新模型在其他朝向上测掉不掉（第 5 节）。</li>
+      <li>多朝向：训练时让手心朝上多出现一些，或让策略看到重力方向（部署时就要告诉它手朝哪）。都没试。</li>
       <li>训学生模型（只用关节角 + 指尖触觉），才能上真手。</li>
       <li>用 Franka 带着手从桌上把筷子拿起来（单独的子任务，排队中）。</li>
       <li>打印一对 START。第一次打印在第 3–4 层失败：防滑槽把第一层切成了几十个小块；已改设计。</li>
     </ol>
   </section>
 
-  <section id="sticks">
-    <h2>2. 筷子</h2>
-    <p>设计了 7 种，都是 240 mm 长，握持端粗、筷尖细。现在只用 START：握持段扁方 14×9 mm、带防滑横槽，筷尖平头 8×5 mm、带横纹。设计文件在 Hand 仓库 <code>prints/chopsticks/</code>。</p>
-    <figure class="fig narrow"><img src="media/chop_variants_iso.png" alt="7 种筷子并排的渲染图" loading="lazy"></figure>
-    <div class="tablewrap">
-      <table class="dense">
-        <thead><tr><th>名字</th><th>握持段截面</th><th>筷尖</th><th>打印估重</th><th>想验证什么</th></tr></thead>
-        <tbody>
-          <tr><td><strong>STD</strong> 标准中式</td><td>方 7×7，全长匀速收锥</td><td>圆 Ø4</td><td>5.8 g</td><td class="w">基准：这只手用普通筷子差在哪</td></tr>
-          <tr><td>SQ9</td><td>方 9×9</td><td>圆 Ø4</td><td>9.8 g</td><td class="w">粗细第 2 档（约日式粗筷）</td></tr>
-          <tr><td>SQ12</td><td>方 12×12</td><td>圆 Ø4</td><td>14.1 g</td><td class="w">粗细第 3 档（指尖宽的 83%）</td></tr>
-          <tr><td>SQ15</td><td>方 15×15</td><td>圆 Ø4</td><td>18.9 g</td><td class="w">粗细上限（和指尖一样宽）</td></tr>
-          <tr><td>RD9</td><td>圆 Ø9</td><td>圆 Ø4</td><td>8.3 g</td><td class="w">和 SQ9 只差形状：方截面防滚有多大用</td></tr>
-          <tr><td>FLAT</td><td>扁 14×6</td><td>扁 6×3</td><td>10.9 g</td><td class="w">宽面约等于指尖宽，指腹整面贴住、不滚</td></tr>
-          <tr><td><strong>START</strong> 入门款</td><td>扁方 14×9，带防滑横槽</td><td>平头 8×5，带横纹</td><td>14.1 g</td><td class="w">最好拿的起步款</td></tr>
-        </tbody>
-      </table>
+  <section id="orient">
+    <h2>2. 换手的朝向</h2>
+    <p>v8 只练过手心朝上。换了朝向多数还拿得住，但开合是靠重力帮忙：手心朝下时 512 只里只有 243 只不掉，1 秒内到位开 10% / 关 3%。v10b 训练时每局朝向随机（做法见第 4 节）：原来几乎不能开合的朝向，现在大部分能拿住、能张开，但逆着重力“合上”还不够好；手心朝上反而退步。两根交叉在任何模型、任何朝向下都是 0%。</p>
+    <div class="ori">
+      <div class="tablewrap">
+        <table class="dense" id="ori-tab">
+          <thead><tr><th>手的朝向</th><th>v8<br>只练过手心朝上</th><th>v10b<br>练过各种朝向</th></tr></thead>
+          <tbody>
+            <tr><td>手心朝上</td><td><strong>426</strong> / 88 / 92</td><td>362 / 79 / 97</td></tr>
+            <tr><td>手心朝下</td><td>243 / 10 / 3</td><td><strong>416</strong> / 93 / 56</td></tr>
+            <tr><td>拇指朝上</td><td>395 / 87 / 50</td><td><strong>403</strong> / 88 / 96</td></tr>
+            <tr><td>拇指朝下</td><td>325 / 34 / 10</td><td><strong>455</strong> / 95 / 90</td></tr>
+            <tr><td>指尖朝上</td><td>401 / 86 / 80</td><td>401 / 88 / 96</td></tr>
+            <tr><td>指尖朝下</td><td>320 / 11 / 3</td><td><strong>417</strong> / 94 / 67</td></tr>
+            <tr><td>筷尖朝正下</td><td>322 / 55 / 17</td><td><strong>397</strong> / 91 / 93</td></tr>
+            <tr><td>随机朝向</td><td>359 / 56 / 40</td><td><strong>405</strong> / 91 / 86</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="vids">
+        <figure><video src="media/chop_v10b_palm_down.mp4" poster="media/chop_v10b_palm_down.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>v10b，手心朝下。</strong>仿真里只换了重力方向，手没有真的转；画面已转成重力朝下（左上角红箭头）。</figcaption></figure>
+        <figure><video src="media/chop_v10b_tip_down.mp4" poster="media/chop_v10b_tip_down.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>v10b，筷尖朝正下。</strong>同一次录的 4 只里有 1 只在约 20 秒掉了，画面里只显示其中一只。只换了重力方向、手没真转；画面已转成重力朝下（红箭头）。</figcaption></figure>
+      </div>
     </div>
-    <p class="ref">尺寸单位 mm。估重按 PLA、3 圈墙 + 15% 填充算，误差约 ±20%。第一轮对 STD、SQ12、FLAT、START 做过全随机摆放的握姿搜索，成功率都只有 0.07–0.12%。手的食指指尖宽 14.4 mm；虎口 31–38 mm，比任何一种筷子都粗，没法像人那样用虎口托住下筷（推断）。</p>
+    <p class="ref">每格 = 60 秒不掉（共 512）/ 1 秒内到位 开 % / 关 %；加粗 = 不掉的更多。113 个握姿，512 只手 × 60 秒，目标 0 ↔ 30 mm 每 3 秒切一次，随机化全开。手心朝上一行 v8 是 426、第 1 节是 409：这张表用“换重力方向”的方式测，和原测法略有不同（同一模型、同一握姿）。在筛过的 65 个握姿上各朝向都更好（v10b 不掉 425–492）。v10b 掉的几乎都是下筷（靠掌心那根）；筷身相碰 v10b 在所有朝向都不到约 4% 的步，v8 手心朝下 59%。</p>
+  </section>
+
+  <section id="sticks">
+    <h2>3. 筷子</h2>
+    <p>设计了 7 种，都是 240 mm 长，握持端粗、筷尖细。现在只用 <strong>START</strong>：握持段扁方 14×9 mm、带防滑横槽，筷尖平头 8×5 mm、带横纹，打印估重 14.1 g。其余 6 种是对照，只在第一轮用过：STD（标准中式，方 7×7）、SQ9 / SQ12 / SQ15（方截面，三档粗细）、RD9（圆 Ø9，和 SQ9 比方截面防滚）、FLAT（扁 14×6，指腹整面贴住）。设计文件在 Hand 仓库 <code>prints/chopsticks/</code>。</p>
+    <figure class="fig narrow"><img src="media/chop_variants_iso.png" alt="7 种筷子并排的渲染图" loading="lazy"></figure>
+    <p class="ref">估重按 PLA、3 圈墙 + 15% 填充算，误差约 ±20%。第一轮对 STD、SQ12、FLAT、START 做过全随机摆放的握姿搜索，成功率都只有 0.07–0.12%。手的食指指尖宽 14.4 mm；虎口 31–38 mm，比任何一种筷子都粗，没法像人那样用虎口托住下筷（推断）。</p>
   </section>
 
   <section id="method">
-    <h2>3. 现在的做法</h2>
+    <h2>4. 现在的做法</h2>
     <ul class="find">
-      <li><strong>任务：</strong>手固定、掌心朝上（同转圆柱）；两根自由刚体筷子；策略每 50 ms 给 22 个关节的目标角，每步最多改 1/60 rad。目标只有关（0）和开（30 mm）两个值，每 1–3 秒切一次，四分之一的切换间隔是 0.4–1 秒的快切。间隙 = 两个筷尖中心的距离 − 筷尖厚度（START 5 mm）。</li>
+      <li><strong>任务：</strong>手固定，默认掌心朝上（同转圆柱）；两根自由刚体筷子；策略每 50 ms 给 22 个关节的目标角，每步最多改 1/60 rad（v4 是 1/24：开和关的关节角只差约 0.14 rad，一步的噪声就和整个开合一样大）。目标只有关（0）和开（30 mm）两个值，每 1–3 秒切一次，四分之一的切换间隔是 0.4–1 秒的快切。间隙 = 两个筷尖中心的距离 − 筷尖厚度（START 5 mm）。</li>
       <li><strong>筷子朝向（固定）：</strong>横跨手指，筷尖朝小指外侧、往掌面上方翘、略朝手腕（用户 2026-11-27 确认）；开局只在 ±3 mm / ±3° 内抖。握点离握持端 80 mm，宽面朝开合方向。</li>
-      <li><strong>握姿：</strong>上筷握点抬高，两根握点间距 21.5 mm（上一轮 19 mm），开局筷尖张开 30 mm、成 V 字。搜到 544 个握姿，其中开和关都做得到的 113 个用来训练；再按这个模型的成绩筛出 65 个。</li>
-      <li><strong>上一轮（v4）打不开、合不拢是握姿几何问题，不是奖励：</strong>两根在握持端贴在一起（握点处中心距 9.0 mm = 筷身厚度），筷尖就合不上；它的“张开”其实是横着剪开（三维间隙 28.6 mm，沿开合方向只有 7.2 mm）。<span class="tag-inf">推断</span>绕握点把筷尖张到 30 mm 时握持端会相互靠拢，握点间距小于约 19 mm 就先在握持端碰上。</li>
-      <li><strong>每步动作幅度 1/60 rad</strong>（上一轮 1/24）：开和关的关节角只差约 0.14 rad，原来一步的噪声就和整个开合一样大。</li>
-      <li><strong>不交叉的定义：</strong>沿筷身每 10 mm 取点量两根的距离；筷尖段 = 最后 15 mm，只有这段允许相碰。</li>
+      <li><strong>握姿：</strong>上筷握点抬高，两根握点间距 21.5 mm，开局筷尖张开 30 mm、成 V 字。搜到 544 个握姿，其中开和关都做得到的 113 个用来训练；再按 v8 的成绩筛出 65 个。v4 打不开、合不拢就是握姿的问题：两根在握持端贴在一起（中心距 9.0 mm = 筷身厚度），筷尖合不上；它的“张开”其实是横着剪开（三维间隙 28.6 mm，沿开合方向只有 7.2 mm）。</li>
+      <li><strong>手的朝向（v10 起）：</strong>每一局重力方向在整个球面上随机；手和相机不动，等价于把手转到那个朝向。策略看不到重力方向（输入和 v8 一样，部署时不用告诉它手朝哪）；奖励、握姿都没改。</li>
       <li><strong>失败：</strong>任一根重心离开局 &gt; 60 mm 或下降 &gt; 40 mm、间隙 &gt; 100 mm、下筷筷尖离开局 &gt; 50 mm、交叉（上筷任一处越到下筷另一侧，或横向夹角 &gt; 10°）；一局最长 20 秒。重力从 0.05 加到 10 m/s²，掉得少就加一档。</li>
     </ul>
-    <figure class="fig"><img src="media/chop_v4_canon_H2_render.jpg" alt="筷子的固定朝向：用户的筷子手型、上一轮的握姿、手张开" loading="lazy"><figcaption>筷子的固定朝向。橙色下筷（顶住不动），蓝色上筷（开合）。左：用户的“筷子”手型；中：上一轮的握姿之一（这一轮握点间距更大，见第 1 节视频）；右：手张开，只看筷子位置。</figcaption></figure>
 
     <h3 class="sub" id="reward">奖励</h3>
     <figure class="fig">
@@ -217,38 +227,41 @@
   </section>
 
   <section id="train">
-    <h2>4. 训练记录</h2>
-    <p>第一轮（v1–v3）筷子位置随机、大致顺着手指伸出，开合时两根一起动，不像在夹东西；第二轮（v4）固定朝向、要求下筷不动，但打不开、合不拢（原因见第 3 节）；第三轮（v5 起）换握姿、只练开 / 关两个状态。</p>
+    <h2>5. 训练记录</h2>
+    <p>第一轮（v1–v3）筷子位置随机、大致顺着手指伸出，开合时两根一起动，不像在夹东西；第二轮（v4）固定朝向、要求下筷不动，但打不开、合不拢（原因见第 4 节）；第三轮（v5 起）换握姿、只练开 / 关两个状态；v10 起加手的朝向随机。</p>
     <div class="tablewrap">
       <table class="dense" id="train-tab">
         <thead><tr><th>筷子</th><th>类型</th><th>版本</th><th>重力 m/s²</th><th>步数</th><th>局数</th><th>用时</th><th>末段回报</th><th>60 秒不掉<br>（共 512）</th><th>间隙中位 mm<br>开 / 关</th><th>1 秒内到位<br>开 / 关</th><th>每次开合<br>下筷筷尖移动</th><th>备注</th></tr></thead>
         <tbody>
           <tr><td>START</td><td>老师</td><td>v1</td><td>2.0</td><td>0.81 亿</td><td>523,665</td><td>44 分钟</td><td>326</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">没采用：重力课程门槛太严，重力一直停在 2.0</td></tr>
-          <tr><td>START</td><td>老师</td><td>v2</td><td>2.0</td><td>0.33 亿</td><td>1,774,057</td><td>18 分钟</td><td>最低 −66</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">没采用：从 v1 续训，每步回报变负，局长从约 220 步掉到 15–32 步（<span class="tag-inf">推断</span>早掉反而亏得少）</td></tr>
+          <tr><td>START</td><td>老师</td><td>v2</td><td>2.0</td><td>0.33 亿</td><td>1,774,057</td><td>18 分钟</td><td>最低 −66</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">没采用：从 v1 续训，每步回报变负，学会了早掉</td></tr>
           <tr><td>START</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>2.00 亿</td><td>703,737</td><td>101 分钟</td><td>499</td><td>303</td><td>29.9 / 15.1</td><td class="na">没测</td><td>20.4 mm</td><td class="w">第一轮：筷子朝向随机，两根一起动</td></tr>
           <tr><td>STD</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>288,830</td><td>35 分钟</td><td>453</td><td>294</td><td>没测 / 7.2</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3</td></tr>
-          <tr><td>SQ12</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>237,397</td><td>31 分钟</td><td>894</td><td>356</td><td>没测 / 1.4</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3；第一轮最好（间隙误差中位 0.40 mm）</td></tr>
+          <tr><td>SQ12</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>237,397</td><td>31 分钟</td><td>894</td><td>356</td><td>没测 / 1.4</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3；第一轮最好</td></tr>
           <tr><td>FLAT</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>299,240</td><td>38 分钟</td><td>452</td><td>267</td><td>没测 / 17.5</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3；第一轮最差</td></tr>
-          <tr><td>SQ12</td><td>学生</td><td>v3</td><td>9.81</td><td>1.00 亿</td><td>276,482</td><td>约 46 分钟</td><td>601</td><td>227</td><td>没测 / 7.1</td><td class="na">没测</td><td class="na">没测</td><td class="w">只有关节角 + 指尖触觉 + 目标，看不到筷子；间隙误差中位 4.48 mm，比老师差一个量级（第一轮握姿大多碰不到指尖触觉垫）</td></tr>
-          <tr><td>START</td><td>老师</td><td>v4</td><td>0.05 → 10.0</td><td>1.10 亿</td><td>381,535</td><td>56 分钟</td><td>约 950</td><td>453</td><td>27.6 / 10.3</td><td>0.3% / 0.1%</td><td>3.3 mm</td><td class="w">第二轮：固定朝向、下筷不动、连续目标 0–40 mm。没采用：打不开、合不拢，交叉 22% 的步、筷身相碰 90%</td></tr>
-          <tr><td>START</td><td>老师</td><td>v5</td><td>0.05（卡住）</td><td>0.21 亿（中止）</td><td>281,743</td><td>11 分钟</td><td>630</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">第三轮任务 + 旧握姿里筛的 60 个。失败：重力课程卡在 0.05</td></tr>
-          <tr><td>START</td><td>老师</td><td>v6</td><td>0.05 → 10.0</td><td>约 0.10 亿（中止）</td><td>225,229</td><td>8 分钟</td><td>约 510</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">换 113 个新握姿。失败：参考姿势奖励太宽，没信号</td></tr>
+          <tr><td>SQ12</td><td>学生</td><td>v3</td><td>9.81</td><td>1.00 亿</td><td>276,482</td><td>约 46 分钟</td><td>601</td><td>227</td><td>没测 / 7.1</td><td class="na">没测</td><td class="na">没测</td><td class="w">看不到筷子；间隙误差中位 4.48 mm，比老师差一个量级</td></tr>
+          <tr><td>START</td><td>老师</td><td>v4</td><td>0.05 → 10.0</td><td>1.10 亿</td><td>381,535</td><td>56 分钟</td><td>约 950</td><td>453</td><td>27.6 / 10.3</td><td>0.3% / 0.1%</td><td>3.3 mm</td><td class="w">第二轮：固定朝向。没采用：打不开、合不拢，筷身相碰 90% 的步</td></tr>
+          <tr><td>START</td><td>老师</td><td>v5</td><td>0.05（卡住）</td><td>0.21 亿（中止）</td><td>281,743</td><td>11 分钟</td><td>630</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">旧握姿里筛的 60 个。失败：重力卡在 0.05</td></tr>
+          <tr><td>START</td><td>老师</td><td>v6</td><td>0.05 → 10.0</td><td>约 0.10 亿（中止）</td><td>225,229</td><td>8 分钟</td><td>约 510</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">换 113 个新握姿。失败：参考奖励太宽</td></tr>
           <tr><td>START</td><td>老师</td><td>v7</td><td>0.05 → 1.75</td><td>0.21 亿（中止）</td><td>278,903</td><td>13 分钟</td><td>约 600</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">参考奖励收窄。失败：重力只到 1.75</td></tr>
-          <tr><td><strong>START</strong></td><td>老师</td><td><strong>v8</strong></td><td>0.05 → 10.0</td><td>1.10 亿</td><td>428,538</td><td>57 分钟</td><td>1398</td><td>409</td><td>30.3 / 1.3</td><td>86% / 88%</td><td>1.4 mm</td><td class="w"><strong>采用</strong>（第 1 节）。动作幅度 1/60，参考奖励改长尾。这一行是全部 113 个握姿上的成绩</td></tr>
-          <tr><td>START</td><td>老师</td><td>v9</td><td>0.05 → 10.0</td><td>0.05 亿（中止）</td><td class="na">—</td><td>3 分钟</td><td>24</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">接着 v8 训，下筷三项奖励加倍。失败：续训的 bug（已修）</td></tr>
-          <tr><td>START</td><td>老师</td><td>v9b</td><td>10.0</td><td>1.10 亿</td><td>322,825</td><td>57 分钟</td><td>1850</td><td>381</td><td>30.2 / 1.6</td><td>84% / 91%</td><td>2.3 mm</td><td class="w">同 v9，修复后。没采用：掉得比 v8 多；回报和 v8 不可比（奖励权重不同）</td></tr>
+          <tr><td><strong>START</strong></td><td>老师</td><td><strong>v8</strong></td><td>0.05 → 10.0</td><td>1.10 亿</td><td>428,538</td><td>57 分钟</td><td>1398</td><td>409</td><td>30.3 / 1.3</td><td>86% / 88%</td><td>1.4 mm</td><td class="w"><strong>采用</strong>（手心朝上）。动作幅度 1/60，参考奖励改长尾</td></tr>
+          <tr><td>START</td><td>老师</td><td>v9</td><td>0.05 → 10.0</td><td>0.05 亿（中止）</td><td class="na">—</td><td>3 分钟</td><td>24</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">接着 v8 训，下筷奖励加倍。失败：续训 bug</td></tr>
+          <tr><td>START</td><td>老师</td><td>v9b</td><td>10.0</td><td>1.10 亿</td><td>322,825</td><td>57 分钟</td><td>1850</td><td>381</td><td>30.2 / 1.6</td><td>84% / 91%</td><td>2.3 mm</td><td class="w">同 v9，修复后。没采用：掉得比 v8 多</td></tr>
+          <tr><td>START</td><td>老师</td><td>v10</td><td>0.05 → 10.0<br>方向每局随机</td><td>1.50 亿</td><td>533,905</td><td>约 80 分钟</td><td>1548</td><td>346</td><td class="na">没测</td><td>85% / 98%</td><td class="na">没测</td><td class="w">v8 的配置 + 朝向随机；被 v10b 接着训</td></tr>
+          <tr><td><strong>START</strong></td><td>老师</td><td><strong>v10b</strong></td><td>10.0<br>方向每局随机</td><td>1.00 亿<br>（累计 2.50 亿）</td><td>284,061</td><td>约 52 分钟</td><td>1625</td><td>362</td><td class="na">没测</td><td>79% / 97%</td><td class="na">没测</td><td class="w">逆重力“合上”变好（手心朝下 40% → 56%），手心朝上“张开”变差（85% → 79%）。多朝向候选，没取代 v8</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="ref">评估：512 只手 × 60 秒，正常重力，随机化全开，手心朝上。v4 起目标每 3 秒在 0 和 30 mm 之间切，“到位”= 误差 &lt; 3 mm；v1–v3 是连续随机目标，“关”列是目标为 0 时的间隙。回报只在同一轮里可比。所有训练：16384 个环境，RTX 5090；随机化为手的 PD 刚度、阻尼 ×0.5–2，摩擦 ×0.7–1.5，关节噪声 ±0.02 rad，触觉增益 ×0.4–2.5；筷子摩擦 0.5–0.8，质量 ×0.8–1.25，重心沿长度 ±5 mm，随机外力。</p>
+    <p class="ref">评估：512 只手 × 60 秒，正常重力，随机化全开，手心朝上。v4 起目标每 3 秒在 0 和 30 mm 之间切，“到位”= 误差 &lt; 3 mm；v1–v3 是连续随机目标，“关”列是目标为 0 时的间隙。v8 起在全部 113 个握姿上测；v10、v10b 的分数是手心朝上、用“换重力方向”的方式测的（同第 2 节表）。回报只在同一轮、同一套奖励权重下可比。所有训练：16384 个环境，RTX 5090；随机化为手的 PD 刚度、阻尼 ×0.5–2，摩擦 ×0.7–1.5，关节噪声 ±0.02 rad，触觉增益 ×0.4–2.5；筷子摩擦 0.5–0.8，质量 ×0.8–1.25，重心沿长度 ±5 mm，随机外力。</p>
   </section>
 
   <section id="open">
-    <h2>5. 没解决的</h2>
+    <h2>6. 没解决的</h2>
     <ul class="find">
-      <li><strong>快切换跟不上：</strong>切换间隔不到 1 秒时，1 秒内到位只有开 57%、关 74%。</li>
-      <li><strong>没筛的握姿上掉得更多：</strong>全部 113 个握姿上 409 不掉，上一轮同样测法 453；掉落集中在少数握姿。</li>
-      <li><strong>换手的朝向会多掉一些，但不是全掉</strong>（上一轮模型 v4 + 旧握姿的数，新模型没测）：512 只里不掉的——手心朝上 449、手心朝下 431、指尖朝上 464、指尖朝下 414、拇指朝上 363、拇指朝下 379、随机朝向 402；最差是筷尖朝正下 293（上筷顺着自己的方向滑出去）。朝向随机化的训练还没做。</li>
+      <li><strong>v10b 手心朝上退步：</strong>同一测法下 362 只不掉，v8 是 426。原因没查清；<span class="tag-inf">推断</span>重力方向在球面上均匀采样，手心朝上附近只占很小一部分。</li>
+      <li><strong>逆着重力合不上：</strong>v10b 手心朝下 / 指尖朝下时，1 秒内合上只有 56% / 67%。</li>
+      <li><strong>快切换跟不上（v8）：</strong>切换间隔不到 1 秒时，1 秒内到位只有开 57%、关 74%。</li>
+      <li><strong>掉落集中在少数握姿：</strong>v8 在全部 113 个握姿上 409 只不掉，v4 同样测法 453。</li>
       <li><strong>没有学生模型：</strong>老师看得到筷子位姿，真手上没有这个信息。</li>
       <li><strong>下筷开局偏一次：</strong>开局约 6 mm 的偏移，之后不动；<span class="tag-inf">推断</span>原因没查实。</li>
       <li><strong>怎么把筷子放进手里：</strong>已定走 Franka 带着手从桌上拿起来，还没开始。</li>
@@ -257,7 +270,7 @@
   </section>
 
   <section id="works">
-    <h2>6. 文献：机器人和仿真工作</h2>
+    <h2>7. 文献：机器人和仿真工作</h2>
     <p class="route-note">前 5 篇是筷子本身，后 4 篇是紧邻方向（多指手用镊子 / 夹子等开合工具、把筷子当考题的基准和综述）。9 篇都在<a href="papers.html">文献库</a>里，前 5 篇和 POMDAR 带细标签“用筷子”。</p>
     <div class="tablewrap">
       <table class="dense">
@@ -369,7 +382,7 @@
   </section>
 
   <section id="human">
-    <h2>7. 文献：人手怎么握、难在哪</h2>
+    <h2>8. 文献：人手怎么握、难在哪</h2>
     <ul class="find">
       <li><strong>下筷不动、上筷开合。</strong>标准握法下筷握住不动、上筷负责开合，惯用手的下筷显著更稳（Choji、Saito 2024，<a href="https://doi.org/10.1589/jpts.36.551" target="_blank" rel="noopener">34 人动捕</a>）；综述把下筷归为固定抓握、上筷归为手内操作。</li>
       <li><strong>标准握法最好学。</strong>人手理论上 243 种握法、合理的 17 种，标准握法在仿真里学得最快、回报最高（Chopsticks Gripping Styles）；人身上传统钳式比剪刀式完成得更快（Shimomura 2020，<a href="https://doi.org/10.1186/s40101-020-00223-z" target="_blank" rel="noopener">8 人练 5 天</a>）。握法内部差别也大（Chen 2009，<a href="https://doi.org/10.1007/978-3-642-03889-1_110" target="_blank" rel="noopener">11 人</a>）。</li>
@@ -380,7 +393,7 @@
   </section>
 
   <section id="us">
-    <h2>8. 对 Sharpa Wave 的推断（调研时）</h2>
+    <h2>9. 对 Sharpa Wave 的推断（调研时）</h2>
     <ul class="find">
       <li><span class="tag-inf">推断</span>自由度：Sharpa 四指根部能侧摆 ±18°，拇指第二关节也能侧摆（见<a href="compare.html">两只手的区别</a>），满足 POMDAR 说的“要有侧摆”；够不够握筷子，真手没测。</li>
       <li><span class="tag-inf">推断</span>触觉：镊子那篇缺的正是指尖触觉；Sharpa 每个指尖有 60×60 触觉阵列，可能能发现筷子打滑。没测。</li>
@@ -388,14 +401,14 @@
   </section>
 
   <section id="skipped">
-    <h2>9. 搜到但没收的</h2>
+    <h2>10. 搜到但没收的</h2>
     <p class="ref">核实不了（原始页面 403 或要付费）：TUAT/Karlsruhe 五指仿人手、Development of robot system for meal support using chopsticks、Grasp and Transport Control of a Chopsticks-Type Robot（弹性关节二指手）、Yamauchi 2010。和筷子关系远：KIWI（arXiv 2609.22809，“chopstick gripper”只是采数据用的铰链夹爪）、Mana（arXiv 2606.13677）、腹腔镜“筷子”手术机器人、软体驱动器筷子机器人。</p>
   </section>
 
 </main>
 
 <footer class="wrap foot">
-  仿真数字来自 sharpa-rl-lab-il3 的评估日志（第一、二轮 2026-11-26/27，第三轮 2026-11-29）；文献数字取自各篇原文，2026-11-26 核对。
+  仿真数字来自 sharpa-rl-lab-il3 的评估日志（第一、二轮 2026-11-26/27，第三轮 2026-11-29，朝向随机 2026-11-29/30）；文献数字取自各篇原文，2026-11-26 核对。
 </footer>
 </body>
 </html>
