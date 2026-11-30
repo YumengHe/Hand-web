@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从桌上拿起筷子 · 灵巧手</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .find li { margin: 6px 0; }
+  .ref { font-size: 13px; color: var(--muted); }
+  #grasp-tab { min-width: 0; }
+  #grasp-tab td:first-child { white-space: normal; }
+  #grasp-tab td:nth-child(n+2), #grasp-tab th:nth-child(n+2) { text-align: right; white-space: nowrap; }
+  .vids.one { grid-template-columns: 1fr; max-width: 520px; }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="mast-top">
+      <span class="mast-actions">
+        <a class="ghost" href="index.html">← 首页</a>
+        <a class="ghost" href="task-chopsticks.html">用筷子</a>
+        <a class="ghost" href="papers.html">文献库</a>
+      </span>
+    </div>
+    <h1>从桌上拿起筷子</h1>
+    <p class="lede">筷子任务的子任务：手装在 Franka 上，把筷子从桌上拿起来。这一轮只在仿真里摸底，动作是写死的（没有训练、没有视觉和触觉反馈）。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="toc" aria-label="目录">
+    <a href="#now">1. 结论（2026-11-30）</a>
+    <a href="#grasps">2. 各种抓法的成功率</a>
+    <a href="#fixture">3. 事先架好再抓</a>
+    <a href="#scene">4. 场景和假设</a>
+    <a href="#next">5. 下一步（待定）</a>
+  </nav>
+
+  <section id="now">
+    <h2>1. 结论（2026-11-30）</h2>
+    <ul class="find">
+      <li><strong>拿起一根：能。</strong>筷子侧立、握持端搁在 20 mm 高的筷架上、或一端伸出桌沿时，成功率 92–99%。</li>
+      <li><strong>平躺在硬桌面上的一根：指尖胶垫够不到。</strong>筷子 9 mm 厚，胶垫差 0.6–2 mm；仿真里能成是靠拇指的金属外壳去顶，手只要高 1 mm 就基本失败。真手能不能这样压桌面，没测。</li>
+      <li><strong>两根并排平躺一次捏起：0%。</strong>垫高 6 mm 后可以（92–94%）。</li>
+      <li><strong>捏起来的握法离“能开合的握法”很远：</strong>握点差 21–64 mm、方向差 35–75°，必须在手里重新摆，这一步没做。</li>
+      <li><strong>另一条路：两根事先按开合握法的相对位置架好，手掌朝上去抓。</strong>拿起 520 / 520，但松开架子后约三分之一的下筷会滑走；没滑走的交给现有的开合模型 v8，60 秒不掉的占约三分之二到四分之三（第 3 节）。</li>
+      <li><strong>还差的：</strong>筷子怎么摆成那个相对位置（专用筷架，或手里重摆）；下筷滑走；全程靠毫米级的位置精度、没有反馈。</li>
+    </ul>
+  </section>
+
+  <section id="grasps">
+    <h2>2. 各种抓法的成功率</h2>
+    <div class="tablewrap">
+      <table class="dense" id="grasp-tab">
+        <thead><tr><th>筷子怎么放、怎么抓</th><th>±2 mm</th><th>±5 mm</th></tr></thead>
+        <tbody>
+          <tr><td>平躺一根（靠拇指金属壳）</td><td>94.9%</td><td>90.4%</td></tr>
+          <tr><td>平躺两根并排，一次捏两根</td><td>0%</td><td>—</td></tr>
+          <tr><td>侧立一根（窄面朝下）</td><td><strong>98.8%</strong></td><td>94.7%</td></tr>
+          <tr><td>一根，两端垫高 3 mm</td><td>94.3%</td><td>91.4%</td></tr>
+          <tr><td>一根，两端垫高 6 mm</td><td>91.8%</td><td>87.3%</td></tr>
+          <tr><td>一根，握持端搁在 20 mm 筷架上</td><td>97.9%</td><td><strong>95.3%</strong></td></tr>
+          <tr><td>一根，一端伸出桌沿 10 cm</td><td>95.3%</td><td>92.2%</td></tr>
+          <tr><td>两根一起，垫高 6 mm</td><td>94.3%</td><td>92.2%</td></tr>
+          <tr><td>两根一起，垫高 14 mm</td><td>85.2%</td><td>76.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ref">两列是筷子摆放误差。成功 = 抬高 ≥ 5 cm 并保持 2 秒。每种抓法是挑出来的 16 个动作方案 × 512 次，偏乐观；平躺两根试过的 208 个方案全是 0。</p>
+    <p><strong>对手的高度很敏感。</strong>平躺一根：手比计划高 1 mm，成功率掉到 10%，高 2 mm 是 0；压低 2–6 mm 反而 100%（仿真里桌面和指尖都是刚体，真手未必能这样压）。筷架上：高 2 mm 77%，高 4 mm 42%。</p>
+    <div class="vids">
+      <figure><video src="media/chop_pickup_rest20.mp4" poster="media/chop_pickup_rest20.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>最靠谱的：</strong>握持端搁在 20 mm 筷架（灰块）上，拇指和食指捏起。</figcaption></figure>
+      <figure><video src="media/chop_pickup_flat2_fail.mp4" poster="media/chop_pickup_flat2_fail.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>典型失败：</strong>两根并排平躺，手指合拢时顺着筷子侧面滑上去，没夹住，抬手后两根都留在桌上。</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="fixture">
+    <h2>3. 事先架好再抓</h2>
+    <p>两根筷子先按 v8 开合握法的相对位置架好，手掌朝上从下面去抓，抓住后松开架子。架子摆放误差 0 / ±2 / ±5 mm 时：</p>
+    <ul class="find">
+      <li>拿起：都是 520 / 520。</li>
+      <li>拿起后仍在原握法附近（8 mm / 8° 内）：81% / 64% / 45%。偏掉的几乎都是下筷。</li>
+      <li>交给 v8 接着开合，60 秒不掉：误差 0 时 327 / 512，±2 mm 时 211 / 512，±5 mm 没测；只算开局没偏的那部分是 76% / 65%。v8 在自己的握姿上是 91%。</li>
+    </ul>
+    <p class="ref">交接是分两段测的：拿起后把状态搬到“手固定”的仿真里再跑 v8，不是在机械臂上连续跑下来的。</p>
+    <div class="vids one">
+      <figure><video src="media/chop_pickup_fixture.mp4" poster="media/chop_pickup_fixture.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>两根按开合握法架好，手掌朝上抓起。</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="scene">
+    <h2>4. 场景和假设</h2>
+    <ul class="find">
+      <li>机械臂：Isaac Lab 自带的 Franka Panda（我们真实的型号待确认），去掉夹爪；手和法兰同轴，中间 10 mm 转接板（安装方式是假设）。</li>
+      <li>机械臂按理想位置控制，不算它和桌子的碰撞；桌面是刚性的。</li>
+      <li>筷子（START）位置已知，朝向摆在顺手的角度。</li>
+      <li>筷架、架子是理想的：不占地方、不挡手。</li>
+    </ul>
+  </section>
+
+  <section id="next">
+    <h2>5. 下一步（待定）</h2>
+    <ol class="find">
+      <li><strong>A：专用筷架。</strong>做一个把两根筷子按开合握法的相对位置架起来的筷架，手掌朝上去抓，再解决下筷滑走。</li>
+      <li><strong>B：捏起后在手里重摆。</strong>从桌上或普通筷架捏起，再在手里摆成开合握法。这是新的手内操作任务，难得多。</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  数字来自 sharpa-rl-lab-il3 的仿真评估（2026-11-30），写死的动作、没有训练。
+</footer>
+</body>
+</html>
