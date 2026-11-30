@@ -320,7 +320,7 @@
 
     <h3 class="sub" id="param-test">真手测试记录</h3>
     <div class="explain">
-      <p><strong>三个部署参数：</strong><b>触觉系数</b> <code>force_scale</code>：指尖原始力乘它，小于 0.2 的清零，再给策略；合拢阶段手一格格合，直到乘过系数的力达到 1 才停（<code>sharpa_wave_deploy_env.py</code> 第 334 行），所以原始力要到 1 ÷ 系数：0.2 时 5 N、0.667 时 1.5 N、1.0 时 1 N。<b>电流系数</b> <code>current_coef</code>：SDK <code>set_current_coeff</code>，限制电机出力，SE 上限 0.6（<code>SharpaWaveSDK.h</code> 注释）。<b>多合几格</b> <code>grasp_offset</code>：合拢停下后再往里走几格当起步握姿，只影响开头。</p>
+      <p><strong>三个部署参数：</strong><b>触觉系数</b> <code>force_scale</code>：指尖原始力乘它，小于 0.2 的清零，再给策略；合拢阶段手一格格合，直到乘过系数的力达到 1 才停（<code>sharpa_wave_deploy_env.py</code> 第 334 行），所以原始力要到 1 ÷ 系数：0.2 时 5 N、0.667 时 1.5 N、1.0 时 1 N。<b>电流系数</b> <code>current_coef</code>：SDK <code>set_current_coeff</code>，限制电机出力，SE 上限 0.6（<code>SharpaWaveSDK.h</code> 注释）；它只给力封顶，不改关节的软硬（<a href="control-modes.html">控制模式</a>）。<b>多合几格</b> <code>grasp_offset</code>：合拢停下后再往里走几格当起步握姿，只影响开头。</p>
       <p><strong>官方值</strong> 0.667 / 0.3 / 2（触觉 / 电流 / 多合；电流 WM-Craftnet 用 0.5、SDK 示例 0.6），<strong>我们现在</strong> 0.667 / 0.4 / 0（11-25 前触觉是 0.2）。官方和网上都没有正式说明（查过官方仓库、SDK、两个第三方复制仓库、UniLab 版、Tacmap 和 UniLab 论文），所以自己测。</p>
       <p><strong>测试规程（方案 A）：</strong>官方 <code>0.4-0.6-8</code> 和 v1 学生两个模型 × 下面 8 种参数 = 16 种情况，每种 3 次（共 48 次）、顺序打乱；圆柱 2，60 秒自动停。现场记圈数和结果，其余从记录和录像里算。</p>
     </div>
@@ -386,7 +386,7 @@
       <figure><video src="media/rotate_drop_real_vs_replay.mp4" poster="media/rotate_drop_real_vs_replay.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>左：真手录像（11-26 10:11:09，圆柱 1）；右：同一条记录的目标角在仿真里开环回放。</strong>右边 22 秒后的掉落是真手倒下后合拢的目标角把圆柱挤掉的，<strong>不是复现</strong>；倒下之前仿真里圆柱一直稳。</figcaption></figure>
     </div>
     <ul class="caveat">
-      <li><strong>真手位置环更硬的直接证据</strong>（实测，圆柱 1 倒下前）：中指、无名指近端指间关节“目标 − 实际”真手 0.000–0.008 rad，仿真 0.037–0.049 rad；策略看到的拇指力读数（乘过触觉系数）真手 3.4–4.2，标准仿真 1.9，PD ×6 的仿真 4.1–4.3。</li>
+      <li><strong>真手位置环更硬的直接证据</strong>（实测，圆柱 1 倒下前）：中指、无名指近端指间关节“目标 − 实际”真手 0.000–0.008 rad，仿真 0.037–0.049 rad；策略看到的拇指力读数（乘过触觉系数）真手 3.4–4.2，标准仿真 1.9，PD ×6 的仿真 4.1–4.3。位置模式调不了软硬，能调的是 MIT 模式（<a href="control-modes.html">控制模式</a>）。</li>
       <li><strong>圆柱 1 的高度在训练范围之外</strong>：训练是 r16–24、h25.6–38.4 mm，圆柱 1 高 60 mm，是训练最高的 1.56 倍。</li>
       <li><strong>没做到的</strong>：圆柱 1 往手心滑的方向没复现；仿真没有软接触 / 打滑模型；大多单种子、64 个环境（标准设置另跑了一个种子：圆柱 1 57 → 58，圆柱 2 57 → 63）。</li>
     </ul>

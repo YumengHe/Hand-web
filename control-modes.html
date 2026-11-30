@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharpa Wave 的控制模式 · 灵巧手</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .glance { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 6px 22px; margin: 24px 0 8px; }
+  .glance li { margin: 6px 0; }
+  .spring { margin: 14px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .spring svg { display: block; width: 100%; height: auto; max-width: 900px; }
+  .spring text { font: 13px var(--sans); fill: var(--ink); }
+  .spring .mut { fill: var(--muted); font-size: 12px; }
+  .spring figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  .formula { font: 14.5px var(--mono); background: var(--accent-soft); border-radius: 8px; padding: 6px 12px; display: inline-block; margin: 4px 0; }
+  table.modes td { vertical-align: top; }
+  table.modes td.w { min-width: 110px; }
+  table.modes code { white-space: normal; }
+  table.modes td.cmd { min-width: 180px; }
+  .spring { overflow-x: auto; }
+  .spring svg { min-width: 560px; }
+  table.modes { min-width: 1000px; }
+  table.modes tr.cur td { background: var(--accent-soft); }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hi { font-weight: 700; color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="mast-top">
+      <span class="mast-actions">
+        <a class="ghost" href="index.html">← 首页</a>
+        <a class="ghost" href="task-rotate.html">任务 1：转圆柱</a>
+        <a class="ghost" href="units.html">单位和限制</a>
+        <a class="ghost" href="setup.html">Sharpa 开箱和接线</a>
+      </span>
+    </div>
+    <h1>Sharpa Wave 的控制模式</h1>
+    <p class="lede">手有哪几种控制模式、哪种能调手的软硬、我们现在用哪种、下一步怎么试。参考资料，接口名和参数名照原样写。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <ul class="glance">
+    <li>手一共 <strong>4 种模式</strong>：零力、位置、导纳、MIT。</li>
+    <li>我们和官方所有部署代码<strong>都只用位置模式</strong>。位置模式调不了“弹簧”的软硬，只能用电流系数给力封顶。</li>
+    <li><strong>MIT 模式可以逐关节设刚度和阻尼</strong>，是让真手和仿真一样软的最可行办法。</li>
+    <li>以上<strong>都还没在真手上试过</strong>（<a href="#plan">打算怎么试</a>）。</li>
+  </ul>
+
+  <nav class="toc" aria-label="目录">
+    <a href="#soft">1. “软硬”是什么</a>
+    <a href="#modes">2. 四种模式对比</a>
+    <a href="#mit">3. MIT 的刚度：官方默认值和仿真</a>
+    <a href="#evidence">4. 真手为什么显得硬：现在的证据</a>
+    <a href="#plan">5. 打算怎么试</a>
+    <a href="#unknown">6. 没查清的</a>
+  </nav>
+
+  <section id="soft">
+    <h2>1. “软硬”是什么</h2>
+    <p>每个关节像被一根弹簧拉向目标角度。目标角给到圆柱里面、手指被圆柱挡住时，弹簧越硬，压在圆柱上的力越大。电流系数只是给电机的力封顶，弹簧本身的软硬不变：没顶到上限之前，硬弹簧照样压得重。</p>
+    <figure class="spring">
+      <svg viewBox="0 0 760 230" role="img" aria-label="左：软弹簧，手指被圆柱挡住，压力小；中：硬弹簧，压力大；右：力矩随偏差增加，硬弹簧斜率大，电流系数只是一条水平的上限线">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+        </defs>
+        <!-- 软 -->
+        <g>
+          <line x1="30" y1="160" x2="101" y2="76" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="92" y="66" class="mut">目标角</text>
+          <circle cx="164" cy="104" r="24" fill="var(--line)" stroke="var(--muted)"/>
+          <text x="148" y="146" class="mut">圆柱</text>
+          <line x1="30" y1="160" x2="143" y2="119" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="30" cy="160" r="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+          <polyline points="78,103 82,106 81,115 97,108 94,125 110,118 109,127 113,130" fill="none" stroke="var(--c-teleop)" stroke-width="1.6"/>
+          <line x1="143" y1="119" x2="154" y2="111" stroke="var(--accent)" stroke-width="3" marker-end="url(#ar)"/>
+          <text x="20" y="200">弹簧软：被挡住时压得轻</text>
+        </g>
+        <!-- 硬 -->
+        <g transform="translate(250 0)">
+          <line x1="30" y1="160" x2="101" y2="76" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="92" y="66" class="mut">目标角</text>
+          <circle cx="164" cy="104" r="24" fill="var(--line)" stroke="var(--muted)"/>
+          <text x="148" y="146" class="mut">圆柱</text>
+          <line x1="30" y1="160" x2="143" y2="119" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="30" cy="160" r="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+          <polyline points="78,103 82,106 80,112 90,105 86,117 96,109 92,121 102,114 98,126 108,119 104,130 109,127 113,130" fill="none" stroke="var(--c-teleop)" stroke-width="3"/>
+          <line x1="143" y1="119" x2="170" y2="100" stroke="var(--accent)" stroke-width="4.5" marker-end="url(#ar)"/>
+          <text x="20" y="200">弹簧硬：同样的目标角，压得重</text>
+        </g>
+        <!-- 曲线 -->
+        <g transform="translate(500 0)">
+          <line x1="30" y1="190" x2="240" y2="190" stroke="var(--muted)"/>
+          <line x1="30" y1="190" x2="30" y2="20" stroke="var(--muted)"/>
+          <text x="120" y="210" class="mut">目标角 − 当前角</text>
+          <text x="36" y="22" class="mut">力矩</text>
+          <line x1="30" y1="70" x2="240" y2="70" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <text x="128" y="62" style="fill: var(--accent)">电流系数 = 上限</text>
+          <line x1="30" y1="190" x2="230" y2="138" stroke="var(--c-teleop)" stroke-width="1.6"/>
+          <text x="176" y="132" class="mut">软</text>
+          <polyline points="30,190 104,70 230,70" fill="none" stroke="var(--c-teleop)" stroke-width="3"/>
+          <line x1="104" y1="70" x2="124" y2="38" stroke="var(--c-teleop)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="64" y="104" class="mut">硬</text>
+        </g>
+      </svg>
+      <figcaption>蓝色是弹簧，橙色箭头是压在圆柱上的力。右图：刚度是斜率，电流系数只把曲线顶部截平，不改斜率。</figcaption>
+    </figure>
+    <p>仿真里每个关节就是这样一根弹簧加阻尼：</p>
+    <p class="formula">力矩 = 刚度 ×（目标角 − 当前角）− 阻尼 × 角速度</p>
+    <p>训练时刚度在官方值的 0.5–2 倍之间随机。</p>
+  </section>
+
+  <section id="modes">
+    <h2>2. 四种模式对比</h2>
+    <div class="tablewrap"><table class="dense modes">
+      <thead><tr><th>模式（编号）</th><th>一句话</th><th>发什么指令</th><th>能调什么</th><th>速度系数</th><th>电流系数</th><th>适合</th><th>风险 / 没查清的</th></tr></thead>
+      <tbody>
+        <tr><td><strong>零力</strong>（10）</td><td class="w">电机几乎不出力，手能用手掰动</td><td class="w">只切模式</td><td class="w">没查到</td><td>不起作用</td><td>没查到</td><td class="w">示教、拖动（playstation 的“自由”模式就是它）</td><td class="w">手指会因重力垂下</td></tr>
+        <tr class="cur"><td><strong>位置</strong>（13）<br>现在用的</td><td class="w">给 22 个关节角，固件自己追</td><td class="w cmd"><code>set_joint_position</code>（弧度或度；可选固件插值）</td><td class="w">电流系数、速度系数、每关节电流上限、指令平滑。固件内部是“位置 P → 速度 PI + 最大加速度”（从参数名推断），这些增益公开 SDK 没有接口</td><td>起作用</td><td class="w">起作用，但只是力的上限</td><td class="w">遥操作、现在的部署</td><td class="w"><strong>弹簧软硬调不了</strong></td></tr>
+        <tr><td><strong>导纳</strong>（14）</td><td class="w">关节像“虚拟质量 + 阻尼 + 弹簧”，受到外力矩会让开</td><td class="w">推断仍是给目标角</td><td class="w">每关节：质量 0.001–10 kg·m²、阻尼 0–10 N·m·s/rad、刚度 0–10（单位没写）、力矩阈值 0–10 N·m；全局刚度系数 0.2–1；力矩来源：电机电流估算或力矩传感器</td><td>起作用</td><td>没查到</td><td class="w">柔顺接触</td><td class="w">和仿真的弹簧不是同一种形式，难对齐；公开 SDK 里怎么设没查实</td></tr>
+        <tr><td><strong>MIT</strong>（15）</td><td class="w">力矩 = 刚度 ×（目标角 − 当前角）+ 阻尼 ×（目标速度 − 当前速度）+ 额外力矩（行业惯例的公式，官方没写）</td><td class="w cmd"><code>set_mit_control(角度 rad, 速度 rad/s, 力矩 N·m)</code></td><td class="w"><strong>每个关节的刚度 <code>mit_kp</code>（N·m/rad）和阻尼 <code>mit_kd</code>（N·m·s/rad）</strong>，用 <code>get_parameter</code> / <code>set_parameter</code> 读写</td><td>不起作用</td><td class="w">SDK 强制 ≥ 0.4</td><td class="w">和仿真对齐、力控</td><td class="w">切换瞬间会不会跳没查到；SDK 不限力矩；低于推荐范围的刚度固件接不接受没查到</td></tr>
+      </tbody>
+    </table></div>
+    <p>SE 版电流系数上限 0.6、速度系数上限 0.5；控制频率宣传 500 Hz。控制来源（APP / 手套 / SDK）只是“谁在发指令”，不是模式。</p>
+    <p>各部署用的电流 / 速度系数：官方转圆柱 0.3 / 0.5，WM-Craftnet 0.5 / 0.3，官方遥操作 0.6 / 0.3，playstation 默认 0.6 / 0.3（转圆柱时用面板上选的电流系数）。</p>
+  </section>
+
+  <section id="mit">
+    <h2>3. MIT 的刚度：官方默认值和仿真</h2>
+    <div class="tablewrap"><table class="dense">
+      <thead><tr><th>关节</th><th class="num">仿真 刚度 / 阻尼</th><th class="num">MIT 默认 刚度 / 阻尼</th><th class="num">官方推荐刚度范围</th></tr></thead>
+      <tbody>
+        <tr><td>拇指根部弯曲（CMC_FE）</td><td class="num hi">6.95 / 0.24</td><td class="num">20 / 0.5</td><td class="num">8–40</td></tr>
+        <tr><td>拇指根部侧摆（CMC_AA）</td><td class="num">13.2 / 0.45</td><td class="num">20 / 0.5</td><td class="num">8–40</td></tr>
+        <tr><td>拇指 MCP 弯曲</td><td class="num">4.76 / 0.18</td><td class="num">8 / 0.2</td><td class="num">2–20</td></tr>
+        <tr><td>拇指 MCP 侧摆</td><td class="num hi">6.62 / 0.21</td><td class="num">25 / 0.25</td><td class="num">10–25</td></tr>
+        <tr><td>拇指 IP、四指 PIP</td><td class="num hi">0.91 / 0.04</td><td class="num">4 / 0.1</td><td class="num">2–8</td></tr>
+        <tr><td>四指 MCP 弯曲</td><td class="num">4.76 / 0.18</td><td class="num">5 / 0.2</td><td class="num">2–20</td></tr>
+        <tr><td>四指 MCP 侧摆</td><td class="num">6.62 / 0.21</td><td class="num">20 / 0.25</td><td class="num">5–25</td></tr>
+        <tr><td>四指 DIP</td><td class="num">0.90 / 0.03</td><td class="num">1 / 0.01</td><td class="num">0.2–1.2</td></tr>
+        <tr><td>小指 CMC</td><td class="num">1.38 / 0.04</td><td class="num">2 / 0.01</td><td class="num">1–2</td></tr>
+      </tbody>
+    </table></div>
+    <p>单位：刚度 N·m/rad，阻尼 N·m·s/rad。<span style="color: var(--accent); font-weight: 700">橙色</span> = 仿真值低于官方推荐下限。</p>
+    <ul>
+      <li>MIT 默认值比仿真硬：拇指根部弯曲、两种 MCP 侧摆约 3–4 倍，拇指 IP 和四指 PIP 约 4.4 倍；拇指根部侧摆、拇指 MCP 弯曲、小指 CMC 约 1.5 倍；四指 MCP 弯曲和 DIP 基本相同。</li>
+      <li>仿真列从手的模型文件读出、换算单位得到（换算是推断，待核对）；默认值和推荐范围来自官方桌面软件 Sharpa Pilot 的“MIT 参数”面板（电流估算力矩时的那组）。</li>
+      <li>这是 MIT 模式的默认值。<strong>位置模式到底有多硬仍然不知道</strong>（真手测量正在做）。</li>
+    </ul>
+  </section>
+
+  <section id="evidence">
+    <h2>4. 真手为什么显得硬：现在的证据</h2>
+    <ul>
+      <li>仿真里把关节刚度加到 4.5–6 倍，才复现真手上圆柱被挤倒（<a href="task-rotate.html#drop-sim">转圆柱页：圆柱倒进手心的仿真排查</a>）。</li>
+      <li>官方模型转圆柱 2、第 3–15 秒，拇指触觉的原始读数（没乘触觉系数）：真手 8 次运行各自的中位数在 5.0–8.1 之间（电流 0.3、多合 2），仿真约 1.6。这是读数之比，真手传感器的单位没核实。</li>
+    </ul>
+    <p>两条都是间接证据：都说明真手位置模式比仿真硬，但没有直接测过刚度。</p>
+  </section>
+
+  <section id="plan">
+    <h2>5. 打算怎么试</h2>
+    <p>每一步都要用户在真手上亲手点，<strong>都还没做</strong>。</p>
+    <ol>
+      <li>在 playstation 里测位置模式的硬度：一根手指顶住固定物，逐步加目标角，记触觉读数（功能正在做）。</li>
+      <li>加一个只读按钮，读出固件里现有的 MIT 刚度 / 阻尼和参数允许范围。</li>
+      <li>空手切到 MIT、保持当前姿势，看有没有跳和抖。</li>
+      <li>单关节小幅摆动，比较默认刚度和仿真刚度。</li>
+      <li>转圆柱时把位置指令换成 MIT 指令，刚度设成仿真值。</li>
+    </ol>
+    <p>备选：反过来把仿真调硬、重新训练。官方桌面软件 Pilot 里也能直接看和改 MIT 参数，但它和 playstation 不能同时连手。</p>
+  </section>
+
+  <section id="unknown">
+    <h2>6. 没查清的</h2>
+    <ul>
+      <li>位置模式的内部增益数值。</li>
+      <li>导纳参数在公开 SDK 里怎么设。</li>
+      <li>固件接受的刚度下限（能不能设为 0）。</li>
+      <li>切到 MIT 的瞬间会不会跳。</li>
+      <li>写参数时手会短暂进入设置状态，手指会不会松。</li>
+      <li>读回的力矩数组怎么排列。</li>
+      <li>SE 版有没有关节力矩传感器。</li>
+    </ul>
+  </section>
+
+  <p class="foot">出处：Sharpa Wave SDK 5.1.0 的头文件和示例、Sharpa Pilot 2.1.0、官方 GitHub 的发布说明、各官方部署代码。网上没找到公开的开发者文档。</p>
+
+</main>
+</body>
+</html>
