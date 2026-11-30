@@ -60,23 +60,27 @@
   </nav>
 
   <section id="now">
-    <h2>1. 现在做到哪（2026-11-27）</h2>
+    <h2>1. 现在做到哪（2026-11-29）</h2>
     <ul class="find">
-      <li>START 筷子，仿真里手心朝上，能握住两根。筷子朝向已定：横跨手指，筷尖朝小指外侧、往上翘（用户 2026-11-27 确认）。</li>
-      <li>下筷基本不动（每次开合下筷筷尖移动 3.3 mm），开合主要靠上筷（84% 的开合里上筷占间隙变化的 80% 以上）。</li>
-      <li>512 个环境里 459 个 60 秒不掉；握姿不动、不加策略也有 458，所以不掉主要靠握姿。</li>
-      <li><strong>但基本没打开：</strong>目标在 0 和 30 mm 之间切换时，实际间隙只在约 10–28 mm 之间（合上中位 10.3 mm，张开中位 27.6 mm）。</li>
-      <li>只训了老师（能看到筷子位姿），没训学生，没上真手。</li>
+      <li><strong>仿真里老师模型能明确地开和关了。</strong>START 筷子，手心朝上，正常重力，随机化全开；目标每 3 秒在关（0）和开（30 mm）之间切，512 只手 × 60 秒：
+        <ul>
+          <li>筷尖间隙中位：开 30.5 mm，关 0.9 mm。1 秒内到位：开 98%、关 95%；到位用时中位 0.35 s / 0.25 s。</li>
+          <li>465 / 512 全程不掉。两根交叉 0% 的步，筷身（筷尖段以外）相碰约 1% 的步。</li>
+          <li>每次开合下筷筷尖动 1.2 mm，上筷筷尖动 29.7 mm。</li>
+        </ul>
+      </li>
+      <li><strong>口径：</strong>上面是在这个模型自己筛出来的 65 个握姿上测的，偏乐观。在全部 113 个开、关都做得到的握姿上：409 不掉，1 秒内到位 86% / 88%，筷身相碰 1.8% 的步。</li>
+      <li>只有老师（能看到筷子位姿），没有能上真手的学生模型；只在手心朝上评估过。</li>
     </ul>
     <div class="vids">
-      <figure><video src="media/chop_v4_square_side.mp4" poster="media/chop_v4_square_side.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>侧面：</strong>目标每 3 秒在 0 和 30 mm 之间切换。橙色下筷不动，蓝色上筷开合。</figcaption></figure>
-      <figure><video src="media/chop_v4_square_tip.mp4" poster="media/chop_v4_square_tip.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>同一段，从筷尖方向看：</strong>筷尖合不拢，也张不到 30 mm。</figcaption></figure>
+      <figure><video src="media/chop_v8_openclose_side.mp4" poster="media/chop_v8_openclose_side.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>侧面：</strong>每 2 秒切一次开 / 关。橙 = 下筷（不动），蓝 = 上筷（开合）。</figcaption></figure>
+      <figure><video src="media/chop_v8_openclose_tip.mp4" poster="media/chop_v8_openclose_tip.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>同一模型，从筷尖一端看：</strong>两根不交叉，关上时只有筷尖相碰。</figcaption></figure>
     </div>
 
-    <h3 class="sub">正在做 / 下一步</h3>
+    <h3 class="sub">下一步</h3>
     <ol class="find">
-      <li>把目标改成“开 / 关”两个状态，练到能熟练切换（正在仿真里做）。</li>
-      <li>手换朝向后掉不掉；训练时随机化手的朝向。</li>
+      <li>训练时随机化手的朝向；新模型在其他朝向上测掉不掉（第 5 节）。</li>
+      <li>训学生模型（只用关节角 + 指尖触觉），才能上真手。</li>
       <li>用 Franka 带着手从桌上把筷子拿起来（单独的子任务，排队中）。</li>
       <li>打印一对 START。第一次打印在第 3–4 层失败：防滑槽把第一层切成了几十个小块；已改设计。</li>
     </ol>
@@ -106,124 +110,147 @@
   <section id="method">
     <h2>3. 现在的做法</h2>
     <ul class="find">
-      <li><strong>任务：</strong>手固定、掌心朝上（同转圆柱）；两根自由刚体筷子；策略每 50 ms 给 22 个关节的目标角。目标是让筷尖间隙跟上给定的数（怎么给见<a href="#reward">奖励</a>表下）。间隙 = 两个筷尖中心的距离 − 筷尖厚度（START 5 mm）。</li>
-      <li><strong>筷子朝向（固定）：</strong>横跨手指，筷尖朝小指外侧、往掌面上方翘、略朝手腕；从用户在 playstation 存的“筷子”手型反推，开局只在 ±3 mm / ±3° 内抖。握点离握持端 80 mm，两根近乎平行、握点相距 19 mm，开局筷尖间隙 15 mm；宽面朝开合方向。另外两个候选朝向搜得少，握姿只有 9 个和 0 个。</li>
-      <li><strong>握姿：</strong>筷子钉在上面的朝向，只搜手指；要求 2 秒后握点偏 &lt; 8 mm、方向偏 &lt; 8°，并且拿走上筷后下筷单独也稳（6 个方向各推 1.5 倍自重）。约 34 万次得到 1910 个，都是同一家族：下筷被拇指 + 中指 + 小指夹住（76%），上筷被拇指 + 中指（52%）或再加食指（44%）夹住。和用户摆的手型不一样。</li>
-      <li><strong>重力：</strong>从 0.05 加到 10 m/s²，掉得少就加一档（+0.1），4260 万步加满。</li>
-      <li><strong>掉落：</strong>任一根重心离开局 &gt; 60 mm 或下降 &gt; 40 mm、间隙 &gt; 100 mm、下筷筷尖离开局 &gt; 50 mm 都算掉；一局最长 20 秒。</li>
+      <li><strong>任务：</strong>手固定、掌心朝上（同转圆柱）；两根自由刚体筷子；策略每 50 ms 给 22 个关节的目标角，每步最多改 1/60 rad。目标只有关（0）和开（30 mm）两个值，每 1–3 秒切一次，四分之一的切换间隔是 0.4–1 秒的快切。间隙 = 两个筷尖中心的距离 − 筷尖厚度（START 5 mm）。</li>
+      <li><strong>筷子朝向（固定）：</strong>横跨手指，筷尖朝小指外侧、往掌面上方翘、略朝手腕（用户 2026-11-27 确认）；开局只在 ±3 mm / ±3° 内抖。握点离握持端 80 mm，宽面朝开合方向。</li>
+      <li><strong>握姿：</strong>上筷握点抬高，两根握点间距 21.5 mm（上一轮 19 mm），开局筷尖张开 30 mm、成 V 字。搜到 544 个握姿，其中开和关都做得到的 113 个用来训练；再按这个模型的成绩筛出 65 个。</li>
+      <li><strong>上一轮（v4）打不开、合不拢是握姿几何问题，不是奖励：</strong>两根在握持端贴在一起（握点处中心距 9.0 mm = 筷身厚度），筷尖就合不上；它的“张开”其实是横着剪开（三维间隙 28.6 mm，沿开合方向只有 7.2 mm）。<span class="tag-inf">推断</span>绕握点把筷尖张到 30 mm 时握持端会相互靠拢，握点间距小于约 19 mm 就先在握持端碰上。</li>
+      <li><strong>每步动作幅度 1/60 rad</strong>（上一轮 1/24）：开和关的关节角只差约 0.14 rad，原来一步的噪声就和整个开合一样大。</li>
+      <li><strong>不交叉的定义：</strong>沿筷身每 10 mm 取点量两根的距离；筷尖段 = 最后 15 mm，只有这段允许相碰。</li>
+      <li><strong>失败：</strong>任一根重心离开局 &gt; 60 mm 或下降 &gt; 40 mm、间隙 &gt; 100 mm、下筷筷尖离开局 &gt; 50 mm、交叉（上筷任一处越到下筷另一侧，或横向夹角 &gt; 10°）；一局最长 20 秒。重力从 0.05 加到 10 m/s²，掉得少就加一档。</li>
     </ul>
-    <figure class="fig"><img src="media/chop_v4_canon_H2_render.jpg" alt="筷子的固定朝向：用户的筷子手型、搜到的握姿、手张开" loading="lazy"><figcaption>筷子的固定朝向。橙色下筷（顶住不动），蓝色上筷（开合）。左：用户的“筷子”手型；中：搜到的握姿之一；右：手张开，只看筷子位置。</figcaption></figure>
+    <figure class="fig"><img src="media/chop_v4_canon_H2_render.jpg" alt="筷子的固定朝向：用户的筷子手型、上一轮的握姿、手张开" loading="lazy"><figcaption>筷子的固定朝向。橙色下筷（顶住不动），蓝色上筷（开合）。左：用户的“筷子”手型；中：上一轮的握姿之一（这一轮握点间距更大，见第 1 节视频）；右：手张开，只看筷子位置。</figcaption></figure>
 
     <h3 class="sub" id="reward">奖励</h3>
     <figure class="fig">
-      <div class="svgscroll"><svg viewBox="0 0 1000 350" role="img" aria-label="奖励里每一项量的是什么：间隙、下筷不动、上筷绕握点转、开合平面、前后错开、交叉">
+      <div class="svgscroll"><svg viewBox="0 0 1000 410" role="img" aria-label="奖励里每一项量的是什么：上筷筷尖到目标点的距离、到位圈、下筷不动、上筷握点不动、握点间距、筷身净距、筷尖段、前后错开">
         <defs>
-          <marker id="rw-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b665e"/></marker>
           <marker id="rw-arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8cc9"/></marker>
           <marker id="rw-arr-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b4532a"/></marker>
+          <marker id="rw-arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d6b"/></marker>
         </defs>
-        <!-- 上筷：张开 / 合上（虚线），当前（实心） -->
-        <line x1="60" y1="138" x2="636" y2="60" stroke="#4f8cc9" stroke-width="2" stroke-dasharray="6 4"/>
-        <line x1="60" y1="94" x2="640" y2="165" stroke="#4f8cc9" stroke-width="2" stroke-dasharray="6 4"/>
-        <polygon points="60,100 640,125 640,131 60,120" fill="#4f8cc9"/>
-        <path d="M 658,160 A 425 425 0 0 0 654,64" fill="none" stroke="#4f8cc9" stroke-width="2.5" marker-start="url(#rw-arr-b)" marker-end="url(#rw-arr-b)"/>
-        <text x="672" y="70" font-size="18" fill="#2c6aa6">张开</text>
-        <text x="672" y="172" font-size="18" fill="#2c6aa6">合上</text>
-        <text x="60" y="44" font-size="19" fill="#2c6aa6">上筷（蓝）：绕自己的握点转，负责开合</text>
+        <text x="60" y="40" font-size="19" fill="#2c6aa6">上筷（蓝）：绕自己的握点转，负责开合</text>
+        <!-- 上筷：关（虚线）、开（实心） -->
+        <line x1="60" y1="111" x2="556" y2="205" stroke="#4f8cc9" stroke-width="2" stroke-dasharray="6 4"/>
+        <polygon points="60,136 572,140 572,146 60,150" fill="#4f8cc9"/>
+        <path d="M 600,204 A 300 300 0 0 0 600,146" fill="none" stroke="#4f8cc9" stroke-width="2.5" marker-start="url(#rw-arr-b)" marker-end="url(#rw-arr-b)"/>
+        <text x="610" y="152" font-size="17" fill="#2c6aa6">开</text>
+        <text x="610" y="210" font-size="17" fill="#2c6aa6">关</text>
         <!-- 下筷 -->
-        <polygon points="60,195 600,177 600,183 60,211" fill="#d9732a"/>
-        <text x="60" y="335" font-size="19" fill="#b4532a">下筷（橙，靠掌心）：顶住不动</text>
-        <!-- 握点 -->
-        <circle cx="230" cy="115" r="7" fill="#fff" stroke="#1f1d1a" stroke-width="2.5"/>
-        <text x="230" y="86" font-size="17" fill="#1f1d1a" text-anchor="middle">上筷握点不动（6 mm）</text>
-        <circle cx="230" cy="197" r="7" fill="#fff" stroke="#1f1d1a" stroke-width="2.5"/>
-        <text x="240" y="252" font-size="17" fill="#1f1d1a">下筷握点不动（3 mm）</text>
-        <line x1="236" y1="236" x2="231" y2="208" stroke="#1f1d1a" stroke-width="1.5"/>
+        <polygon points="60,222 560,206 560,214 60,240" fill="#d9732a"/>
+        <text x="60" y="400" font-size="19" fill="#b4532a">下筷（橙，靠掌心）：顶住不动</text>
+        <!-- 筷尖段 -->
+        <line x1="512" y1="230" x2="560" y2="226" stroke="#b4532a" stroke-width="2"/>
+        <line x1="512" y1="224" x2="512" y2="236" stroke="#b4532a" stroke-width="2"/>
+        <line x1="560" y1="220" x2="560" y2="232" stroke="#b4532a" stroke-width="2"/>
+        <text x="560" y="254" font-size="15" fill="#b4532a" text-anchor="end">筷尖段 15 mm：只这段许相碰</text>
+        <!-- 筷身净距：每 10 mm 取点 -->
+        <g stroke="#6b665e" stroke-width="1.2" stroke-dasharray="2 3">
+          <line x1="290" y1="146" x2="290" y2="217"/><line x1="340" y1="146" x2="340" y2="216"/><line x1="390" y1="145" x2="390" y2="214"/><line x1="440" y1="145" x2="440" y2="212"/><line x1="490" y1="145" x2="490" y2="211"/>
+        </g>
+        <line x1="440" y1="280" x2="440" y2="216" stroke="#1f1d1a" stroke-width="1"/>
+        <text x="350" y="296" font-size="15" fill="#1f1d1a">筷身每 10 mm 量一次净距：&lt; 1 mm 扣分；</text>
+        <text x="350" y="314" font-size="15" fill="#1f1d1a">上筷越到下筷另一侧 = 交叉，判失败</text>
+        <!-- 握点 + 握点间距 -->
+        <circle cx="230" cy="143" r="7" fill="#fff" stroke="#1f1d1a" stroke-width="2.5"/>
+        <text x="230" y="114" font-size="16" fill="#1f1d1a" text-anchor="middle">上筷握点不动（6 mm）</text>
+        <circle cx="230" cy="231" r="7" fill="#fff" stroke="#1f1d1a" stroke-width="2.5"/>
+        <line x1="230" y1="304" x2="230" y2="242" stroke="#1f1d1a" stroke-width="1"/>
+        <text x="160" y="322" font-size="16" fill="#1f1d1a">下筷握点不动（3 mm）</text>
+        <line x1="200" y1="152" x2="200" y2="222" stroke="#b4532a" stroke-width="2.5" marker-start="url(#rw-arr-o)" marker-end="url(#rw-arr-o)"/>
+        <text x="192" y="182" font-size="15" fill="#b4532a" text-anchor="end">握点间距</text>
+        <text x="192" y="200" font-size="15" fill="#b4532a" text-anchor="end">&lt; 12 mm 扣分</text>
         <!-- 下筷不转 -->
-        <path d="M 46,180 A 26 26 0 0 0 46,228" fill="none" stroke="#b4532a" stroke-width="2.5" marker-start="url(#rw-arr-o)" marker-end="url(#rw-arr-o)"/>
-        <text x="20" y="252" font-size="17" fill="#b4532a">下筷不转（4°）</text>
-        <!-- 下筷筷尖不动 -->
-        <circle cx="600" cy="180" r="11" fill="none" stroke="#b4532a" stroke-width="2" stroke-dasharray="3 3"/>
-        <text x="625" y="216" font-size="17" fill="#b4532a">下筷筷尖不动（5 mm）</text>
-        <!-- 间隙 -->
-        <circle cx="640" cy="128" r="5" fill="#1f1d1a"/>
-        <circle cx="600" cy="180" r="5" fill="#1f1d1a"/>
-        <line x1="640" y1="128" x2="600" y2="180" stroke="#2f7d6b" stroke-width="3"/>
-        <text x="730" y="114" font-size="18" fill="#2f7d6b">间隙 G：跟踪目标 G*</text>
-        <text x="730" y="140" font-size="16" fill="#6b665e">筷尖连线不偏出纸面</text>
-        <text x="730" y="160" font-size="16" fill="#6b665e">（开合平面）</text>
-        <!-- 交叉 -->
-        <circle cx="350" cy="119" r="4" fill="#1f1d1a"/>
-        <circle cx="340" cy="191" r="4" fill="#1f1d1a"/>
-        <line x1="350" y1="119" x2="340" y2="191" stroke="#1f1d1a" stroke-dasharray="4 3"/>
-        <text x="362" y="171" font-size="15" fill="#1f1d1a">交叉：中点连线和筷尖连线反向</text>
+        <path d="M 46,212 A 26 26 0 0 0 46,260" fill="none" stroke="#b4532a" stroke-width="2.5" marker-start="url(#rw-arr-o)" marker-end="url(#rw-arr-o)"/>
+        <text x="20" y="286" font-size="16" fill="#b4532a">下筷不转（4°）</text>
+        <!-- 下筷筷尖 + 开合方向 + 目标点 -->
+        <circle cx="560" cy="210" r="5" fill="#1f1d1a"/>
+        <circle cx="560" cy="210" r="12" fill="none" stroke="#b4532a" stroke-width="2" stroke-dasharray="3 3"/>
+        <line x1="558" y1="204" x2="558" y2="168" stroke="#2f7d6b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#rw-arr-g)"/>
+        <circle cx="558" cy="150" r="14" fill="none" stroke="#2f7d6b" stroke-width="2"/>
+        <line x1="553" y1="145" x2="563" y2="155" stroke="#2f7d6b" stroke-width="2.5"/><line x1="563" y1="145" x2="553" y2="155" stroke="#2f7d6b" stroke-width="2.5"/>
+        <circle cx="572" cy="143" r="5" fill="#1f1d1a"/>
+        <line x1="561" y1="149" x2="569" y2="145" stroke="#a2451f" stroke-width="2.5"/>
+        <g stroke="#6b665e" stroke-width="1">
+          <line x1="646" y1="84" x2="560" y2="146"/><line x1="646" y1="128" x2="575" y2="141"/><line x1="646" y1="190" x2="568" y2="158"/><line x1="646" y1="240" x2="573" y2="213"/>
+        </g>
+        <text x="650" y="72" font-size="16" fill="#2f7d6b">目标点 = 下筷筷尖 + (G* + 筷尖厚度)</text>
+        <text x="650" y="92" font-size="16" fill="#2f7d6b">× 开合方向（下筷宽面的法向）</text>
+        <text x="650" y="124" font-size="16" fill="#a2451f">跟踪误差 e = 上筷筷尖到目标点的</text>
+        <text x="650" y="144" font-size="16" fill="#a2451f">三维距离</text>
+        <text x="650" y="164" font-size="14" fill="#6b665e">横剪、偏出纸面都算；前后错开只算 0.3</text>
+        <text x="650" y="196" font-size="16" fill="#2f7d6b">到位圈：e &lt; 3 mm 且筷身没碰</text>
+        <text x="650" y="240" font-size="16" fill="#b4532a">下筷筷尖不动（5 mm）；</text>
+        <text x="650" y="260" font-size="16" fill="#b4532a">动超 3 mm 跟踪分开始打折</text>
         <!-- 前后错开 -->
-        <line x1="600" y1="191" x2="600" y2="300" stroke="#b4532a" stroke-dasharray="3 3"/>
-        <line x1="640" y1="135" x2="640" y2="300" stroke="#b4532a" stroke-dasharray="3 3"/>
-        <line x1="600" y1="294" x2="640" y2="294" stroke="#b4532a" stroke-width="2.5" marker-start="url(#rw-arr-o)" marker-end="url(#rw-arr-o)"/>
-        <text x="588" y="300" font-size="17" fill="#b4532a" text-anchor="end">前后错开：两筷尖沿筷子方向差多少</text>
-        <text x="20" y="300" font-size="15" fill="#6b665e">左端握持端（粗）</text>
+        <line x1="560" y1="268" x2="560" y2="360" stroke="#b4532a" stroke-dasharray="3 3"/>
+        <line x1="572" y1="150" x2="572" y2="360" stroke="#b4532a" stroke-dasharray="3 3"/>
+        <line x1="560" y1="352" x2="572" y2="352" stroke="#b4532a" stroke-width="2.5"/>
+        <text x="548" y="358" font-size="16" fill="#b4532a" text-anchor="end">前后错开：两筷尖沿筷子方向差多少</text>
+        <text x="20" y="358" font-size="15" fill="#6b665e">左端握持端（粗）</text>
       </svg></div>
-      <figcaption>奖励里几何项量的东西（示意，不按比例）：纸面就是开合平面，虚线是上筷张开、合上时的位置，括号里是该项得分降到 0.37 的距离。</figcaption>
+      <figcaption>奖励里几何项量的东西（示意，不按比例）：纸面是开合平面，实心蓝是“开”、虚线蓝是“关”，括号里是该项得分降到 0.37 的距离。图上没画的：横向夹角（从开合方向看两根的夹角，&gt; 2° 扣分、&gt; 10° 判失败）和关节空间里的参考姿势项。</figcaption>
     </figure>
-    <p class="ref"><span class="hg" style="padding:0 6px;border-radius:4px">绿底 = 加分</span> <span class="hb" style="padding:0 6px;border-radius:4px">红底 = 扣分</span>。每步（50 ms）算一次，一局最长 400 步。G = 筷尖间隙，G* = 目标，e = |G − G*|（目标为 0 时 e = max(G, 0)，压得更紧不算误差），d<sub>尖</sub> = 下筷筷尖离开局的距离。“每步”= 权重 × 该项在 v4 训练末段（1.10 亿步）的平均值。</p>
+    <p class="ref"><span class="hg" style="padding:0 6px;border-radius:4px">绿底 = 加分</span> <span class="hb" style="padding:0 6px;border-radius:4px">红底 = 扣分</span>。每步（50 ms）算一次，一局最长 400 步。G* = 目标（0 或 30 mm），e = 跟踪误差（见图），d<sub>尖</sub> = 下筷筷尖离开局的距离，g = exp(−max(d<sub>尖</sub> − 3 mm, 0) / 10 mm)。权重列括号里是上一轮（v4）的值。</p>
     <div class="tablewrap">
       <table class="dense" id="reward-tab">
-        <thead><tr><th>项</th><th>式子</th><th>权重</th><th>管什么</th><th>为什么这样设</th><th>v4 每步</th></tr></thead>
+        <thead><tr><th>项</th><th>式子</th><th>权重</th><th>管什么</th><th>为什么这样设</th></tr></thead>
         <tbody>
-          <tr><td class="pos">存活</td><td>1</td><td>1.0</td><td class="w">没掉就有</td><td class="w">掉了不另扣分，靠这项让“别掉”值钱</td><td>+1.00</td></tr>
-          <tr><td class="pos">粗跟踪</td><td>exp(−e / 8 mm) × exp(−d<sub>尖</sub> / 10 mm)</td><td>2.0</td><td class="w">间隙跟上目标</td><td class="w"><span class="tag-inf">推断</span>尺度宽，误差大时也有梯度</td><td>+0.50</td></tr>
-          <tr><td class="pos">精跟踪</td><td>exp(−e / 2 mm) × exp(−d<sub>尖</sub> / 10 mm)</td><td>1.0</td><td class="w">间隙逼近到毫米级</td><td class="w"><span class="tag-inf">推断</span>粗跟踪在误差几毫米时已接近满分，要另一项把它压下去</td><td>+0.11</td></tr>
-          <tr><td class="pos">下筷筷尖不动</td><td>exp(−d<sub>尖</sub> / 5 mm)</td><td>1.5</td><td class="w">下筷顶住不动</td><td class="w">替代 v3 的“筷尖中点漂移”扣分：只动上筷时中点本来就要动；v3 中点漂移一直约 35 mm</td><td>+0.46</td></tr>
-          <tr><td class="pos">下筷握点不动</td><td>exp(−握点位移 / 3 mm)</td><td>0.75</td><td class="w">下筷不在手里滑</td><td class="w">v3 没约束握点，手沿筷子滑 6 cm 以内不会被发现</td><td>+0.32</td></tr>
-          <tr><td class="pos">下筷不转</td><td>exp(−转角 / 4°)，含绕长轴滚</td><td>0.75</td><td class="w">下筷朝向不变</td><td class="w"><span class="tag-inf">推断</span>筷尖、握点都不动时下筷还能绕长轴滚</td><td>+0.31</td></tr>
-          <tr><td class="pos">上筷握点不动</td><td>exp(−握点位移 / 6 mm)</td><td>0.5</td><td class="w">上筷绕握点转，不整根平移</td><td class="w">人用筷子就是这样开合；<span class="tag-inf">推断</span>尺度比下筷宽一倍，因为上筷要动</td><td>+0.16</td></tr>
-          <tr><td class="pos">不偏出开合平面</td><td>exp(−筷尖连线偏出开局平面的距离 / 5 mm)</td><td>0.75</td><td class="w">两根不左右剪开</td><td class="w"><span class="tag-inf">推断</span>只看间隙的话，左右错开也能凑出间隙</td><td>+0.15</td></tr>
-          <tr><td class="neg">前后错开</td><td>min(沿筷子方向的错开 / 30 mm, 1)</td><td>0.5</td><td class="w">两个筷尖别一前一后</td><td class="w"><span class="tag-inf">推断</span>筷尖错开就夹不住东西</td><td>−0.12</td></tr>
-          <tr><td class="neg">交叉</td><td>max(−cos(中点连线, 筷尖连线), 0)</td><td>0.5</td><td class="w">两根别在前半段交叉</td><td class="w"><span class="tag-inf">推断</span>交叉后筷尖距离也可能等于目标</td><td>0.00</td></tr>
-          <tr><td class="neg">偏离握姿</td><td>Σ(关节角 − 开局关节角)²，22 个关节</td><td>0.05</td><td class="w">手别离开局握姿太远</td><td class="w"><span class="tag-inf">推断</span>开局握姿是搜过、拿得稳的，留在附近更不容易掉</td><td>−0.04</td></tr>
-          <tr><td class="neg">筷子速度</td><td>两根重心速度之和（m/s）</td><td>0.3</td><td class="w">筷子别晃</td><td class="w">—</td><td>−0.01</td></tr>
-          <tr><td class="neg">力矩</td><td>Σ 力矩²</td><td>0.1</td><td class="w">手省力</td><td class="w">—</td><td>−0.08</td></tr>
-          <tr><td class="neg">功</td><td>min((Σ 力矩 × 关节速度)², 10)</td><td>0.5</td><td class="w">动作别猛</td><td class="w">—</td><td>−0.03</td></tr>
-          <tr><td colspan="5"><strong>合计</strong>（每步最多 +8.25）</td><td><strong>+2.73</strong></td></tr>
+          <tr><td class="pos">存活</td><td>1</td><td>1.0</td><td class="w">没掉就有</td><td class="w">掉了不另扣分，靠这项让“别掉”值钱；每步回报一旦为负，早掉反而划算（第一轮 v2 就学会了早掉）</td></tr>
+          <tr><td class="pos">粗跟踪</td><td>exp(−e / 8 mm) × g</td><td>3.0（2.0）</td><td class="w">上筷筷尖到目标点</td><td class="w">上一轮只看两筷尖的距离，横着剪开也能凑够间隙；改成量到目标点的三维距离，只有沿开合方向张开才算</td></tr>
+          <tr><td class="pos">精跟踪</td><td>exp(−e / 2 mm) × g</td><td>1.0</td><td class="w">逼近到毫米级</td><td class="w"><span class="tag-inf">推断</span>粗跟踪在误差几毫米时已接近满分，要另一项把它压下去</td></tr>
+          <tr><td class="pos">到位</td><td>[e &lt; 3 mm 且筷身没碰] × g</td><td>2.0（新）</td><td class="w">切过去并停住</td><td class="w">到位就给定额，比连续的跟踪分更直接；筷身碰着不算，“关”只能是筷尖相碰</td></tr>
+          <tr><td class="pos">参考姿势</td><td>1 / (1 + d² / (0.2 rad)²)，d = 目标关节角到这个握姿的开（或关）参考姿势的距离</td><td>2.0（新）</td><td class="w">开 / 关时手该摆成什么样</td><td class="w">每个握姿搜索时都存了一组开、一组关的关节角；长尾形式离得远也有方向，exp 形式离远了分数和梯度都是 0（v6、v7 因此没信号）</td></tr>
+          <tr><td class="pos">下筷筷尖不动</td><td>exp(−d<sub>尖</sub> / 5 mm)</td><td>1.0（1.5）</td><td class="w">下筷顶住不动</td><td class="w">只动上筷时两筷尖中点本来就要动，所以分开约束两根；<span class="tag-inf">推断</span>降权让跟踪和到位占大头</td></tr>
+          <tr><td class="pos">下筷握点不动</td><td>exp(−握点位移 / 3 mm)</td><td>0.5（0.75）</td><td class="w">下筷不在手里滑</td><td class="w">不约束握点的话，手沿筷子滑 6 cm 以内不会被发现</td></tr>
+          <tr><td class="pos">下筷不转</td><td>exp(−转角 / 4°)，含绕长轴滚</td><td>0.5（0.75）</td><td class="w">下筷朝向不变</td><td class="w"><span class="tag-inf">推断</span>筷尖、握点都不动时下筷还能绕长轴滚</td></tr>
+          <tr><td class="pos">上筷握点不动</td><td>exp(−握点位移 / 6 mm)</td><td>0.5</td><td class="w">上筷绕握点转，不整根平移</td><td class="w">人用筷子就是这样开合；<span class="tag-inf">推断</span>尺度比下筷宽一倍，因为上筷要动</td></tr>
+          <tr><td class="neg">筷身相碰</td><td>clip((1 mm − 筷身净距) / 1 mm, 0, 1)</td><td>1.5（新）</td><td class="w">筷尖段以外别碰</td><td class="w">用户要求两根不交叉、只有关上时筷尖相碰；上一轮 90% 的步筷身相碰</td></tr>
+          <tr><td class="neg">横向夹角</td><td>clip((夹角 − 2°) / 8°, 0, 1)</td><td>1.0（新）</td><td class="w">两根别横着剪开</td><td class="w">上一轮的“张开”主要是横剪；到 10° 直接判失败</td></tr>
+          <tr><td class="neg">握点间距</td><td>clip((12 mm − 间距) / 12 mm, 0, 1)</td><td>1.0（新）</td><td class="w">握持端别靠拢</td><td class="w">握持端碰上后筷尖就合不拢（上一轮的问题）；12 mm = 9 mm 筷身厚 + 3 mm 余量</td></tr>
+          <tr><td class="neg">前后错开</td><td>min(沿筷子方向的错开 / 30 mm, 1)</td><td>0.5</td><td class="w">两个筷尖别一前一后</td><td class="w"><span class="tag-inf">推断</span>筷尖错开就夹不住东西</td></tr>
+          <tr><td class="neg">偏离握姿</td><td>Σ(关节角 − 开局关节角)²，22 个关节</td><td>0.05</td><td class="w">手别离开局握姿太远</td><td class="w"><span class="tag-inf">推断</span>开局握姿是搜过、拿得稳的</td></tr>
+          <tr><td class="neg">筷子速度 / 力矩 / 功</td><td>两根重心速度之和；Σ 力矩²；min((Σ 力矩 × 关节速度)², 10)</td><td>0.3 / 0.1 / 0.5</td><td class="w">筷子别晃、手省力、动作别猛</td><td class="w">—</td></tr>
         </tbody>
       </table>
     </div>
-    <ul class="find">
-      <li><strong>跟踪分乘“下筷没动”的系数</strong>：不乘的话，挪下筷也能凑出间隙；下筷筷尖动 10 mm，跟踪分只剩 37%。</li>
-      <li><strong>“不动”类写成加分</strong>：掉了不另扣分，只是拿不到后面每步的分；每步回报一旦为负，早掉反而划算（v2 就学会了早掉）。</li>
-      <li><strong>目标</strong>：开局保持握姿原来的间隙 0.5–1.5 s，之后每 2–4 s 在 0–40 mm 里均匀重抽，20% 直接是 0（合上）。正在改成只有关（0）/ 开（30 mm）两个状态来回切。</li>
-    </ul>
+    <p class="ref">每步最多 +11.5。上一轮的“不偏出开合平面”加分已并进三维跟踪误差，“交叉”软扣分改成判失败。</p>
   </section>
 
   <section id="train">
     <h2>4. 训练记录</h2>
-    <p>第一轮（v1–v3）筷子位置随机、大致顺着手指伸出（和现在的朝向差约 150°），不像在夹东西；开合时两根一起动（每次开合下筷筷尖动 20.4 mm）。所以第二轮（v4）固定了朝向，奖励要求下筷不动。第一轮四种筷子里 SQ12 最好学；学生比老师差一个量级，因为第一轮的握姿大多碰不到指尖触觉垫，学生看不到筷子。</p>
+    <p>第一轮（v1–v3）筷子位置随机、大致顺着手指伸出，开合时两根一起动，不像在夹东西；第二轮（v4）固定朝向、要求下筷不动，但打不开、合不拢（原因见第 3 节）；第三轮（v5 起）换握姿、只练开 / 关两个状态。</p>
     <div class="tablewrap">
       <table class="dense" id="train-tab">
-        <thead><tr><th>筷子</th><th>类型</th><th>版本</th><th>重力 m/s²</th><th>步数</th><th>局数</th><th>用时</th><th>末段回报</th><th>60 秒不掉<br>（共 512）</th><th>间隙误差 mm<br>中位 / 平均</th><th>误差 2 mm 内</th><th>目标 0 时<br>间隙中位</th><th>0↔30 mm 切换<br>合上 / 张开中位</th><th>每次开合<br>下筷筷尖移动</th><th>备注</th></tr></thead>
+        <thead><tr><th>筷子</th><th>类型</th><th>版本</th><th>重力 m/s²</th><th>步数</th><th>局数</th><th>用时</th><th>末段回报</th><th>60 秒不掉<br>（共 512）</th><th>间隙中位 mm<br>开 / 关</th><th>1 秒内到位<br>开 / 关</th><th>每次开合<br>下筷筷尖移动</th><th>备注</th></tr></thead>
         <tbody>
-          <tr><td>START</td><td>老师</td><td>v1</td><td>2.0</td><td>0.81 亿</td><td>523,665</td><td>44 分钟</td><td>326</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">没采用：重力课程门槛太严，重力一直停在 2.0</td></tr>
-          <tr><td>START</td><td>老师</td><td>v2</td><td>2.0</td><td>0.33 亿</td><td>1,774,057</td><td>18 分钟</td><td>最低 −66</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">没采用：从 v1 续训，每步回报变负，局长从约 220 步掉到 15–32 步（<span class="tag-inf">推断</span>早掉反而亏得少）</td></tr>
-          <tr><td>START</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>2.00 亿</td><td>703,737</td><td>101 分钟</td><td>499</td><td>303</td><td>1.72 / 7.40</td><td>51%</td><td>12.8 mm</td><td>15.1 / 29.9 mm</td><td>20.4 mm</td><td class="w">第一轮采用的版本</td></tr>
-          <tr><td>STD</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>288,830</td><td>35 分钟</td><td>453</td><td>294</td><td>3.22 / 8.29</td><td>43%</td><td>7.2 mm</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3</td></tr>
-          <tr><td><strong>SQ12</strong></td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>237,397</td><td>31 分钟</td><td>894</td><td>356</td><td>0.40 / 1.97</td><td>82%</td><td>1.4 mm</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3；第一轮最好</td></tr>
-          <tr><td>FLAT</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>299,240</td><td>38 分钟</td><td>452</td><td>267</td><td>6.16 / 10.72</td><td>37%</td><td>17.5 mm</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3；第一轮最差</td></tr>
-          <tr><td>SQ12</td><td>学生</td><td>v3</td><td>9.81</td><td>1.00 亿</td><td>276,482</td><td>约 46 分钟</td><td>601</td><td>227</td><td>4.48 / 6.64</td><td>25%</td><td>7.1 mm</td><td class="na">没测</td><td class="na">没测</td><td class="w">看不到筷子：只有关节角 + 指尖触觉 + 目标</td></tr>
-          <tr><td><strong>START</strong></td><td>老师</td><td>v4</td><td>0.05 → 10.0</td><td>1.10 亿</td><td>381,535</td><td>56 分钟</td><td>约 950</td><td>459</td><td>5.60 / 8.31</td><td>33%</td><td>9.9 mm</td><td>10.3 / 27.6 mm</td><td>3.3 mm</td><td class="w">第二轮，现在的做法（第 3 节）</td></tr>
+          <tr><td>START</td><td>老师</td><td>v1</td><td>2.0</td><td>0.81 亿</td><td>523,665</td><td>44 分钟</td><td>326</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">没采用：重力课程门槛太严，重力一直停在 2.0</td></tr>
+          <tr><td>START</td><td>老师</td><td>v2</td><td>2.0</td><td>0.33 亿</td><td>1,774,057</td><td>18 分钟</td><td>最低 −66</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">没采用：从 v1 续训，每步回报变负，局长从约 220 步掉到 15–32 步（<span class="tag-inf">推断</span>早掉反而亏得少）</td></tr>
+          <tr><td>START</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>2.00 亿</td><td>703,737</td><td>101 分钟</td><td>499</td><td>303</td><td>29.9 / 15.1</td><td class="na">没测</td><td>20.4 mm</td><td class="w">第一轮：筷子朝向随机，两根一起动</td></tr>
+          <tr><td>STD</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>288,830</td><td>35 分钟</td><td>453</td><td>294</td><td>没测 / 7.2</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3</td></tr>
+          <tr><td>SQ12</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>237,397</td><td>31 分钟</td><td>894</td><td>356</td><td>没测 / 1.4</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3；第一轮最好（间隙误差中位 0.40 mm）</td></tr>
+          <tr><td>FLAT</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>299,240</td><td>38 分钟</td><td>452</td><td>267</td><td>没测 / 17.5</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3；第一轮最差</td></tr>
+          <tr><td>SQ12</td><td>学生</td><td>v3</td><td>9.81</td><td>1.00 亿</td><td>276,482</td><td>约 46 分钟</td><td>601</td><td>227</td><td>没测 / 7.1</td><td class="na">没测</td><td class="na">没测</td><td class="w">只有关节角 + 指尖触觉 + 目标，看不到筷子；间隙误差中位 4.48 mm，比老师差一个量级（第一轮握姿大多碰不到指尖触觉垫）</td></tr>
+          <tr><td>START</td><td>老师</td><td>v4</td><td>0.05 → 10.0</td><td>1.10 亿</td><td>381,535</td><td>56 分钟</td><td>约 950</td><td>453</td><td>27.6 / 10.3</td><td>0.3% / 0.1%</td><td>3.3 mm</td><td class="w">第二轮：固定朝向、下筷不动、连续目标 0–40 mm。没采用：打不开、合不拢，交叉 22% 的步、筷身相碰 90%</td></tr>
+          <tr><td>START</td><td>老师</td><td>v5</td><td>0.05（卡住）</td><td>0.21 亿（中止）</td><td>281,743</td><td>11 分钟</td><td>630</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">第三轮任务 + 旧握姿里筛的 60 个。失败：重力课程卡在 0.05</td></tr>
+          <tr><td>START</td><td>老师</td><td>v6</td><td>0.05 → 10.0</td><td>约 0.10 亿（中止）</td><td>225,229</td><td>8 分钟</td><td>约 510</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">换 113 个新握姿。失败：参考姿势奖励太宽，没信号</td></tr>
+          <tr><td>START</td><td>老师</td><td>v7</td><td>0.05 → 1.75</td><td>0.21 亿（中止）</td><td>278,903</td><td>13 分钟</td><td>约 600</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">参考奖励收窄。失败：重力只到 1.75</td></tr>
+          <tr><td><strong>START</strong></td><td>老师</td><td><strong>v8</strong></td><td>0.05 → 10.0</td><td>1.10 亿</td><td>428,538</td><td>57 分钟</td><td>1398</td><td>409</td><td>30.3 / 1.3</td><td>86% / 88%</td><td>1.4 mm</td><td class="w"><strong>采用</strong>（第 1 节）。动作幅度 1/60，参考奖励改长尾。这一行是全部 113 个握姿上的成绩</td></tr>
+          <tr><td>START</td><td>老师</td><td>v9</td><td>0.05 → 10.0</td><td>0.05 亿（中止）</td><td class="na">—</td><td>3 分钟</td><td>24</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">接着 v8 训，下筷三项奖励加倍。失败：续训的 bug（已修）</td></tr>
+          <tr><td>START</td><td>老师</td><td>v9b</td><td>10.0</td><td>1.10 亿</td><td>322,825</td><td>57 分钟</td><td>1850</td><td>381</td><td>30.2 / 1.6</td><td>84% / 91%</td><td>2.3 mm</td><td class="w">同 v9，修复后。没采用：掉得比 v8 多；回报和 v8 不可比（奖励权重不同）</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="ref">评估：512 个环境 × 60 秒，正常重力，随机化全开；间隙误差只算目标已保持 1 秒以上的步。v1–v3 于 2026-11-26 评估，v4 和 START v3 的最后两列于 2026-11-27。所有训练：16384 个环境，RTX 5090；随机化为手的 PD 刚度、阻尼 ×0.5–2，摩擦 ×0.7–1.5，关节噪声 ±0.02 rad，触觉增益 ×0.4–2.5；筷子摩擦 0.5–0.8，质量 ×0.8–1.25，重心沿长度 ±5 mm，随机外力。</p>
+    <p class="ref">评估：512 只手 × 60 秒，正常重力，随机化全开，手心朝上。v4 起目标每 3 秒在 0 和 30 mm 之间切，“到位”= 误差 &lt; 3 mm；v1–v3 是连续随机目标，“关”列是目标为 0 时的间隙。回报只在同一轮里可比。所有训练：16384 个环境，RTX 5090；随机化为手的 PD 刚度、阻尼 ×0.5–2，摩擦 ×0.7–1.5，关节噪声 ±0.02 rad，触觉增益 ×0.4–2.5；筷子摩擦 0.5–0.8，质量 ×0.8–1.25，重心沿长度 ±5 mm，随机外力。</p>
   </section>
 
   <section id="open">
     <h2>5. 没解决的</h2>
     <ul class="find">
-      <li><strong>打不开：</strong>v4 目标 30 mm 时张开中位 27.6 mm，随机目标下目标 ≥ 30 mm 时只有 24.4 mm。<span class="tag-inf">推断</span>原因（没验证）：跟踪分被“下筷不动”的系数压低；握得紧，留给上筷的余量小；训练没到头。</li>
-      <li><strong>合不拢：</strong>两轮目标 0 时间隙都在 10 mm 上下（START v3 12.8 mm，v4 9.9 mm）。</li>
-      <li><strong>握姿只有一个家族：</strong>1910 个握姿都是同一种夹法，和用户摆的手型不一样。</li>
-      <li><strong>只在手心朝上验证过：</strong>这个朝向下筷尖朝斜上方，夹不到面前或下方的东西。</li>
+      <li><strong>快切换跟不上：</strong>切换间隔不到 1 秒时，1 秒内到位只有开 57%、关 74%。</li>
+      <li><strong>没筛的握姿上掉得更多：</strong>全部 113 个握姿上 409 不掉，上一轮同样测法 453；掉落集中在少数握姿。</li>
+      <li><strong>换手的朝向会多掉一些，但不是全掉</strong>（上一轮模型 v4 + 旧握姿的数，新模型没测）：512 只里不掉的——手心朝上 449、手心朝下 431、指尖朝上 464、指尖朝下 414、拇指朝上 363、拇指朝下 379、随机朝向 402；最差是筷尖朝正下 293（上筷顺着自己的方向滑出去）。朝向随机化的训练还没做。</li>
+      <li><strong>没有学生模型：</strong>老师看得到筷子位姿，真手上没有这个信息。</li>
+      <li><strong>下筷开局偏一次：</strong>开局约 6 mm 的偏移，之后不动；<span class="tag-inf">推断</span>原因没查实。</li>
       <li><strong>怎么把筷子放进手里：</strong>已定走 Franka 带着手从桌上拿起来，还没开始。</li>
       <li><strong>仿真简化：</strong>筷子质量按打印估重（±20%）、当刚体算；手外壳摩擦按 0.1 算，没测过。</li>
     </ul>
@@ -368,7 +395,7 @@
 </main>
 
 <footer class="wrap foot">
-  仿真数字来自 sharpa-rl-lab-il3 的 logs/chopsticks_1126/ 和 logs/chopsticks_1127/（2026-11-27）；文献数字取自各篇原文，2026-11-26 核对。
+  仿真数字来自 sharpa-rl-lab-il3 的评估日志（第一、二轮 2026-11-26/27，第三轮 2026-11-29）；文献数字取自各篇原文，2026-11-26 核对。
 </footer>
 </body>
 </html>
