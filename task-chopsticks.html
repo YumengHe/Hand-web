@@ -26,7 +26,7 @@
   #reward-tab td.w { min-width: 180px; }
   .svgscroll { overflow-x: auto; max-width: 900px; }
   .svgscroll svg { min-width: 680px; }
-  .ori { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 20px; align-items: start; margin: 14px 0; }
+  .ori { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 20px; align-items: start; margin: 14px 0; }
   .ori .vids { margin: 0; max-width: 640px; }
   #ori-tab { min-width: 0; }
   #ori-tab td:nth-child(n+2), #ori-tab th:nth-child(n+2) { text-align: center; white-space: normal; }
@@ -67,10 +67,12 @@
 
   <section id="now">
     <h2>1. 现在做到哪（2026-12-01）</h2>
+    <p><strong>三个老师各有所长，没有一个全都好。</strong>数字都是 512 只手 × 60 秒里不掉的只数。</p>
     <ul class="find">
-      <li><strong>只在手心朝上用：v8 最好。</strong>目标每 3 秒在关（0）和开（30 mm）之间切，512 只手 × 60 秒：在它自己筛出的 65 个握姿上 465 只不掉，1 秒内到位开 98% / 关 95%，筷尖间隙中位开 30.5 / 关 0.9 mm；全部 113 个握姿上 409 只不掉、86% / 88%。每次开合下筷筷尖只动 1.2 mm，上筷 29.7 mm。</li>
-      <li><strong>要各朝向都能用：仍是 v10b 最好，但手心朝上比 v8 少 64 只不掉</strong>，逆着重力“合上”也不够好。为把手心朝上补回来又训了 v11、v12，都没达到目标、不采用（第 2 节）。正在试另外两种：从 v8 起步再扩到各朝向；让策略看到重力方向、从头训。</li>
-      <li>只有老师（能看到筷子位姿），没有能上真手的学生模型。</li>
+      <li><strong>只在手心朝上用：v8。</strong>手心朝上 426 只不掉；在它自己筛出的 65 个握姿上 465 只、1 秒内到位开 98% / 关 95%。只练过手心朝上，换朝向开合不行。</li>
+      <li><strong>不知道手朝哪：v10b。</strong>各朝向最均衡，但手心朝上只有 362。</li>
+      <li><strong>知道手朝哪：v14。</strong>训练时看得到重力方向。手心朝上 427（换种子重测 435），回到 v8 水平，侧着、指尖朝上也能开合；手心朝下掉得多（345，重测 361；v10b 是 416 / 424），逆着重力合上只有 30%。真手上要把手的朝向告诉它。</li>
+      <li><strong>逆着重力“合上”所有模型都不行：</strong>最好的 v10b 手心朝下 56%、指尖朝下 67%。</li>
     </ul>
     <div class="vids">
       <figure><video src="media/chop_v8_openclose_side.mp4" poster="media/chop_v8_openclose_side.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>v8，侧面：</strong>每 2 秒切一次开 / 关。橙 = 下筷（不动），蓝 = 上筷（开合）。</figcaption></figure>
@@ -79,7 +81,7 @@
 
     <h3 class="sub">下一步</h3>
     <ol class="find">
-      <li>训学生模型（只用关节角 + 指尖触觉），才能上真手。</li>
+      <li>朝向这条线等你定：先训学生模型（只用关节角 + 指尖触觉）上真手 / 再训一轮多练朝下的朝向 / 先查逆重力为什么合不上。</li>
       <li>从桌上拿起筷子（手装在 Franka 上，仿真里用写死的动作摸底）：单根能拿起，但捏起来的握法离开合握法很远，两条路待定，见<a href="task-chop-pickup.html">从桌上拿起筷子</a>。</li>
       <li>打印一对 START。第一次打印在第 3–4 层失败：防滑槽把第一层切成了几十个小块；已改设计。</li>
     </ol>
@@ -87,25 +89,23 @@
 
   <section id="orient">
     <h2>2. 换手的朝向</h2>
-    <p><strong>目标：</strong>手心朝上回到 v8 的水平（512 只里约 420 只不掉），其他朝向不比 v10b 差。<strong>现在还没有模型做到。</strong></p>
     <ul class="find">
-      <li><strong>v8</strong> 只练过手心朝上，手心朝下、指尖朝下几乎开合不了。<strong>v10b</strong> 每局朝向在整个球面上随机（第 4 节），各朝向大多能拿住、能张开，但逆着重力“合上”不够好，手心朝上退步。</li>
-      <li><strong>v11：</strong>一半的局手心朝上附近（偏离不超过 20°），一半全球面随机；看不到朝向。<strong>v12：</strong>朝向分布同 v11，另外让策略看到重力方向。两个都从 v10b 接着训。</li>
-      <li><strong>结果：</strong>手心朝上 v11、v12 都没回到 v8；逆着重力合上（手心朝下、指尖朝下）比 v10b 更差（56% → 41% / 37%，67% → 54% / 56%）。拇指朝下也略差（不掉 455 → 414 / 406，合上 90% → 81% / 84%）；其余朝向和 v10b 的差别在重测波动以内。两根交叉在四个模型、所有朝向下都是 0%。</li>
+      <li><strong>v12、v13、v14</strong> 都用一半手心朝上附近、一半全球面的朝向，并看得到重力方向，区别在起点：v12 从 v10b 接着训，v13 从 v8 接着训（1 亿步），v14 从头训（2.5 亿步）。只有 v14 把手心朝上补回到 v8；v12、v13 手心朝上没回来，逆重力合上比 v10b 更差，不采用。v11（同 v12 但看不到朝向）手心朝上只有 332，表里不列。</li>
+      <li><strong>把重力方向说反：</strong>给模型的方向故意取反、真实重力不变，手心朝上不掉数 v13 389 → 105，v12 376 → 281。能看到重力的模型确实按朝向换动作，真手上把朝向告诉错可能后果很重。v14 没做这个测试。</li>
     </ul>
     <div class="ori">
       <div class="tablewrap">
         <table class="dense" id="ori-tab">
-          <thead><tr><th>手的朝向</th><th>v8</th><th>v10b</th><th>v11</th><th>v12</th></tr></thead>
+          <thead><tr><th>手的朝向</th><th>v8</th><th>v10b</th><th>v12</th><th>v13</th><th>v14</th></tr></thead>
           <tbody>
-            <tr><td>手心朝上</td><td>426 / 88 / 92</td><td>362 / 79 / 97</td><td>332 / 81 / 96</td><td>376 / 80 / 97</td></tr>
-            <tr><td>手心朝下</td><td>243 / 10 / 3</td><td>416 / 93 / 56</td><td>398 / 85 / 41</td><td>423 / 92 / 37</td></tr>
-            <tr><td>拇指朝上</td><td>395 / 87 / 50</td><td>403 / 88 / 96</td><td>388 / 93 / 93</td><td>408 / 88 / 94</td></tr>
-            <tr><td>拇指朝下</td><td>325 / 34 / 10</td><td>455 / 95 / 90</td><td>414 / 95 / 81</td><td>406 / 95 / 84</td></tr>
-            <tr><td>指尖朝上</td><td>401 / 86 / 80</td><td>401 / 88 / 96</td><td>409 / 91 / 96</td><td>422 / 87 / 96</td></tr>
-            <tr><td>指尖朝下</td><td>320 / 11 / 3</td><td>417 / 94 / 67</td><td>386 / 92 / 54</td><td>400 / 93 / 56</td></tr>
-            <tr><td>筷尖朝正下</td><td>322 / 55 / 17</td><td>397 / 91 / 93</td><td>384 / 93 / 88</td><td>372 / 91 / 86</td></tr>
-            <tr><td>随机朝向</td><td>359 / 56 / 40</td><td>405 / 91 / 86</td><td>390 / 89 / 78</td><td>391 / 91 / 80</td></tr>
+            <tr><td>手心朝上</td><td>426 / 88 / 92</td><td>362 / 79 / 97</td><td>376 / 80 / 97</td><td>389 / 90 / 96</td><td>427 / 84 / 97</td></tr>
+            <tr><td>手心朝下</td><td>243 / 10 / 3</td><td>416 / 93 / 56</td><td>423 / 92 / 37</td><td>405 / 86 / 29</td><td>345 / 87 / 30</td></tr>
+            <tr><td>拇指朝上</td><td>395 / 87 / 50</td><td>403 / 88 / 96</td><td>408 / 88 / 94</td><td>389 / 91 / 89</td><td>374 / 86 / 93</td></tr>
+            <tr><td>拇指朝下</td><td>325 / 34 / 10</td><td>455 / 95 / 90</td><td>406 / 95 / 84</td><td>422 / 94 / 73</td><td>424 / 93 / 80</td></tr>
+            <tr><td>指尖朝上</td><td>401 / 86 / 80</td><td>401 / 88 / 96</td><td>422 / 87 / 96</td><td>427 / 91 / 93</td><td>416 / 85 / 95</td></tr>
+            <tr><td>指尖朝下</td><td>320 / 11 / 3</td><td>417 / 94 / 67</td><td>400 / 93 / 56</td><td>421 / 86 / 39</td><td>379 / 87 / 46</td></tr>
+            <tr><td>筷尖朝正下</td><td>322 / 55 / 17</td><td>397 / 91 / 93</td><td>372 / 91 / 86</td><td>358 / 85 / 67</td><td>361 / 86 / 83</td></tr>
+            <tr><td>随机朝向</td><td>359 / 56 / 40</td><td>405 / 91 / 86</td><td>391 / 91 / 80</td><td>400 / 89 / 70</td><td>382 / 88 / 77</td></tr>
           </tbody>
         </table>
       </div>
@@ -114,7 +114,7 @@
         <figure><video src="media/chop_v10b_tip_down.mp4" poster="media/chop_v10b_tip_down.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>v10b，筷尖朝正下。</strong>同一次录的 4 只里有 1 只在约 20 秒掉了（画面里只显示一只）。</figcaption></figure>
       </div>
     </div>
-    <p class="ref">每格 = 60 秒不掉（共 512）/ 1 秒内到位 开 % / 关 %。113 个握姿，每个朝向 512 只手 × 60 秒，目标 0 ↔ 30 mm 每 3 秒切一次，随机化全开。<strong>怎么读：</strong>同一个模型换一个评估随机种子重测，不掉数会变 30–40 只（例：v10b 筷尖朝正下 397 → 434），开 / 关 % 会变约 5 个点，差得比这小的不算真差别。手心朝上一行 v8 是 426、第 1 节是 409：这张表用“换重力方向”的方式测，和原测法略有不同（同一模型、同一握姿）。v10b 掉的几乎都是下筷（靠掌心那根）。</p>
+    <p class="ref">每格 = 60 秒不掉（共 512）/ 1 秒内到位 开 % / 关 %。113 个握姿，每个朝向 512 只手 × 60 秒，目标 0 ↔ 30 mm 每 3 秒切一次，随机化全开。<strong>怎么读：</strong>换一个评估随机种子重测，不掉数多数变 20 只以内、个别到 30–50 只（例：v10b 筷尖朝正下 397 → 434），开 / 关 % 变约 5 个点，差得比这小的不算真差别。两根交叉在所有模型、所有朝向下都是 0%。这张表用“换重力方向”的方式测，v8 手心朝上 426，原测法是 409（第 5 节）。</p>
   </section>
 
   <section id="sticks">
@@ -130,7 +130,7 @@
       <li><strong>任务：</strong>手固定，默认掌心朝上（同转圆柱）；两根自由刚体筷子；策略每 50 ms 给 22 个关节的目标角，每步最多改 1/60 rad（开和关的关节角只差约 0.14 rad，步子大了一步的噪声就和整个开合一样大）。目标只有关（0）和开（30 mm）两个值，每 1–3 秒切一次，四分之一的切换间隔是 0.4–1 秒的快切。间隙 = 两个筷尖中心的距离 − 筷尖厚度（START 5 mm）。</li>
       <li><strong>筷子朝向（固定）：</strong>横跨手指，筷尖朝小指外侧、往掌面上方翘、略朝手腕（用户 2026-11-27 确认）；开局只在 ±3 mm / ±3° 内抖。握点离握持端 80 mm，宽面朝开合方向。</li>
       <li><strong>握姿：</strong>上筷握点抬高，两根握点间距 21.5 mm，开局筷尖张开 30 mm、成 V 字。搜到 544 个握姿，其中开和关都做得到的 113 个用来训练；再按 v8 的成绩筛出 65 个。</li>
-      <li><strong>手的朝向（v10 起）：</strong>每一局重力方向在整个球面上随机；手和相机不动，等价于把手转到那个朝向。策略看不到重力方向，奖励、握姿都没改。</li>
+      <li><strong>手的朝向（v10 起）：</strong>每一局换重力方向，手和相机不动，等价于把手转到那个朝向；奖励、握姿都没改。v10b 全球面随机、看不到朝向；v11 起一半在手心朝上 20° 内、一半全球面；v12 起策略另外看得到重力方向。</li>
       <li><strong>失败：</strong>任一根重心离开局 &gt; 60 mm 或下降 &gt; 40 mm、间隙 &gt; 100 mm、下筷筷尖离开局 &gt; 50 mm、交叉（上筷任一处越到下筷另一侧，或横向夹角 &gt; 10°）；一局最长 20 秒。重力从 0.05 加到 10 m/s²，掉得少就加一档。</li>
     </ul>
 
@@ -236,24 +236,26 @@
       <table class="dense" id="train-tab">
         <thead><tr><th>筷子</th><th>类型</th><th>版本</th><th>重力 m/s²</th><th>步数</th><th>局数</th><th>用时</th><th>末段回报</th><th>60 秒不掉<br>（共 512）</th><th>间隙中位 mm<br>开 / 关</th><th>1 秒内到位<br>开 / 关</th><th>每次开合<br>下筷筷尖移动</th><th>备注</th></tr></thead>
         <tbody>
-          <tr><td>START</td><td>老师</td><td>v1</td><td>2.0</td><td>0.81 亿</td><td>523,665</td><td>44 分钟</td><td>326</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">没采用：重力课程门槛太严，重力一直停在 2.0</td></tr>
-          <tr><td>START</td><td>老师</td><td>v2</td><td>2.0</td><td>0.33 亿</td><td>1,774,057</td><td>18 分钟</td><td>最低 −66</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">没采用：从 v1 续训，每步回报变负，学会了早掉</td></tr>
+          <tr><td>START</td><td>老师</td><td>v1</td><td>2.0</td><td>0.81 亿</td><td>523,665</td><td>44 分钟</td><td>326</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">没采用：重力课程门槛太严，停在 2.0</td></tr>
+          <tr><td>START</td><td>老师</td><td>v2</td><td>2.0</td><td>0.33 亿</td><td>1,774,057</td><td>18 分钟</td><td>最低 −66</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">没采用：续训后学会了早掉</td></tr>
           <tr><td>START</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>2.00 亿</td><td>703,737</td><td>101 分钟</td><td>499</td><td>303</td><td>29.9 / 15.1</td><td class="na">没测</td><td>20.4 mm</td><td class="w">第一轮：筷子朝向随机，两根一起动</td></tr>
           <tr><td>STD</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>288,830</td><td>35 分钟</td><td>453</td><td>294</td><td>没测 / 7.2</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3</td></tr>
           <tr><td>SQ12</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>237,397</td><td>31 分钟</td><td>894</td><td>356</td><td>没测 / 1.4</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3；第一轮最好</td></tr>
           <tr><td>FLAT</td><td>老师</td><td>v3</td><td>4.0 → 9.81</td><td>0.66 亿</td><td>299,240</td><td>38 分钟</td><td>452</td><td>267</td><td>没测 / 17.5</td><td class="na">没测</td><td class="na">没测</td><td class="w">同 START v3；第一轮最差</td></tr>
-          <tr><td>SQ12</td><td>学生</td><td>v3</td><td>9.81</td><td>1.00 亿</td><td>276,482</td><td>约 46 分钟</td><td>601</td><td>227</td><td>没测 / 7.1</td><td class="na">没测</td><td class="na">没测</td><td class="w">看不到筷子；间隙误差中位 4.48 mm，比老师差一个量级</td></tr>
-          <tr><td>START</td><td>老师</td><td>v4</td><td>0.05 → 10.0</td><td>1.10 亿</td><td>381,535</td><td>56 分钟</td><td>约 950</td><td>453</td><td>27.6 / 10.3</td><td>0.3% / 0.1%</td><td>3.3 mm</td><td class="w">第二轮：固定朝向。没采用：打不开、合不拢，筷身相碰 90% 的步</td></tr>
+          <tr><td>SQ12</td><td>学生</td><td>v3</td><td>9.81</td><td>1.00 亿</td><td>276,482</td><td>约 46 分钟</td><td>601</td><td>227</td><td>没测 / 7.1</td><td class="na">没测</td><td class="na">没测</td><td class="w">看不到筷子；间隙误差中位 4.48 mm</td></tr>
+          <tr><td>START</td><td>老师</td><td>v4</td><td>0.05 → 10.0</td><td>1.10 亿</td><td>381,535</td><td>56 分钟</td><td>约 950</td><td>453</td><td>27.6 / 10.3</td><td>0.3% / 0.1%</td><td>3.3 mm</td><td class="w">第二轮：固定朝向。没采用：打不开、合不拢</td></tr>
           <tr><td>START</td><td>老师</td><td>v5</td><td>0.05（卡住）</td><td>0.21 亿（中止）</td><td>281,743</td><td>11 分钟</td><td>630</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">旧握姿里筛的 60 个。失败：重力卡在 0.05</td></tr>
           <tr><td>START</td><td>老师</td><td>v6</td><td>0.05 → 10.0</td><td>约 0.10 亿（中止）</td><td>225,229</td><td>8 分钟</td><td>约 510</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">换 113 个新握姿。失败：参考奖励太宽</td></tr>
           <tr><td>START</td><td>老师</td><td>v7</td><td>0.05 → 1.75</td><td>0.21 亿（中止）</td><td>278,903</td><td>13 分钟</td><td>约 600</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">参考奖励收窄。失败：重力只到 1.75</td></tr>
-          <tr><td><strong>START</strong></td><td>老师</td><td><strong>v8</strong></td><td>0.05 → 10.0</td><td>1.10 亿</td><td>428,538</td><td>57 分钟</td><td>1398</td><td>409</td><td>30.3 / 1.3</td><td>86% / 88%</td><td>1.4 mm</td><td class="w"><strong>采用</strong>（手心朝上）。动作幅度 1/60，参考奖励改长尾</td></tr>
+          <tr><td><strong>START</strong></td><td>老师</td><td><strong>v8</strong></td><td>0.05 → 10.0</td><td>1.10 亿</td><td>428,538</td><td>57 分钟</td><td>1398</td><td>409</td><td>30.3 / 1.3</td><td>86% / 88%</td><td>1.4 mm</td><td class="w"><strong>采用</strong>（手心朝上）</td></tr>
           <tr><td>START</td><td>老师</td><td>v9</td><td>0.05 → 10.0</td><td>0.05 亿（中止）</td><td class="na">—</td><td>3 分钟</td><td>24</td><td class="na">没评估</td><td class="na">没评估</td><td class="na">没测</td><td class="na">没测</td><td class="w">接着 v8 训，下筷奖励加倍。失败：续训 bug</td></tr>
           <tr><td>START</td><td>老师</td><td>v9b</td><td>10.0</td><td>1.10 亿</td><td>322,825</td><td>57 分钟</td><td>1850</td><td>381</td><td>30.2 / 1.6</td><td>84% / 91%</td><td>2.3 mm</td><td class="w">同 v9，修复后。没采用：掉得比 v8 多</td></tr>
           <tr><td>START</td><td>老师</td><td>v10</td><td>0.05 → 10.0<br>方向每局随机</td><td>1.50 亿</td><td>533,905</td><td>约 80 分钟</td><td>1548</td><td>346</td><td class="na">没测</td><td>85% / 98%</td><td class="na">没测</td><td class="w">v8 的配置 + 朝向随机；被 v10b 接着训</td></tr>
-          <tr><td><strong>START</strong></td><td>老师</td><td><strong>v10b</strong></td><td>10.0<br>方向每局随机</td><td>1.00 亿<br>（累计 2.50 亿）</td><td>284,061</td><td>约 52 分钟</td><td>1625</td><td>362</td><td class="na">没测</td><td>79% / 97%</td><td class="na">没测</td><td class="w">逆重力“合上”变好（手心朝下 40% → 56%），手心朝上“张开”变差（85% → 79%）。<strong>多朝向里最好</strong>；手心朝上仍用 v8</td></tr>
-          <tr><td>START</td><td>老师</td><td>v11</td><td>10.0<br>方向偏手心朝上</td><td>1.00 亿<br>（从 v10b 接着训）</td><td>299,558</td><td>58 分钟</td><td>1452</td><td>332</td><td class="na">没测</td><td>81% / 96%</td><td class="na">没测</td><td class="w">朝向一半在手心朝上 20° 内、一半全球面随机。没采用：手心朝上没回到 v8，逆重力合上比 v10b 差</td></tr>
-          <tr><td>START</td><td>老师</td><td>v12</td><td>10.0<br>同 v11</td><td>1.00 亿<br>（从 v10b 接着训）</td><td>295,856</td><td>58 分钟</td><td>1538</td><td>376</td><td class="na">没测</td><td>80% / 97%</td><td class="na">没测</td><td class="w">同 v11，另外输入重力方向。没采用：同 v11</td></tr>
+          <tr><td><strong>START</strong></td><td>老师</td><td><strong>v10b</strong></td><td>10.0<br>方向每局随机</td><td>1.00 亿<br>（累计 2.50 亿）</td><td>284,061</td><td>约 52 分钟</td><td>1625</td><td>362</td><td class="na">没测</td><td>79% / 97%</td><td class="na">没测</td><td class="w"><strong>采用</strong>（不知道朝向时）</td></tr>
+          <tr><td>START</td><td>老师</td><td>v11</td><td>10.0<br>偏手心朝上</td><td>1.00 亿<br>（从 v10b 接着训）</td><td>299,558</td><td>58 分钟</td><td>1452</td><td>332</td><td class="na">没测</td><td>81% / 96%</td><td class="na">没测</td><td class="w">没采用：手心朝上没回到 v8</td></tr>
+          <tr><td>START</td><td>老师</td><td>v12</td><td>10.0<br>同 v11 + 看得到重力</td><td>1.00 亿<br>（从 v10b 接着训）</td><td>295,856</td><td>58 分钟</td><td>1538</td><td>376</td><td class="na">没测</td><td>80% / 97%</td><td class="na">没测</td><td class="w">没采用：同 v11，逆重力合上更差</td></tr>
+          <tr><td>START</td><td>老师</td><td>v13</td><td>10.0<br>同 v12</td><td>1.00 亿<br>（从 v8 接着训）</td><td>294,237</td><td>57 分钟</td><td>1581</td><td>389</td><td class="na">没测</td><td>90% / 96%</td><td class="na">没测</td><td class="w">没采用：手心朝上没保住 v8</td></tr>
+          <tr><td><strong>START</strong></td><td>老师</td><td><strong>v14</strong></td><td>0.05 → 10.0<br>同 v12</td><td>2.50 亿<br>（从头训）</td><td>839,057</td><td>132 分钟</td><td>1621</td><td>427</td><td class="na">没测</td><td>84% / 97%</td><td class="na">没测</td><td class="w"><strong>候选</strong>（知道朝向时），没取代 v8 / v10b</td></tr>
         </tbody>
       </table>
     </div>
@@ -263,7 +265,7 @@
   <section id="open">
     <h2>6. 没解决的</h2>
     <ul class="find">
-      <li><strong>手心朝上和各朝向还不能兼得：</strong>各朝向都能用的 v10b 手心朝上退步、逆着重力合不上，v11、v12 都没解决（第 2 节）；正在试另外两种（第 1 节）。</li>
+      <li><strong>一个模型管不了所有朝向：</strong>v14 要知道手朝哪、手心朝下掉得多；逆着重力合上所有模型都不够（第 1 节）。</li>
       <li><strong>快切换跟不上（v8）：</strong>切换间隔不到 1 秒时，1 秒内到位只有开 57%、关 74%。</li>
       <li><strong>没有学生模型：</strong>老师看得到筷子位姿，真手上没有这个信息。</li>
       <li><strong>下筷开局偏一次：</strong>开局约 6 mm 的偏移，之后不动；<span class="tag-inf">推断</span>原因没查实。</li>
