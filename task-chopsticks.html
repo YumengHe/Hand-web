@@ -14,7 +14,7 @@
   .fig img { display: block; width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); border-radius: 0; }
   .fig figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
   #train-tab td:last-child { min-width: 270px; }
-  .fig.narrow img { max-width: 360px; }
+  .fig.wide img { max-width: none; background: #fff; cursor: zoom-in; }
   .tag-inf { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 0; padding: 0 4px; margin-right: 4px; white-space: nowrap; }
   .fig svg { display: block; width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); border-radius: 0; background: #fffdf8; }
   td.pos { border-left: 5px solid #2f7d6b; font-weight: 600; }
@@ -67,12 +67,13 @@
     <a href="#orient">2. 握法：竖握（待改）</a>
     <a href="#sticks">3. 筷子</a>
     <a href="#method">4. 现在的做法</a>
-    <a href="#train">5. 训练记录</a>
-    <a href="#open">6. 没解决的</a>
-    <a href="#works">7. 文献：机器人和仿真工作</a>
-    <a href="#human">8. 文献：人手怎么握、难在哪</a>
-    <a href="#us">9. 对 Sharpa Wave 的推断（调研时）</a>
-    <a href="#skipped">10. 搜到但没收的</a>
+    <a href="#real">5. 上真手：筷子贴标记 + 相机</a>
+    <a href="#train">6. 训练记录</a>
+    <a href="#open">7. 没解决的</a>
+    <a href="#works">8. 文献：机器人和仿真工作</a>
+    <a href="#human">9. 文献：人手怎么握、难在哪</a>
+    <a href="#us">10. 对 Sharpa Wave 的推断（调研时）</a>
+    <a href="#skipped">11. 搜到但没收的</a>
   </nav>
 
   <section id="now">
@@ -80,14 +81,14 @@
     <ul class="find">
       <li><strong>竖握第一版训出来了（老师 v16）：</strong>掌心朝下，512 只手 60 秒里 479 只不掉，1 秒内到位 开 96% / 关 91%；筷子和手掌平面约 89°，筷尖比手的最低点低约 67 mm。只测了一个随机种子。</li>
       <li><strong>但握法不对</strong>（你 12-04 看图后定的）：下筷夹在食指和中指根部之间；要改成两根都从虎口（拇指和食指之间）穿过。新握法在找，找到后先放图给你看，你认可了再训。</li>
-      <li>仍然只有老师（看得到筷子位姿），没有能上真手的学生模型。</li>
+      <li><strong>上真手打算不训学生：</strong>筷子贴色环、手腕支臂上的相机实时算出两根筷子的位置，直接给老师用（第 5 节）；老师要按相机给得出的信息和误差、延迟重训一轮。</li>
     </ul>
     <h3 class="sub">下一步</h3>
     <ol class="find">
-      <li>找两根都走虎口的竖握 → 放图给你看 → 你认可后训练。</li>
-      <li>新任务“筷子夹东西”（你 12-04 定的）：在开合的基础上，筷尖下方放一个小物体，夹住加分、没夹住扣分，物体由轻到重。握法搜索交回后开始建。</li>
+      <li>找两根都走虎口的竖握 → 放图给你看 → 你认可后训练（按相机能给的信息训）。</li>
+      <li>新任务“筷子夹东西”（你 12-04 定的）：筷尖下方放一个小物体，夹住加分、没夹住扣分，物体由轻到重。</li>
       <li>任务 3：用新握法训练<a href="task-chop-pickup.html">从筷架上拿起筷子</a>。</li>
-      <li>打印一对 START。第一次打印在第 3–4 层失败（防滑槽把第一层切成了几十个小块），已改设计。</li>
+      <li>打印一对 START（第一次打印失败后已改设计）；设计相机支臂。</li>
     </ol>
   </section>
 
@@ -96,7 +97,7 @@
     <p><strong>第一版竖握（v16）：</strong>掌心朝下时两根筷子和手掌平面成约 89°。下筷从食指和中指的掌指关节之间穿过（被两根手指夹着，这是被否的地方）；上筷在食指掌指关节的拇指一侧，朝拇指一侧开合。v16 用了 55 个在掌心朝下的重力下开、合都够得着的竖握。</p>
     <div class="grip-pair">
       <figure class="fig"><a href="media/chop_grip_vertical_89deg.png" target="_blank"><img src="media/chop_grip_vertical_89deg.png" alt="第一版竖握的示意图：掌心朝下，两根筷子接近垂直朝下，筷尖比手的最低点低约 67 mm" loading="lazy"></a><figcaption><strong>第一版竖握，约 89°</strong>：左为侧面（从拇指一侧看），右为正面（从指尖一侧看），虚线是上筷合上时的位置。手是按关节角算出的点云，示意图，不是渲染。点图看大图。</figcaption></figure>
-      <div class="vids"><figure><video src="media/chop_vertical_palm_down.mp4" poster="media/chop_vertical_palm_down.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>v16 掌心朝下开合</strong>（从手腕一侧看，画面已转成重力朝下）。这是第一版竖握，下筷夹在食指和中指根部之间，握法待改。</figcaption></figure></div>
+      <div class="vids"><figure><video src="media/chop_vertical_palm_down.mp4" poster="media/chop_vertical_palm_down.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>v16 掌心朝下开合</strong>（正面：从指尖一侧水平看过去，画面已转成重力朝下）。这是第一版竖握，下筷夹在食指和中指根部之间，握法待改。</figcaption></figure></div>
     </div>
     <p><strong>v16 在各朝向</strong>（512 只手 × 60 秒，55 个握法；交叉都是 0%）：</p>
     <div class="tablewrap">
@@ -108,22 +109,20 @@
         </tbody>
       </table>
     </div>
-    <p><strong>原来的斜握（v15 及以前）：</strong>下筷和手掌平面只成约 31°，掌心朝下时筷尖伸不到手的下方，夹不到桌上的东西；最好是 v15 掌心朝下 426 只不掉、开 / 关 94% / 84%。</p>
+    <p>原来的斜握（v15 及以前）下筷和手掌平面只成约 31°，掌心朝下时筷尖伸不到手的下方，夹不到桌上的东西，所以改竖握。</p>
   </section>
 
   <section id="sticks">
     <h2>3. 筷子</h2>
-    <p>设计了 7 种，都是 240 mm 长，握持端粗、筷尖细。现在只用 <strong>START</strong>：握持段扁方 14×9 mm、带防滑横槽，筷尖平头 8×5 mm、带横纹，打印估重 14.1 g。其余 6 种（STD 标准中式、SQ9 / SQ12 / SQ15 方截面三档、RD9 圆、FLAT 扁）是对照，只在第一轮用过。设计文件在 Hand 仓库 <code>prints/chopsticks/</code>。</p>
-    <figure class="fig narrow"><img src="media/chop_variants_iso.png" alt="7 种筷子并排的渲染图" loading="lazy"><figcaption>7 种筷子。</figcaption></figure>
-    <p class="ref">估重按 PLA、3 圈墙 + 15% 填充算，误差约 ±20%。手的食指指尖宽 14.4 mm。</p>
+    <p>只用 <strong>START</strong>：240 mm 长，握持段扁方 14×9 mm、带防滑横槽，筷尖平头 8×5 mm、带横纹，打印估重 14.1 g（PLA、3 圈墙 + 15% 填充，±20%）。另外 6 种（STD 标准中式、SQ9 / SQ12 / SQ15 方截面、RD9 圆、FLAT 扁）只在第一轮做过对照（训练表）。设计文件在 Hand 仓库 <code>prints/chopsticks/</code>。</p>
   </section>
 
   <section id="method">
     <h2>4. 现在的做法</h2>
     <ul class="find">
       <li><strong>任务：</strong>手固定；两根自由刚体筷子；策略每 50 ms 给 22 个关节的目标角，每步最多改 1/60 rad（开和关的关节角只差约 0.14 rad，步子大了一步的噪声就和整个开合一样大）。目标只有关（0）和开（30 mm）两个值，每 1–3 秒切一次，四分之一的切换间隔是 0.4–1 秒的快切。间隙 = 两个筷尖中心的距离 − 筷尖厚度（START 5 mm）。</li>
-      <li><strong>握法：</strong>筷子在手里的位置由握法定（第 2 节），开局只在 ±3 mm / ±3° 内抖，筷尖张开 30 mm。v6–v14 用掌心朝上筛出的 113 个斜握，v15 用掌心朝下筛出的 42 个斜握，v16 用 55 个第一版竖握。</li>
-      <li><strong>手的朝向：</strong>每一局换重力方向，手和相机不动，等价于把手转到那个朝向。v8 及以前只练掌心朝上；v10b 全球面随机；v12–v14 一半在掌心朝上附近、一半全球面，并看得到重力方向；v15、v16 七成在掌心朝下 30° 内、三成全球面，看不到重力方向。奖励各版相同。</li>
+      <li><strong>握法：</strong>筷子在手里的位置由握法定（第 2 节），开局只在 ±3 mm / ±3° 内抖，筷尖张开 30 mm。各版用的握法见训练表。</li>
+      <li><strong>手的朝向：</strong>每一局换重力方向，手不动，等价于把手转到那个朝向：七成在掌心朝下 30° 内、三成全球面随机，策略看不到重力方向。</li>
       <li><strong>失败：</strong>任一根重心离开局 &gt; 60 mm 或下降 &gt; 40 mm、间隙 &gt; 100 mm、下筷筷尖离开局 &gt; 50 mm、交叉（上筷任一处越到下筷另一侧，或横向夹角 &gt; 10°）；一局最长 20 秒。重力从 0.05 加到 10 m/s²，掉得少就加一档。</li>
     </ul>
     <h3 class="sub" id="reward">奖励</h3>
@@ -222,8 +221,31 @@
     <p class="ref">每步最多 +11.5。上一轮的“不偏出开合平面”加分已并进三维跟踪误差，“交叉”软扣分改成判失败。</p>
   </section>
 
+  <section id="real">
+    <h2>5. 上真手：筷子贴标记 + 相机</h2>
+    <p>老师靠两根筷子的准确位置来控制，真手上本来没有这个信息，原计划要另训一个不看筷子位置的学生。改成在筷子上贴标记、用相机实时算出筷子位置直接给老师，就不用训学生。条件是老师要按“相机给得出的信息 + 误差和延迟”重训一轮：现在它看的是仿真里的准确值，而且它看的 24 项里摩擦系数和筷子绕自身长轴的转角相机给不了，重训时去掉或换掉。以下是纯几何计算，没上真手、没实测。</p>
+    <ul class="find">
+      <li><strong>相机：</strong>原来那台 RealSense D405，装在从手腕法兰伸出的支臂上，位于手腕的拇指侧后方（离手腕中心往拇指一侧约 150 mm、往后约 60 mm），斜着朝前看整根筷子，离筷子约 190 mm；竖着装（长边沿筷子方向）。随手一起动，标定一次就行，不用知道机械臂在哪。</li>
+      <li><strong>标记：</strong>每根筷子贴 4 圈 8 mm 宽的哑光色环，离握持端 15、40、185、210 mm，两根用不同颜色；筷尖最后 25 mm 不贴，留给夹东西。握在手里的那段被手指挡住，所以只贴手背上方的尾段和手下方靠筷尖的一段。不用二维码类标记：筷子太窄，而且两根的宽面互相对着。</li>
+    </ul>
+    <figure class="fig wide"><a href="media/chop_camera_layout.png" target="_blank"><img src="media/chop_camera_layout.png" alt="相机和标记的布置示意：侧面、正面、俯视三联，画了手、两根筷子、色环位置、两个相机位和视锥、桌面线" loading="lazy"></a><figcaption>相机和色环的位置（掌心朝下、筷子朝下）：左侧面、中正面、右俯视。绿色是推荐的支臂相机，紫色是贴手腕背面的第二选择，阴影是各自的视野；方块是色环。手是按关节角算出的点云，示意图。点图看大图。</figcaption></figure>
+    <div class="tablewrap">
+      <table class="dense">
+        <thead><tr><th>相机位置</th><th>两根都算得出的时间比例</th><th>预计筷尖误差</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td class="w"><strong>支臂，拇指侧后方斜看（推荐）</strong></td><td>100%</td><td>约 0.3 mm</td><td class="w">不挡路，随手动</td></tr>
+          <tr><td class="w">贴在手腕背面，只看尾段（第二选择）</td><td>99%</td><td>约 2.8 mm</td><td class="w">最紧凑、不用支臂；但筷尖位置是从尾段外推 200 mm 得到的</td></tr>
+          <tr><td class="w">支臂，拇指正侧面</td><td>57%</td><td>约 4.8 mm</td><td class="w">下筷被上筷挡住</td></tr>
+          <tr><td class="w">固定在桌面，离筷子 300 mm</td><td>97%（手转向时最差 89%）</td><td>约 0.8 mm（最差约 11 mm）</td><td class="w">D405 只能看 7–50 cm，还要知道手在哪</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ref">按第一版竖握算：55 个握法的开合 + v16 评估轨迹，共 1275 个姿态。误差只含随机部分，按相机参数估，没有实测；握法改成走虎口后要重算。</p>
+    <p><strong>比误差更要紧的是延迟：</strong>相机一帧加处理约 50–100 ms（估计），策略晚 1–2 步才看到；按评估轨迹算，晚 1 步筷尖间隙差约 2 mm、晚 2 步约 3.5 mm。所以重训时加：延迟 1–2 步、每个点约 1 mm 噪声、每局固定偏移约 ±4 mm（标定和深度误差）、约 5% 随机丢帧并偶尔连续丢 0.25–0.5 秒。</p>
+  </section>
+
   <section id="train">
-    <h2>5. 训练记录</h2>
+    <h2>6. 训练记录</h2>
     <div class="tablewrap">
       <table class="dense" id="train-tab">
         <thead><tr><th>筷子</th><th>类型</th><th>版本</th><th>重力 m/s²</th><th>步数</th><th>局数</th><th>用时</th><th>末段回报</th><th>60 秒不掉<br>（共 512）</th><th>间隙中位 mm<br>开 / 关</th><th>1 秒内到位<br>开 / 关</th><th>每次开合<br>下筷筷尖移动</th><th>备注</th></tr></thead>
@@ -257,18 +279,21 @@
   </section>
 
   <section id="open">
-    <h2>6. 没解决的</h2>
+    <h2>7. 没解决的</h2>
     <ul class="find">
-      <li><strong>握法待定：</strong>第一版竖握被否，要找两根都从虎口穿过的竖握。风险：这只手的虎口宽 31–38 mm，比筷子粗，能不能像人那样用虎口托住下筷还不知道，正在试。</li>
-      <li><strong>从筷架上拿起筷子（任务 3）：</strong>改用训练来做（你定的），排在新握法之后。之前用写死的动作在 Franka 上摸底的结果见<a href="task-chop-pickup.html">从桌上拿起筷子</a>。</li>
-      <li><strong>快切换跟不上（v8，斜握、掌心朝上）：</strong>切换间隔不到 1 秒时，1 秒内到位只有开 57%、关 74%。</li>
+      <li><strong>握法待定：</strong>要找两根都从虎口穿过的竖握。风险：这只手的虎口宽 31–38 mm，比筷子粗，能不能像人那样用虎口托住下筷还不知道，正在试。</li>
+      <li><strong>标记识别还没做：</strong>从图像里找色环、算筷子位置的算法还没写。</li>
+      <li><strong>D405 没实测：</strong>真实噪声和帧率都没测，1280×720 时可能只有 30 帧。</li>
+      <li><strong>相机支臂：</strong>还没设计；先要量机械臂末段外形和法兰安装孔。</li>
+      <li><strong>从筷架上拿起筷子（任务 3）：</strong>改用训练来做（你定的），排在新握法之后；之前在 Franka 上用写死的动作摸底的结果见<a href="task-chop-pickup.html">从桌上拿起筷子</a>。</li>
+      <li><strong>快切换跟不上：</strong>旧斜握（v8）切换间隔不到 1 秒时，1 秒内到位只有开 57%、关 74%；竖握没测。</li>
       <li><strong>下筷开局偏一次：</strong>开局约 6 mm 的偏移，之后不动；<span class="tag-inf">推断</span>原因没查实。</li>
       <li><strong>仿真简化：</strong>筷子质量按打印估重（±20%）、当刚体算；手外壳摩擦按 0.1 算，没测过。</li>
     </ul>
   </section>
 
   <section id="works">
-    <h2>7. 文献：机器人和仿真工作</h2>
+    <h2>8. 文献：机器人和仿真工作</h2>
     <p class="route-note">前 5 篇是筷子本身，后 4 篇是紧邻方向（多指手用镊子 / 夹子等开合工具、把筷子当考题的基准和综述）。9 篇都在<a href="papers.html">文献库</a>里，前 5 篇和 POMDAR 带细标签“用筷子”。</p>
     <div class="tablewrap">
       <table class="dense">
@@ -380,7 +405,7 @@
   </section>
 
   <section id="human">
-    <h2>8. 文献：人手怎么握、难在哪</h2>
+    <h2>9. 文献：人手怎么握、难在哪</h2>
     <ul class="find">
       <li><strong>下筷不动、上筷开合。</strong>标准握法下筷握住不动、上筷负责开合，惯用手的下筷显著更稳（Choji、Saito 2024，<a href="https://doi.org/10.1589/jpts.36.551" target="_blank" rel="noopener">34 人动捕</a>）；综述把下筷归为固定抓握、上筷归为手内操作。</li>
       <li><strong>标准握法最好学。</strong>人手理论上 243 种握法、合理的 17 种，标准握法在仿真里学得最快、回报最高（Chopsticks Gripping Styles）；人身上传统钳式比剪刀式完成得更快（Shimomura 2020，<a href="https://doi.org/10.1186/s40101-020-00223-z" target="_blank" rel="noopener">8 人练 5 天</a>）。握法内部差别也大（Chen 2009，<a href="https://doi.org/10.1007/978-3-642-03889-1_110" target="_blank" rel="noopener">11 人</a>）。</li>
@@ -391,7 +416,7 @@
   </section>
 
   <section id="us">
-    <h2>9. 对 Sharpa Wave 的推断（调研时）</h2>
+    <h2>10. 对 Sharpa Wave 的推断（调研时）</h2>
     <ul class="find">
       <li><span class="tag-inf">推断</span>自由度：Sharpa 四指根部能侧摆 ±18°，拇指第二关节也能侧摆（见<a href="compare.html">两只手的区别</a>），满足 POMDAR 说的“要有侧摆”；够不够握筷子，真手没测。</li>
       <li><span class="tag-inf">推断</span>触觉：镊子那篇缺的正是指尖触觉；Sharpa 每个指尖有 60×60 触觉阵列，可能能发现筷子打滑。没测。</li>
@@ -399,14 +424,14 @@
   </section>
 
   <section id="skipped">
-    <h2>10. 搜到但没收的</h2>
+    <h2>11. 搜到但没收的</h2>
     <p class="ref">核实不了（原始页面 403 或要付费）：TUAT/Karlsruhe 五指仿人手、Development of robot system for meal support using chopsticks、Grasp and Transport Control of a Chopsticks-Type Robot（弹性关节二指手）、Yamauchi 2010。和筷子关系远：KIWI（arXiv 2609.22809，“chopstick gripper”只是采数据用的铰链夹爪）、Mana（arXiv 2606.13677）、腹腔镜“筷子”手术机器人、软体驱动器筷子机器人。</p>
   </section>
 
 </main>
 
 <footer class="wrap foot">
-  仿真数字来自 sharpa-rl-lab-il3 的评估日志（第一、二轮 2026-11-26/27，第三轮 2026-11-29，朝向随机 2026-11-29 至 12-01，竖握 2026-12-04）；文献数字取自各篇原文，2026-11-26 核对。
+  仿真数字来自 sharpa-rl-lab-il3 的评估日志（第一、二轮 2026-11-26/27，第三轮 2026-11-29，朝向随机 2026-11-29 至 12-01，竖握 2026-12-04；相机方案是 12-04 的几何计算）；文献数字取自各篇原文，2026-11-26 核对。
 </footer>
 </body>
 </html>
