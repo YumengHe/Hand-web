@@ -1,6 +1,6 @@
 # 灵巧手学习站
 
-灵巧手（Sharpa Wave、无极 2）的学习笔记和论文索引站点。纯静态页面，无构建步骤、无依赖。
+灵巧手（Sharpa Wave、舞肌 2）的学习笔记和论文索引站点。纯静态页面，无构建步骤、无依赖。
 
 ## 启动
 
@@ -20,7 +20,7 @@ nohup ./serve.sh > /tmp/hand-web.log 2>&1 &
 - `index.html`：首页，只放各页面的入口
 - `papers.html` / `app.js`：文献库（搜索、按任务/按方法筛选、排序、星标）
 - `style.css`：所有页面共用的样式
-- `compare.html`：无极 2 和 Sharpa Wave 两只手的区别
+- `compare.html`：舞肌 2 和 Sharpa Wave 两只手的区别
 - `setup.html`：Sharpa 开箱、固定、接线、连电脑、关机
 - `start.html`：只用手的入门五步（带打勾进度）
 - `task-rotate.html`：任务 1，手里转圆柱（sharpa-rl-lab）：流程、观测和动作、奖励、真手准备、我们的进度

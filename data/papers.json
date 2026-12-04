@@ -355,7 +355,7 @@
    "tool"
   ],
   "mount": "arm",
-  "mount_note": "已核对原文：装在 UR5e 机械臂上。用了两种手：LEAP 和 无极（WUJI，20 自由度）。",
+  "mount_note": "已核对原文：装在 UR5e 机械臂上。用了两种手：LEAP 和 舞肌（WUJI，20 自由度）。",
   "did": "用剪刀剪、用螺丝刀拧。每个任务只看一条人类示范，在两种真手上做成。",
   "subtasks": [
    "tool_use",
