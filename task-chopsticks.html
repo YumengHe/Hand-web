@@ -11,12 +11,12 @@
   #works table.dense td.w:nth-child(8) { min-width: 200px; }
   .find li { margin: 6px 0; }
   .fig { margin: 14px 0; }
-  .fig img { display: block; width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .fig img { display: block; width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); border-radius: 0; }
   .fig figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
   #train-tab td:last-child { min-width: 270px; }
   .fig.narrow img { max-width: 360px; }
-  .tag-inf { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-right: 4px; white-space: nowrap; }
-  .fig svg { display: block; width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fffdf8; }
+  .tag-inf { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 0; padding: 0 4px; margin-right: 4px; white-space: nowrap; }
+  .fig svg { display: block; width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); border-radius: 0; background: #fffdf8; }
   td.pos { border-left: 5px solid #2f7d6b; font-weight: 600; }
   td.neg { border-left: 5px solid #b4532a; font-weight: 600; }
   tr:has(td.pos) td { background: #e3f1e6; }
@@ -190,7 +190,7 @@
       </svg></div>
       <figcaption>奖励里几何项量的东西（示意，不按比例）：纸面是开合平面，实心蓝是“开”、虚线蓝是“关”，括号里是该项得分降到 0.37 的距离。图上没画的：横向夹角（从开合方向看两根的夹角，&gt; 2° 扣分、&gt; 10° 判失败）和关节空间里的参考姿势项。</figcaption>
     </figure>
-    <p class="ref"><span class="hg" style="padding:0 6px;border-radius:4px">绿底 = 加分</span> <span class="hb" style="padding:0 6px;border-radius:4px">红底 = 扣分</span>。每步（50 ms）算一次，一局最长 400 步。G* = 目标（0 或 30 mm），e = 跟踪误差（见图），d<sub>尖</sub> = 下筷筷尖离开局的距离，g = exp(−max(d<sub>尖</sub> − 3 mm, 0) / 10 mm)。权重列括号里是上一轮（v4）的值。</p>
+    <p class="ref"><span class="hg" style="padding:0 6px;border-radius: 0">绿底 = 加分</span> <span class="hb" style="padding:0 6px;border-radius: 0">红底 = 扣分</span>。每步（50 ms）算一次，一局最长 400 步。G* = 目标（0 或 30 mm），e = 跟踪误差（见图），d<sub>尖</sub> = 下筷筷尖离开局的距离，g = exp(−max(d<sub>尖</sub> − 3 mm, 0) / 10 mm)。权重列括号里是上一轮（v4）的值。</p>
     <div class="tablewrap">
       <table class="dense" id="reward-tab">
         <thead><tr><th>项</th><th>式子</th><th>权重</th><th>管什么</th><th>为什么这样设</th></tr></thead>
