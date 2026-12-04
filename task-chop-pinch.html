@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任务 4：筷子夹东西 · 灵巧手</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .find li { margin: 6px 0; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); background: #fff; cursor: zoom-in; }
+  .fig figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  #lines td:first-child { white-space: nowrap; font-weight: 600; }
+  #lines td { min-width: 200px; }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="mast-top">
+      <nav class="sitenav" aria-label="站内导航">
+        <a class="ghost" href="index.html">← 首页</a>
+        <span class="navgroup navtasks"><span class="navlabel">任务</span>
+          <a class="ghost" href="task-rotate.html">任务 1：转圆柱</a>
+          <a class="ghost" href="task-chopsticks.html">任务 2：用筷子</a>
+          <a class="ghost" href="task-chop-pickup.html">任务 3：拿起筷子</a>
+          <span class="ghost is-current" aria-current="page">任务 4：夹东西</span>
+        </span>
+        <span class="navgroup"><span class="navlabel">知识</span>
+          <a class="ghost" href="start.html">入门五步</a>
+          <a class="ghost" href="compare.html">两只手的区别</a>
+          <a class="ghost" href="setup.html">开箱和接线</a>
+          <a class="ghost" href="control-modes.html">控制模式</a>
+          <a class="ghost" href="units.html">单位和限制</a>
+          <a class="ghost" href="sims.html">仿真平台</a>
+          <a class="ghost" href="papers.html">文献库</a>
+        </span>
+      </nav>
+    </div>
+    <h1>任务 4：筷子夹东西</h1>
+    <p class="lede">在任务 2（握住筷子、上筷开合）的基础上，用筷子夹住台子上的一个小方块。两套奖励各训一条线：稠密线 v17 和稀疏线 s1、s2、s3……</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="toc" aria-label="目录">
+    <a href="#now">1. 现状（2026-12-04）</a>
+    <a href="#task">2. 任务定义</a>
+    <a href="#lines">3. 两条线</a>
+    <a href="#probe">4. 训练前的摸底（冒烟测试）</a>
+    <a href="#open">5. 已知问题</a>
+    <a href="#train">6. 训练记录</a>
+  </nav>
+
+  <section id="now">
+    <h2>1. 现状（2026-12-04）</h2>
+    <ul class="find">
+      <li><strong>已备好：</strong>环境、两套奖励、评估和训练脚本。</li>
+      <li><strong>还没训练：</strong>等下班后说开始，一个一个跑：稠密 v17 约 2 小时 20 分，稀疏 s1 约 3 小时 45 分。</li>
+      <li><strong>主要风险：</strong>稀疏线从头训，学不学得动要训了才知道（摸底见第 4 节）。</li>
+    </ul>
+  </section>
+
+  <section id="task">
+    <h2>2. 任务定义</h2>
+    <figure class="fig"><a href="media/chop_pinch_task_diagram.png" target="_blank"><img src="media/chop_pinch_task_diagram.png" alt="筷子夹东西示意：左为正面看的场景和夹住的三个条件，右上为一局 10 秒的时间轴，右下为两套奖励各项和权重" loading="lazy"></a><figcaption>场景、“夹住”的判定、一局的时间轴、两套奖励各项和权重。点图看大图。</figcaption></figure>
+    <ul class="find">
+      <li><strong>场景：</strong>手固定、掌心朝下；筷尖下方有个小台子，上面放一个方块（边长 14 / 18 / 22 mm，5–20 g），每局位置随机。</li>
+      <li><strong>一局 10 秒：</strong>前 2 秒台子在、不给分；第 2 秒台子降走 60 mm（手没有手臂抬不起来，用撤台子代替“拿起来”）；之后是考核段，物体或筷子掉了这局就结束。</li>
+      <li><strong>“夹住”</strong>= 三条同时成立：两根筷子都碰着方块；方块在两筷尖中间附近（离筷尖连线 &lt; 12 mm）；方块离开台面 &gt; 4 mm。</li>
+      <li><strong>由轻到重：</strong>成功率（到局末还夹着的比例）超过 60% 就加重一档，直到正常重力。</li>
+    </ul>
+  </section>
+
+  <section id="lines">
+    <h2>3. 两条线</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th>稠密线 v17</th><th>稀疏线 s1、s2、s3……</th></tr></thead>
+        <tbody>
+          <tr><td>目的</td><td>让现有握法学会夹东西</td><td>不告诉它怎么握，看它自己能找出什么握法</td></tr>
+          <tr><td>奖励</td><td>任务 2 现有的各项（权重不变，目标间隙改成“方块宽度 − 3 mm”）+ 物体相关的项</td><td>只有三项：夹着每步 +4、物体掉了 −200、筷子掉了 −200</td></tr>
+          <tr><td>起点</td><td>从 v16（任务 2 竖握的模型）接着训</td><td>从头训</td></tr>
+          <tr><td>握法</td><td>第一版竖握，55 个握姿</td><td>5 类握法混在一起共 2909 个：竖握 327、走虎口约 72° 的 1826、走虎口约 63° 的 742、拇指 + 食指 9、随机搜出来的 5；每类抽到的机会相同</td></tr>
+          <tr><td>约束</td><td>下筷不许动、不许交叉</td><td>都不管，允许在手里换握法</td></tr>
+          <tr><td>步数</td><td>1.5 亿</td><td>2.5 亿</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>两条线不混着训；比较只看成功率，不看分数（两种分数不可比）。</p>
+  </section>
+
+  <section id="probe">
+    <h2>4. 训练前的摸底（几分钟的冒烟测试，不是正式评估）</h2>
+    <ul class="find">
+      <li><strong>v16 不训练直接夹正常重量的方块（1495 局）：</strong>到局末还夹着 39.7%，一直没夹起来 36.6%，夹住后又掉 20.7%，筷子掉 3.0%。方块越大越容易：14 mm 29.7%、18 mm 41.4%、22 mm 49.6%。稠密线起点就有信号。</li>
+      <li><strong>稀疏线随机起步（20539 局）：</strong>到局末还夹着 0 局，考核段里夹着的步约 5–6%，有零星正分。如果学不动，备选是加一个两级信号（两根都碰着也给一点分），到时再定。</li>
+    </ul>
+  </section>
+
+  <section id="open">
+    <h2>5. 已知问题 / 没验证的</h2>
+    <ul class="find">
+      <li>一次开 16384 个并行环境时仿真不正常（原因没查清），所以用 8192 个。</li>
+      <li>稀疏线分析“学出了什么握法”的代码还没被成功的数据走过。</li>
+      <li>走虎口的握法开局时台子会不会碰到手指，没检查。</li>
+    </ul>
+  </section>
+
+  <section id="train">
+    <h2>6. 训练记录</h2>
+    <p>还没有训练。每次正式训练一行，列和任务 2 的训练表一致（类型、重力、步数、局数、用时、分数、随机化配置），另加成功率。</p>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  数字来自 sharpa-rl-lab-il3 的仿真冒烟测试（2026-12-04），没有训练。
+</footer>
+</body>
+</html>
