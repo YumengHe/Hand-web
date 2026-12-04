@@ -29,9 +29,8 @@
   .grip-pair { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; align-items: start; }
   .grip-pair .fig { margin: 6px 0; }
   .grip-pair .fig img { max-width: none; background: #fff; cursor: zoom-in; }
-  .sticks-row { display: grid; grid-template-columns: 360px minmax(0, 460px); gap: 20px; align-items: start; }
-  .sticks-row .vids { grid-template-columns: 1fr; margin: 14px 0; }
-  @media (max-width: 900px) { .grip-pair, .sticks-row { grid-template-columns: 1fr; } }
+  .grip-pair .vids { grid-template-columns: 1fr; margin: 6px 0; }
+  @media (max-width: 900px) { .grip-pair { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -65,7 +64,7 @@
 
   <nav class="toc" aria-label="目录">
     <a href="#now">1. 现在做到哪</a>
-    <a href="#orient">2. 握法：从斜握换成竖握</a>
+    <a href="#orient">2. 握法：竖握（待改）</a>
     <a href="#sticks">3. 筷子</a>
     <a href="#method">4. 现在的做法</a>
     <a href="#train">5. 训练记录</a>
@@ -79,44 +78,51 @@
   <section id="now">
     <h2>1. 现在做到哪（2026-12-04）</h2>
     <ul class="find">
-      <li><strong>握法换成“竖握”</strong>（你 12-04 定的）：掌心朝下时两根筷子接近垂直朝下，筷尖比手的最低点低约 70 mm，能够到手下方的东西。原来的斜握筷尖伸不到手下方，夹不到桌上的东西（第 2 节）。</li>
-      <li><strong>老师 v16 用竖握训练中，结果未出</strong>：12-04 09:32 开始，从头训，目标 2.5 亿步；还没有评估数字和视频。</li>
+      <li><strong>竖握第一版训出来了（老师 v16）：</strong>掌心朝下，512 只手 60 秒里 479 只不掉，1 秒内到位 开 96% / 关 91%；筷子和手掌平面约 89°，筷尖比手的最低点低约 67 mm。只测了一个随机种子。</li>
+      <li><strong>但握法不对</strong>（你 12-04 看图后定的）：下筷夹在食指和中指根部之间；要改成两根都从虎口（拇指和食指之间）穿过。新握法在找，找到后先放图给你看，你认可了再训。</li>
       <li>仍然只有老师（看得到筷子位姿），没有能上真手的学生模型。</li>
     </ul>
     <h3 class="sub">下一步</h3>
     <ol class="find">
-      <li>v16 训完 → 评估，录掌心朝下的视频。</li>
-      <li>用竖握训练“从筷架上拿起筷子”。</li>
+      <li>找两根都走虎口的竖握 → 放图给你看 → 你认可后训练。</li>
+      <li>新任务“筷子夹东西”（你 12-04 定的）：在开合的基础上，筷尖下方放一个小物体，夹住加分、没夹住扣分，物体由轻到重。握法搜索交回后开始建。</li>
+      <li>任务 3：用新握法训练<a href="task-chop-pickup.html">从筷架上拿起筷子</a>。</li>
       <li>打印一对 START。第一次打印在第 3–4 层失败（防滑槽把第一层切成了几十个小块），已改设计。</li>
     </ol>
   </section>
 
   <section id="orient">
-    <h2>2. 握法：从斜握换成竖握</h2>
-    <p><strong>竖握：</strong>掌心朝下时两根筷子和手掌平面成约 87°–89°。下筷从食指和中指的掌指关节之间穿过；上筷在食指掌指关节的拇指一侧，朝拇指一侧开合。搜到 339 个握法，其中在掌心朝下的重力下开、合都够得着的 55 个，v16 用这 55 个。</p>
-    <p><strong>原来的斜握（v15 及以前）：</strong>下筷和手掌平面只成约 31°，横着穿过手掌（和指尖方向成约 125°），掌心朝下时筷尖伸不到手的下方。</p>
+    <h2>2. 握法：竖握（待改）</h2>
+    <p><strong>第一版竖握（v16）：</strong>掌心朝下时两根筷子和手掌平面成约 89°。下筷从食指和中指的掌指关节之间穿过（被两根手指夹着，这是被否的地方）；上筷在食指掌指关节的拇指一侧，朝拇指一侧开合。v16 用了 55 个在掌心朝下的重力下开、合都够得着的竖握。</p>
     <div class="grip-pair">
-      <figure class="fig"><a href="media/chop_grip_vertical_89deg.png" target="_blank"><img src="media/chop_grip_vertical_89deg.png" alt="竖握的示意图：掌心朝下，两根筷子接近垂直朝下，筷尖比手的最低点低约 70 mm" loading="lazy"></a><figcaption><strong>竖握，约 89°</strong>：左为侧面（从拇指一侧看），右为正面（从指尖一侧看），虚线是上筷合上时的位置。手是按关节角算出的点云，示意图，不是渲染。点图看大图。</figcaption></figure>
-      <figure class="fig"><a href="media/chop_grip_old_31deg.png" target="_blank"><img src="media/chop_grip_old_31deg.png" alt="原来斜握的示意图：侧面看下筷和手掌平面约 31°，正对手心看筷子斜着横过手掌" loading="lazy"></a><figcaption><strong>原来的斜握，约 31°</strong>：左为侧面（掌心朝下），右为正对手心。按几何画的示意图，不是渲染。点图看大图。</figcaption></figure>
+      <figure class="fig"><a href="media/chop_grip_vertical_89deg.png" target="_blank"><img src="media/chop_grip_vertical_89deg.png" alt="第一版竖握的示意图：掌心朝下，两根筷子接近垂直朝下，筷尖比手的最低点低约 67 mm" loading="lazy"></a><figcaption><strong>第一版竖握，约 89°</strong>：左为侧面（从拇指一侧看），右为正面（从指尖一侧看），虚线是上筷合上时的位置。手是按关节角算出的点云，示意图，不是渲染。点图看大图。</figcaption></figure>
+      <div class="vids"><figure><video src="media/chop_vertical_palm_down.mp4" poster="media/chop_vertical_palm_down.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>v16 掌心朝下开合</strong>（从手腕一侧看，画面已转成重力朝下）。这是第一版竖握，下筷夹在食指和中指根部之间，握法待改。</figcaption></figure></div>
     </div>
-    <p><strong>握法要在掌心朝下的重力下找：</strong>斜握是在掌心朝上时找的，“合上”靠重力把上筷压下去；翻成掌心朝下，重力反而把上筷拉开，113 个斜握里还能合上的只有 19 个。斜握重新按掌心朝下筛过后（42 个），v15 掌心朝下做到 512 只里 426 只 60 秒不掉、1 秒内到位 开 94% / 关 84%，代价是掌心朝上变差（150 只）。这是斜握能做到的最好结果，各版数字见第 5 节。</p>
+    <p><strong>v16 在各朝向</strong>（512 只手 × 60 秒，55 个握法；交叉都是 0%）：</p>
+    <div class="tablewrap">
+      <table class="dense">
+        <thead><tr><th>手的朝向</th><th>掌心朝下</th><th>掌心朝下 30° 内随机</th><th>指尖往下栽 30°</th><th>指尖抬起 30°</th><th>指尖朝下</th><th>掌心朝上（对照）</th></tr></thead>
+        <tbody>
+          <tr><td>60 秒不掉（共 512）</td><td>479</td><td>469</td><td>452</td><td>429</td><td>386</td><td>416</td></tr>
+          <tr><td>1 秒内到位 开 / 关</td><td>96% / 91%</td><td>98% / 92%</td><td>97% / 90%</td><td>94% / 85%</td><td>89% / 75%</td><td>90% / 85%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>原来的斜握（v15 及以前）：</strong>下筷和手掌平面只成约 31°，掌心朝下时筷尖伸不到手的下方，夹不到桌上的东西；最好是 v15 掌心朝下 426 只不掉、开 / 关 94% / 84%。</p>
   </section>
 
   <section id="sticks">
     <h2>3. 筷子</h2>
     <p>设计了 7 种，都是 240 mm 长，握持端粗、筷尖细。现在只用 <strong>START</strong>：握持段扁方 14×9 mm、带防滑横槽，筷尖平头 8×5 mm、带横纹，打印估重 14.1 g。其余 6 种（STD 标准中式、SQ9 / SQ12 / SQ15 方截面三档、RD9 圆、FLAT 扁）是对照，只在第一轮用过。设计文件在 Hand 仓库 <code>prints/chopsticks/</code>。</p>
-    <div class="sticks-row">
-      <figure class="fig narrow"><img src="media/chop_variants_iso.png" alt="7 种筷子并排的渲染图" loading="lazy"><figcaption>7 种筷子。</figcaption></figure>
-      <div class="vids"><figure><video src="media/chop_v8_openclose_side.mp4" poster="media/chop_v8_openclose_side.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>START 开合是什么样</strong>（v8、掌心朝上、旧的斜握）：每 2 秒切一次开 / 关。橙 = 下筷（不动），蓝 = 上筷（开合）；两根不交叉，关上时只有筷尖相碰。</figcaption></figure></div>
-    </div>
-    <p class="ref">估重按 PLA、3 圈墙 + 15% 填充算，误差约 ±20%。手的食指指尖宽 14.4 mm；虎口 31–38 mm，比任何一种筷子都粗，没法像人那样用虎口托住下筷（推断）。</p>
+    <figure class="fig narrow"><img src="media/chop_variants_iso.png" alt="7 种筷子并排的渲染图" loading="lazy"><figcaption>7 种筷子。</figcaption></figure>
+    <p class="ref">估重按 PLA、3 圈墙 + 15% 填充算，误差约 ±20%。手的食指指尖宽 14.4 mm。</p>
   </section>
 
   <section id="method">
     <h2>4. 现在的做法</h2>
     <ul class="find">
       <li><strong>任务：</strong>手固定；两根自由刚体筷子；策略每 50 ms 给 22 个关节的目标角，每步最多改 1/60 rad（开和关的关节角只差约 0.14 rad，步子大了一步的噪声就和整个开合一样大）。目标只有关（0）和开（30 mm）两个值，每 1–3 秒切一次，四分之一的切换间隔是 0.4–1 秒的快切。间隙 = 两个筷尖中心的距离 − 筷尖厚度（START 5 mm）。</li>
-      <li><strong>握法：</strong>筷子在手里的位置由握法定（第 2 节），开局只在 ±3 mm / ±3° 内抖，筷尖张开 30 mm。v6–v14 用掌心朝上筛出的 113 个斜握，v15 用掌心朝下筛出的 42 个斜握，v16 用 55 个竖握。</li>
+      <li><strong>握法：</strong>筷子在手里的位置由握法定（第 2 节），开局只在 ±3 mm / ±3° 内抖，筷尖张开 30 mm。v6–v14 用掌心朝上筛出的 113 个斜握，v15 用掌心朝下筛出的 42 个斜握，v16 用 55 个第一版竖握。</li>
       <li><strong>手的朝向：</strong>每一局换重力方向，手和相机不动，等价于把手转到那个朝向。v8 及以前只练掌心朝上；v10b 全球面随机；v12–v14 一半在掌心朝上附近、一半全球面，并看得到重力方向；v15、v16 七成在掌心朝下 30° 内、三成全球面，看不到重力方向。奖励各版相同。</li>
       <li><strong>失败：</strong>任一根重心离开局 &gt; 60 mm 或下降 &gt; 40 mm、间隙 &gt; 100 mm、下筷筷尖离开局 &gt; 50 mm、交叉（上筷任一处越到下筷另一侧，或横向夹角 &gt; 10°）；一局最长 20 秒。重力从 0.05 加到 10 m/s²，掉得少就加一档。</li>
     </ul>
@@ -242,18 +248,19 @@
           <tr><td>START</td><td>老师</td><td>v12</td><td>10.0<br>同 v11 + 看得到重力</td><td>1.00 亿<br>（从 v10b 接着训）</td><td>295,856</td><td>58 分钟</td><td>1538</td><td>376</td><td class="na">没测</td><td>80% / 97%</td><td class="na">没测</td><td class="w">没采用：同 v11，逆重力合上更差</td></tr>
           <tr><td>START</td><td>老师</td><td>v13</td><td>10.0<br>同 v12</td><td>1.00 亿<br>（从 v8 接着训）</td><td>294,237</td><td>57 分钟</td><td>1581</td><td>389</td><td class="na">没测</td><td>90% / 96%</td><td class="na">没测</td><td class="w">没采用：掌心朝上没保住 v8</td></tr>
           <tr><td>START</td><td>老师</td><td>v14</td><td>0.05 → 10.0<br>同 v12</td><td>2.50 亿<br>（从头训）</td><td>839,057</td><td>132 分钟</td><td>1621</td><td>427</td><td class="na">没测</td><td>84% / 97%</td><td class="na">没测</td><td class="w">掌心朝上回到 v8 水平，掌心朝下合上差；不再是重点</td></tr>
-          <tr><td><strong>START</strong></td><td>老师</td><td><strong>v15</strong></td><td>10.0<br>70% 掌心朝下 30° 内<br>+ 30% 全球面；<br>42 个掌心朝下握法</td><td>1.20 亿<br>（从 v10b 接着训）</td><td>336,428</td><td>65 分钟</td><td>1613</td><td>426<br>（掌心朝下）</td><td class="na">没测</td><td>94% / 84%<br>（掌心朝下）</td><td class="na">没测</td><td class="w">斜握掌心朝下最好；被竖握取代；单个种子</td></tr>
+          <tr><td>START</td><td>老师</td><td>v15</td><td>10.0<br>70% 掌心朝下 30° 内<br>+ 30% 全球面；<br>42 个掌心朝下握法</td><td>1.20 亿<br>（从 v10b 接着训）</td><td>336,428</td><td>65 分钟</td><td>1613</td><td>426<br>（掌心朝下）</td><td class="na">没测</td><td>94% / 84%<br>（掌心朝下）</td><td class="na">没测</td><td class="w">斜握掌心朝下最好；被竖握取代；单个种子</td></tr>
+          <tr><td><strong>START</strong></td><td>老师</td><td><strong>v16</strong></td><td>0.05 → 10.0<br>70% 掌心朝下 30° 内<br>+ 30% 全球面；<br>55 个竖握握法</td><td>2.50 亿<br>（从头训）</td><td>702,189</td><td>127 分钟</td><td>2278</td><td>479<br>（掌心朝下）</td><td class="na">没测</td><td>96% / 91%<br>（掌心朝下）</td><td class="na">没测</td><td class="w">竖握第一版；数字达标，但握法被否（下筷夹在指缝里），未采用；单个种子</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="ref">评估：512 只手 × 60 秒，正常重力，随机化全开，除 v15 外都是掌心朝上。v4 起目标每 3 秒在 0 和 30 mm 之间切，“到位”= 误差 &lt; 3 mm；v1–v3 是连续随机目标，“关”列是目标为 0 时的间隙。v8–v14 在全部 113 个握法上测，v10 起用“换重力方向”的方式测；v15 是掌心朝下、42 个握法。回报只在同一轮、同一套奖励权重下可比。所有训练：16384 个环境，RTX 5090；随机化为手的 PD 刚度、阻尼 ×0.5–2，摩擦 ×0.7–1.5，关节噪声 ±0.02 rad，触觉增益 ×0.4–2.5；筷子摩擦 0.5–0.8，质量 ×0.8–1.25，重心沿长度 ±5 mm，随机外力。</p>
+    <p class="ref">评估：512 只手 × 60 秒，正常重力，随机化全开，除 v15、v16 外都是掌心朝上。v4 起目标每 3 秒在 0 和 30 mm 之间切，“到位”= 误差 &lt; 3 mm；v1–v3 是连续随机目标，“关”列是目标为 0 时的间隙。v8–v14 在全部 113 个握法上测，v10 起用“换重力方向”的方式测；v15 是掌心朝下、42 个握法，v16 是掌心朝下、55 个竖握。回报只在同一轮、同一套奖励权重下可比。所有训练：16384 个环境，RTX 5090；随机化为手的 PD 刚度、阻尼 ×0.5–2，摩擦 ×0.7–1.5，关节噪声 ±0.02 rad，触觉增益 ×0.4–2.5；筷子摩擦 0.5–0.8，质量 ×0.8–1.25，重心沿长度 ±5 mm，随机外力。</p>
   </section>
 
   <section id="open">
     <h2>6. 没解决的</h2>
     <ul class="find">
-      <li><strong>下筷在手里的角度：</strong>已定为竖握（第 2 节），效果等 v16。</li>
-      <li><strong>从筷架上拿起筷子：</strong>改用训练来做（你定的），用竖握，排在 v16 之后。之前用写死的动作在 Franka 上摸底的结果见<a href="task-chop-pickup.html">从桌上拿起筷子</a>。</li>
+      <li><strong>握法待定：</strong>第一版竖握被否，要找两根都从虎口穿过的竖握。风险：这只手的虎口宽 31–38 mm，比筷子粗，能不能像人那样用虎口托住下筷还不知道，正在试。</li>
+      <li><strong>从筷架上拿起筷子（任务 3）：</strong>改用训练来做（你定的），排在新握法之后。之前用写死的动作在 Franka 上摸底的结果见<a href="task-chop-pickup.html">从桌上拿起筷子</a>。</li>
       <li><strong>快切换跟不上（v8，斜握、掌心朝上）：</strong>切换间隔不到 1 秒时，1 秒内到位只有开 57%、关 74%。</li>
       <li><strong>下筷开局偏一次：</strong>开局约 6 mm 的偏移，之后不动；<span class="tag-inf">推断</span>原因没查实。</li>
       <li><strong>仿真简化：</strong>筷子质量按打印估重（±20%）、当刚体算；手外壳摩擦按 0.1 算，没测过。</li>
@@ -399,7 +406,7 @@
 </main>
 
 <footer class="wrap foot">
-  仿真数字来自 sharpa-rl-lab-il3 的评估日志（第一、二轮 2026-11-26/27，第三轮 2026-11-29，朝向随机 2026-11-29 至 12-01）；文献数字取自各篇原文，2026-11-26 核对。
+  仿真数字来自 sharpa-rl-lab-il3 的评估日志（第一、二轮 2026-11-26/27，第三轮 2026-11-29，朝向随机 2026-11-29 至 12-01，竖握 2026-12-04）；文献数字取自各篇原文，2026-11-26 核对。
 </footer>
 </body>
 </html>
