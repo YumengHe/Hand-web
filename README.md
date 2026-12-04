@@ -17,17 +17,24 @@ nohup ./serve.sh > /tmp/hand-web.log 2>&1 &
 
 ## 结构
 
-- `index.html`：首页，只放各页面的入口
-- `papers.html` / `app.js`：文献库（搜索、按任务/按方法筛选、排序、星标）
-- `style.css`：所有页面共用的样式
-- `compare.html`：舞肌 2 和 Sharpa Wave 两只手的区别
-- `setup.html`：Sharpa 开箱、固定、接线、连电脑、关机
-- `start.html`：只用手的入门五步（带打勾进度）
+- `index.html`：首页，只放各页面的入口，分“我们的任务”和“知识”两类
+- `style.css`：所有页面共用的样式。各页顶部的站内导航（`nav.sitenav`：首页 / 任务 / 知识）是每页手写的同一份 HTML，加页面时每页都要改，本页写成 `<span class="ghost is-current">`
+
+我们的任务：
+
 - `task-rotate.html`：任务 1，手里转圆柱（sharpa-rl-lab）：流程、观测和动作、奖励、真手准备、我们的进度
 - `task-chopsticks.html`：任务 2，用筷子（已有工作总表、人手握筷子研究、路线、难点、对我们的意义）；相关文章在文献库里带细标签 `chopsticks`
 - `task-chop-pickup.html`：任务 3，从桌上拿起筷子（手装在 Franka 上；目前是写死动作的仿真摸底）
-- `sims.html`：仿真平台（Isaac Gym / Sim / Lab、Newton、MuJoCo）的上下级和对比，以及和我们任务的关系
+
+知识：
+
+- `start.html`：只用手的入门五步（带打勾进度）
+- `compare.html`：舞肌 2 和 Sharpa Wave 两只手的区别
+- `setup.html`：Sharpa 开箱、固定、接线、连电脑、关机
+- `control-modes.html`：Sharpa Wave 的控制模式（零力、位置、导纳、MIT）
 - `units.html`：单位（Hz、ms、度/弧度、速度/加速度）和 Sharpa Wave 的物理限制（关节范围、速度、力矩），带 Hz 换算和平滑过渡计算器
+- `sims.html`：仿真平台（Isaac Gym / Sim / Lab、Newton、MuJoCo）的上下级和对比，以及和我们任务的关系
+- `papers.html` / `app.js`：文献库（搜索、按任务/按方法筛选、排序、星标）
 - `data/papers.json`：全部论文数据，页面唯一的数据来源
 - `data/subtasks.json`：细分任务标签表（`key`、`name`、`plain`、`parent`），卡片上的任务标签和第二级筛选都从这里读
 

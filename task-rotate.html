@@ -31,17 +31,23 @@
 <header class="masthead">
   <div class="wrap">
     <div class="mast-top">
-      <span class="mast-actions">
+      <nav class="sitenav" aria-label="站内导航">
         <a class="ghost" href="index.html">← 首页</a>
-        <a class="ghost" href="papers.html">文献库</a>
-        <a class="ghost" href="compare.html">两只手的区别</a>
-        <a class="ghost" href="start.html">入门五步</a>
-        <a class="ghost" href="setup.html">Sharpa 开箱和接线</a>
-        <a class="ghost" href="units.html">单位和限制</a>
-        <a class="ghost" href="sims.html">仿真平台</a>
-        <a class="ghost" href="task-chopsticks.html">任务 2：用筷子</a>
-        <a class="ghost" href="task-chop-pickup.html">任务 3：拿起筷子</a>
-      </span>
+        <span class="navgroup navtasks"><span class="navlabel">任务</span>
+          <span class="ghost is-current" aria-current="page">任务 1：转圆柱</span>
+          <a class="ghost" href="task-chopsticks.html">任务 2：用筷子</a>
+          <a class="ghost" href="task-chop-pickup.html">任务 3：拿起筷子</a>
+        </span>
+        <span class="navgroup"><span class="navlabel">知识</span>
+          <a class="ghost" href="start.html">入门五步</a>
+          <a class="ghost" href="compare.html">两只手的区别</a>
+          <a class="ghost" href="setup.html">开箱和接线</a>
+          <a class="ghost" href="control-modes.html">控制模式</a>
+          <a class="ghost" href="units.html">单位和限制</a>
+          <a class="ghost" href="sims.html">仿真平台</a>
+          <a class="ghost" href="papers.html">文献库</a>
+        </span>
+      </nav>
     </div>
     <h1>任务 1：手里转圆柱</h1>
     <p class="lede">让 Sharpa Wave 把手里的圆柱绕竖直轴一直转下去。用的是 Sharpa 官方的 <a href="https://github.com/sharpa-robotics/sharpa-rl-lab" target="_blank" rel="noopener">sharpa-rl-lab</a>：仿真里用强化学习训练，再部署到真手。</p>
