@@ -26,10 +26,12 @@
   #reward-tab td.w { min-width: 180px; }
   .svgscroll { overflow-x: auto; max-width: 900px; }
   .svgscroll svg { min-width: 680px; }
-  .grip-pair { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; align-items: start; }
+  .grip-pair { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
   .grip-pair .fig { margin: 6px 0; }
   .grip-pair .fig img { max-width: none; background: #fff; cursor: zoom-in; }
-  .grip-pair .vids { grid-template-columns: 1fr; margin: 6px 0; }
+  .grip-pair .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 6px 0; max-width: 900px; }
+  .grip-pair .fig img { max-width: 900px; }
+  @media (max-width: 700px) { .grip-pair .vids { grid-template-columns: 1fr; } }
   @media (max-width: 900px) { .grip-pair { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -97,7 +99,7 @@
     <p><strong>第一版竖握（v16）：</strong>掌心朝下时两根筷子和手掌平面成约 89°。下筷从食指和中指的掌指关节之间穿过（被两根手指夹着，这是被否的地方）；上筷在食指掌指关节的拇指一侧，朝拇指一侧开合。v16 用了 55 个在掌心朝下的重力下开、合都够得着的竖握。</p>
     <div class="grip-pair">
       <figure class="fig"><a href="media/chop_grip_vertical_89deg.png" target="_blank"><img src="media/chop_grip_vertical_89deg.png" alt="第一版竖握的示意图：掌心朝下，两根筷子接近垂直朝下，筷尖比手的最低点低约 67 mm" loading="lazy"></a><figcaption><strong>第一版竖握，约 89°</strong>：左为侧面（从拇指一侧看），右为正面（从指尖一侧看），虚线是上筷合上时的位置。手是按关节角算出的点云，示意图，不是渲染。点图看大图。</figcaption></figure>
-      <div class="vids"><figure><video src="media/chop_vertical_palm_down.mp4" poster="media/chop_vertical_palm_down.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>v16 掌心朝下开合</strong>（正面：从指尖一侧水平看过去，画面已转成重力朝下）。这是第一版竖握，下筷夹在食指和中指根部之间，握法待改。</figcaption></figure></div>
+      <div class="vids"><figure><video src="media/chop_vertical_palm_down.mp4" poster="media/chop_vertical_palm_down.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>v16 掌心朝下开合，正面</strong>（从指尖一侧水平看）。第一版竖握：下筷夹在食指和中指根部之间，握法待改。</figcaption></figure><figure><video src="media/chop_vertical_palm_down_side.mp4" poster="media/chop_vertical_palm_down_side.jpg" controls loop muted playsinline preload="metadata"></video><figcaption><strong>同一段，侧面</strong>（从拇指一侧看）。仿真里只换了重力方向，画面已转成重力朝下。</figcaption></figure></div>
     </div>
     <p><strong>v16 在各朝向</strong>（512 只手 × 60 秒，55 个握法；交叉都是 0%）：</p>
     <div class="tablewrap">
