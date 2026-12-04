@@ -24,7 +24,7 @@ nohup ./serve.sh > /tmp/hand-web.log 2>&1 &
 
 - `task-rotate.html`：任务 1，手里转圆柱（sharpa-rl-lab）：流程、观测和动作、奖励、真手准备、我们的进度
 - `task-chopsticks.html`：任务 2，用筷子（已有工作总表、人手握筷子研究、路线、难点、对我们的意义）；相关文章在文献库里带细标签 `chopsticks`
-- `task-chop-pickup.html`：任务 3，从桌上拿起筷子（手装在 Franka 上；目前是写死动作的仿真摸底）
+- `task-chop-pickup.html`：任务 3，从筷架上拿起两根筷子（掌心朝下；目前只有写死动作的仿真摸底，训练未开始）
 
 知识：
 
