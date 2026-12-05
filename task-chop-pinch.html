@@ -7,21 +7,28 @@
 <link rel="stylesheet" href="style.css">
 <style>
   .find li { margin: 6px 0; }
-  .fig { margin: 14px 0; }
-  .fig img { display: block; width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); background: #fff; cursor: zoom-in; }
+  .fig { margin: 0; }
+  .fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; cursor: zoom-in; }
   .fig figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
-  #lines td:first-child { white-space: nowrap; font-weight: 600; }
-  #lines td { min-width: 200px; }
-  .vids.pinch { grid-template-columns: 3fr 2fr; align-items: start; max-width: 620px; }
-  @media (max-width: 560px) { .vids.pinch { grid-template-columns: 1fr; } }
-  #task .fig img { max-width: 720px; }
-  .res { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
-  @media (max-width: 900px) { .res { grid-template-columns: 1fr; } }
-  .res .fig { margin: 0; }
-  table.cmp { margin: 0; }
+  .vids.grip { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 960px; }
+  .vids.grip figure.fig { border: 1px solid var(--line); }
+  .vids.grip figure.fig img { border: 0; }
+  .vids.grip figure.fig figcaption { padding: 8px 12px; margin: 0; }
+  @media (max-width: 760px) { .vids.grip { grid-template-columns: 1fr; } }
+  .res { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 240px; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .res { grid-template-columns: minmax(0, 1fr); } }
   .res p { margin: 10px 0 0; }
-  table.runs td.w2 { min-width: 9em; }
+  table.cmp { margin: 0; }
   table.cmp td:not(:first-child) { white-space: nowrap; }
+  .sub2 figure { margin: 0; }
+  .sub2 figure + figure { margin-top: 12px; }
+    .sub2 video { display: block; width: 100%; height: auto; background: #000; }
+  .sub2 figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .taskdef { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 16px; }
+  @media (max-width: 900px) { .taskdef { grid-template-columns: minmax(0, 1fr); } }
+  .taskdef ul { margin: 0; }
+  #lines td:first-child { white-space: nowrap; font-weight: 600; }
+  table.runs td.w2 { min-width: 9em; }
 </style>
 </head>
 <body>
@@ -48,92 +55,109 @@
       </nav>
     </div>
     <h1>任务 4：筷子夹东西</h1>
-    <p class="lede">在任务 2（握住筷子、上筷开合）的基础上，用筷子夹住台子上的一个小方块。两套奖励各训一条线：稠密线 v17、稀疏线 s1。</p>
+    <p class="lede">用筷子夹住台子上的一个小方块。两套奖励各训一条线：稠密线 v17（在任务 2 的握法上学夹），稀疏线 s1（只给三项奖励，看它自己找出什么握法）。</p>
   </div>
 </header>
 
 <main class="wrap">
 
   <nav class="toc" aria-label="目录">
-    <a href="#now">1. 现状（2026-12-04）</a>
-    <a href="#task">2. 任务定义</a>
-    <a href="#lines">3. 两条线</a>
-    <a href="#v17">4. v17 的结果</a>
+    <a href="#now">1. 现状（2026-12-05）</a>
+    <a href="#grip">2. s1 学到的握法</a>
+    <a href="#res">3. 成功率</a>
+    <a href="#task">4. 任务和两条线</a>
     <a href="#open">5. 没解决的</a>
     <a href="#train">6. 训练记录</a>
   </nav>
 
   <section id="now">
-    <h2>1. 现状（2026-12-04）</h2>
+    <h2>1. 现状（2026-12-05）</h2>
     <ul class="find">
-      <li><strong>稠密 v17 训完：</strong>到局末还夹着 86.0% / 86.3%（两个种子各约 3200 局），训练前 39.7%。夹起来以后是稳的，失败主要是没夹起来（第 4 节）。</li>
-      <li><strong>稀疏 s1 训练中：</strong>2026-12-04 21:25 开始，约 3 小时 45 分，结果出来再补。</li>
-      <li><strong>卡在：</strong>两根交叉没改善、小方块成功率偏低（第 5 节）。</li>
+      <li><strong>稠密 v17：</strong>到局末还夹着 86.0% / 86.3%（两个种子）。</li>
+      <li><strong>稀疏 s1</strong>（只有三项奖励、从头训 2.5 亿步）：学得动；在走虎口的开局上，它自己把握法换成了“两根筷子都在拇指和食指之间”（第 2 节）。但训练里重力只加到 0.65 m/s²（正常 9.81），拿到正常重力下考，成功率 28.2% / 27.3%（第 3 节）。</li>
+      <li><strong>下一步：</strong>稀疏线 s2 改重力课程，让重力加到正常；怎么改等你定。</li>
     </ul>
-    <div class="vids pinch">
-      <figure><video src="media/chop_pinch_v17_front.mp4" poster="media/chop_pinch_v17_front.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>v17 正面（从指尖一侧看），约 20 秒</figcaption></figure>
-      <figure><video src="media/chop_pinch_v17_side.mp4" poster="media/chop_pinch_v17_side.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>侧面（从拇指一侧看）：两根筷子前后重叠，方块被近处那根挡住一部分</figcaption></figure>
+  </section>
+
+  <section id="grip">
+    <h2>2. s1 学到的握法</h2>
+    <div class="vids grip">
+      <figure class="fig"><a href="media/chop_pinch_s1_grip.png" target="_blank"><img src="media/chop_pinch_s1_grip.png" alt="s1 学到的握法：正面和斜侧面，各一张张开、一张夹着方块" loading="lazy"></a><figcaption>正面 / 斜侧面 × 张开 / 夹着。点图看大图。</figcaption></figure>
+      <figure><video src="media/chop_pinch_s1_web_front.mp4" poster="media/chop_pinch_s1_web_front.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>正面（从指尖一侧看），正常重力，20 秒</figcaption></figure>
+      <figure><video src="media/chop_pinch_s1_web_oblique.mp4" poster="media/chop_pinch_s1_web_oblique.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>斜侧面（从拇指前方看），看得清方块被夹住</figcaption></figure>
+    </div>
+    <p>视频里的两局都是挑出来的成功例子；这类走虎口开局在正常重力下的成功率是 33–43%。</p>
+    <ul class="find">
+      <li><strong>挪了下筷：</strong>走虎口的两类开局里，成功的局有八成以上下筷被挪过位置（竖握开局只有 6%）。两根筷子一起朝手掌方向倒了约 15°（从约 72° / 63° 变成约 50–58°），两个握点从相距 25 mm 并到 15 mm。</li>
+      <li><strong>怎么握：</strong>下筷由拇指近节 + 手掌 + 中指末节三处夹住；上筷由拇指指腹 + 中指 + 食指指腹控制。成功的局里 97–98% 两根都碰着拇指、下筷不碰食指。</li>
+      <li><strong>和人的握法还差在：</strong>食指基本伸直，只是指腹搭着上筷，主要靠中指推；筷子比人握得更平。</li>
+      <li>“两根都在拇指和食指之间”是按接触的手指和看视频判断的，没有做几何判定。</li>
+    </ul>
+  </section>
+
+  <section id="res">
+    <h2>3. 成功率</h2>
+    <div class="res">
+      <div>
+        <div class="tablewrap"><table class="cmp">
+          <thead><tr><th>正常重力下，每局结局</th><th>稠密 v17</th><th>稀疏 s1</th></tr></thead>
+          <tbody>
+            <tr><td>到局末还夹着</td><td><strong>86.0% / 86.3%</strong></td><td><strong>28.2% / 27.3%</strong></td></tr>
+            <tr><td>一直没夹起来</td><td>7.3%</td><td>46.5% / 46.9%</td></tr>
+            <tr><td>夹住后又掉</td><td>2.7% / 2.4%</td><td>13.4% / 13.0%</td></tr>
+            <tr><td>筷子掉了</td><td>4.0% / 3.9%</td><td>11.9% / 12.7%</td></tr>
+            <tr><td>夹稳用时（中位）</td><td>0.45 / 0.50 秒</td><td>0.95 秒</td></tr>
+          </tbody>
+        </table></div>
+        <p>两个种子：v17 每个约 3200 局，s1 每个约 6200 局（失败的局结束得早，所以局数多）。训练前（v16 直接夹）到局末还夹着 39.7%。</p>
+        <p><strong>s1 按开局握法分：</strong>竖握 65.6% / 62.2%；走虎口约 63° 的 43.0% / 42.2%；走虎口约 72° 的 33.3% / 32.3%；拇指 + 食指那 9 个约 2–3%；随机搜出来的 5 个约 1%。同样是竖握开局，s1 约 64%，v17 86%。</p>
+        <p><strong>注意：</strong>s1 只在不到正常十五分之一的重力下训过，这个差距不能说明走虎口的握法上限更低。</p>
+      </div>
+      <div>
+        <figure class="fig"><a href="media/chop_pinch_s1_curve.png" target="_blank"><img src="media/chop_pinch_s1_curve.png" alt="s1 训练曲线：上为各类开局握法的成功率，下为重力随训练步数" loading="lazy"></a><figcaption>s1 训练曲线（点图看大图）。<a href="media/chop_pinch_v17_curve.png" target="_blank">v17 的曲线</a>：物体重力约 2000 万步加到正常，成功率 1 亿步后停在约 90%。</figcaption></figure>
+        <p><strong>s1 的重力为什么没加上去：</strong>加重的门槛是“五类握法合计成功率超过 60%”。三大类早就在 65–85%，但 9 个和 5 个握姿的两小类一直在 30% 以下，把合计压在约 56%。2.5 亿步里有 1.8 亿步停在最轻的一档（0.05），最后只到 0.65。</p>
+      </div>
+      <div class="sub2">
+      <figure><video src="media/chop_pinch_v17_front.mp4" poster="media/chop_pinch_v17_front.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>v17 正面（从指尖一侧看）</figcaption></figure>
+      <figure><video src="media/chop_pinch_v17_side.mp4" poster="media/chop_pinch_v17_side.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>v17 侧面（从拇指一侧看），方块被近处那根筷子挡住一部分</figcaption></figure>
+    </div>
     </div>
   </section>
 
   <section id="task">
-    <h2>2. 任务定义</h2>
-    <figure class="fig"><a href="media/chop_pinch_task_diagram.png" target="_blank"><img src="media/chop_pinch_task_diagram.png" alt="筷子夹东西示意：左为正面看的场景和夹住的三个条件，右上为一局 10 秒的时间轴，右下为两套奖励各项和权重" loading="lazy"></a><figcaption>场景、“夹住”的判定、一局的时间轴、两套奖励各项和权重。点图看大图。</figcaption></figure>
-    <ul class="find">
-      <li><strong>场景：</strong>手固定、掌心朝下；筷尖下方有个小台子，上面放一个方块，每局大小、重量、位置随机（范围见第 6 节）。</li>
-      <li><strong>一局 10 秒：</strong>前 2 秒台子在、不给分；第 2 秒台子降走 60 mm（手没有手臂抬不起来，用撤台子代替“拿起来”）；之后是考核段，物体或筷子掉了这局就结束。</li>
-      <li><strong>“夹住”</strong>= 三条同时成立：两根筷子都碰着方块；方块在两筷尖中间附近（离筷尖连线 &lt; 12 mm）；方块离开台面 &gt; 4 mm。</li>
-      <li><strong>由轻到重：</strong>物体重力从 0.3 m/s² 起，成功率（到局末还夹着的比例）超过 60% 就加重一档，直到 9.81；筷子一直是正常重力。</li>
-    </ul>
-  </section>
-
-  <section id="lines">
-    <h2>3. 两条线</h2>
+    <h2>4. 任务和两条线</h2>
+    <div class="taskdef">
+      <figure class="fig"><a href="media/chop_pinch_task_diagram.png" target="_blank"><img src="media/chop_pinch_task_diagram.png" alt="筷子夹东西示意：场景、夹住的三个条件、一局 10 秒的时间轴、两套奖励各项和权重" loading="lazy"></a><figcaption>场景、“夹住”的判定、时间轴、两套奖励。点图看大图。</figcaption></figure>
+      <ul class="find">
+        <li><strong>场景：</strong>手固定、掌心朝下；筷尖下方的小台子上放一个方块，大小、重量、位置每局随机（第 6 节）。</li>
+        <li><strong>一局 10 秒：</strong>前 2 秒不给分；第 2 秒台子降走 60 mm（没有手臂，用撤台子代替“拿起来”）；之后物体或筷子掉了就结束。</li>
+        <li><strong>“夹住”</strong>= 两根筷子都碰着方块 + 方块离筷尖连线 &lt; 12 mm + 离开台面 &gt; 4 mm。</li>
+        <li><strong>由轻到重：</strong>重力从很轻开始，训练中成功率超过 60% 就加一档，直到 9.81。</li>
+      </ul>
+    </div>
     <div class="tablewrap">
-      <table>
+      <table id="lines">
         <thead><tr><th></th><th>稠密线 v17</th><th>稀疏线 s1</th></tr></thead>
         <tbody>
-          <tr><td>目的</td><td>让现有握法学会夹东西</td><td>不告诉它怎么握，看它自己能找出什么握法</td></tr>
-          <tr><td>奖励</td><td>任务 2 现有的各项（权重不变，目标间隙改成“方块宽度 − 3 mm”）+ 物体相关的项</td><td>只有三项：夹着每步 +4、物体掉了 −200、筷子掉了 −200</td></tr>
-          <tr><td>起点</td><td>从 v16（任务 2 竖握的模型）接着训</td><td>从头训。随机起步时没有一局到局末夹着，考核段里约 5–6% 的步夹着；学不动的备选是加一级“两根都碰着也给一点分”</td></tr>
-          <tr><td>握法</td><td>第一版竖握，55 个握姿</td><td>5 类握法混在一起共 2909 个：竖握 327、走虎口约 72° 的 1826、走虎口约 63° 的 742、拇指 + 食指 9、随机搜出来的 5；每类抽到的机会相同</td></tr>
+          <tr><td>奖励</td><td>任务 2 现有的各项（目标间隙改成“方块宽度 − 3 mm”）+ 物体相关的项</td><td>只有三项：夹着每步 +4、物体掉了 −200、筷子掉了 −200</td></tr>
+          <tr><td>起点</td><td>从 v16（任务 2 竖握的模型）接着训</td><td>从头训</td></tr>
+          <tr><td>开局握法</td><td>竖握，55 个握姿</td><td>5 类共 2909 个，每类抽到的机会相同：竖握 327、走虎口约 72° 1826、走虎口约 63° 742、拇指 + 食指 9、随机搜出来的 5</td></tr>
           <tr><td>约束</td><td>下筷不许动、不许交叉</td><td>都不管，允许在手里换握法</td></tr>
-          <tr><td>步数</td><td>1.5 亿</td><td>2.5 亿</td></tr>
+          <tr><td>重力加档</td><td>只加物体（0.3 起），筷子一直正常</td><td>筷子和物体一起加（0.05 起）</td></tr>
         </tbody>
       </table>
     </div>
     <p>两条线不混着训；比较只看成功率，不看分数（两种分数不可比）。</p>
   </section>
 
-  <section id="v17">
-    <h2>4. v17 的结果</h2>
-    <div class="res">
-    <div>
-    <table class="cmp">
-      <thead><tr><th>每局结局</th><th>训练前（v16 直接夹）</th><th>v17（两个种子）</th></tr></thead>
-      <tbody>
-        <tr><td>到局末还夹着</td><td>39.7%</td><td><strong>86.0% / 86.3%</strong></td></tr>
-        <tr><td>一直没夹起来</td><td>36.6%</td><td>7.3%</td></tr>
-        <tr><td>夹住后又掉</td><td>20.7%</td><td>2.7% / 2.4%</td></tr>
-        <tr><td>筷子掉了（几乎都是两根交叉）</td><td>3.0%</td><td>4.0% / 3.9%</td></tr>
-        <tr><td>夹稳用时（中位）</td><td>0.60 秒</td><td>0.45 / 0.50 秒</td></tr>
-      </tbody>
-    </table>
-    <p>正常重力下评估；训练前 1495 局，v17 每个种子约 3200 局。没夹起来的集中在小方块和摆得偏的：成功率按边长 14 mm 约 77–79%、18 mm 约 88–90%、22 mm 约 92–93%；横向偏移 4–6 mm 时约 81–84%。</p>
-    </div>
-    <figure class="fig"><a href="media/chop_pinch_v17_curve.png" target="_blank"><img src="media/chop_pinch_v17_curve.png" alt="v17 训练曲线：上为成功率随训练步数，下为物体重力随训练步数" loading="lazy"></a><figcaption>训练曲线：物体重力约 2000 万步加到正常；成功率 1 亿步后停在约 90%，最后 3000 万步基本没涨（训练里的统计口径和左表评估不同）。点图看大图。</figcaption></figure>
-    </div>
-  </section>
-
   <section id="open">
     <h2>5. 没解决的</h2>
     <ul class="find">
-      <li>两根交叉没改善（训练前 3.0%，v17 3.1–3.2%），原因没查。</li>
-      <li>小方块和摆得偏的成功率偏低（第 4 节），还没针对性地改。</li>
-      <li>v17 只练了“夹”，还会不会任务 2 的开合没测。</li>
-      <li>训练前重跑任务 2 的评估做对照：v16 从 479 只不掉变成 465 / 462（同一命令跑两遍也不一样），代码上没找到原因，暂时当作评估本身的波动，没查清。</li>
+      <li>s1 的重力课程卡住（第 3 节），要改；改之前不知道走虎口的握法在正常重力下行不行。</li>
+      <li>s1 的握法里食指基本没用上（第 2 节）。</li>
+      <li>v17：两根交叉约 3%（训练前也是 3.0%），原因没查；小方块成功率低（边长 14 mm 约 77–79%，22 mm 约 92–93%）；还会不会任务 2 的开合没测。</li>
+      <li>任务 2 的评估重跑：v16 从 479 只不掉变成 465 / 462（同一命令两遍也不一样），没查清，暂时当作评估波动。</li>
       <li>一次开 16384 个并行环境时仿真不正常（原因没查清），所以用 8192 个。</li>
-      <li>稀疏线分析“学出了什么握法”的代码还没被成功的数据走过。</li>
       <li>走虎口的握法开局时台子会不会碰到手指，没检查。</li>
     </ul>
   </section>
@@ -142,9 +166,10 @@
     <h2>6. 训练记录</h2>
     <div class="tablewrap">
       <table class="runs">
-        <thead><tr><th>版本</th><th>类型</th><th>重力 m/s²</th><th>步数</th><th>局数</th><th>用时</th><th>末尾平均分（最高）</th><th>随机化配置</th><th>成功率（第 4 节）</th></tr></thead>
+        <thead><tr><th>版本</th><th>类型</th><th>重力 m/s²</th><th>步数</th><th>局数</th><th>用时</th><th>末尾平均分（最高）</th><th>随机化配置</th><th>成功率（正常重力下）</th></tr></thead>
         <tbody>
           <tr><td class="nw">v17</td><td class="w2">老师、稠密奖励，从 v16 接着训</td><td class="w">手的重力方向在掌心朝下 15° 内随机；物体 0.3 → 9.81（约 2000 万步走满），筷子一直 9.81</td><td class="nw">150,011,904</td><td class="nw">870,445</td><td class="nw">2 小时 13 分</td><td class="nw">2108（2274）</td><td class="w">方块边长 14 / 18 / 22 mm、5–20 g、摩擦 0.5–1.0、转角 ±10°、横向 ±6 mm；台面在筷尖下 2–6 mm；其余同任务 2</td><td class="nw">86.0% / 86.3%</td></tr>
+          <tr><td class="nw">s1</td><td class="w2">老师、稀疏三项奖励，从头训</td><td class="w">手的重力方向在掌心朝下 15° 内随机；筷子和物体一起 0.05 → 0.65（没走到 9.81）</td><td class="nw">250,019,840</td><td class="nw">1,908,591</td><td class="nw">3 小时 50 分</td><td class="nw">329（426）</td><td class="w">同 v17；另外开局握法 5 类共 2909 个，每类各占 20%</td><td class="nw">28.2% / 27.3%</td></tr>
         </tbody>
       </table>
     </div>
@@ -153,7 +178,7 @@
 </main>
 
 <footer class="wrap foot">
-  数字来自 sharpa-rl-lab-il3 的仿真评估（2026-12-04，正常重力）；训练前和稀疏线随机起步的数字来自几分钟的冒烟测试。
+  数字来自 sharpa-rl-lab-il3 的仿真评估（2026-12-04 / 05，正常重力）；训练前的数字来自几分钟的冒烟测试。
 </footer>
 </body>
 </html>
