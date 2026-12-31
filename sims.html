@@ -47,12 +47,12 @@
       </nav>
     </div>
     <h1>仿真平台：Isaac 和 MuJoCo</h1>
-    <p class="lede">Isaac Gym、Isaac Sim、Isaac Lab、Newton、MuJoCo 各是什么，谁建在谁上面，和我们的任务有什么关系。</p>
+    <p class="lede">Isaac Gym、Isaac Sim、Isaac Lab、Newton、MuJoCo 各是什么，谁建在谁上面，和我们的任务有什么关系；在云上怎么训练。</p>
     <dl class="stats">
       <div><dt>本机仿真器</dt><dd>Isaac Sim 6.2</dd></div>
       <div><dt>本机学习框架</dt><dd>Isaac Lab 3.0</dd></div>
       <div><dt>物理后端</dt><dd>PhysX</dd></div>
-      <div><dt>显卡</dt><dd>RTX 5090</dd></div>
+      <div><dt>显卡</dt><dd>RTX 5090（本机 + RunPod）</dd></div>
     </dl>
   </div>
 </header>
@@ -65,7 +65,8 @@
     <a href="#pair">3. Isaac Sim 和 Isaac Lab：版本要配对</a>
     <a href="#mujoco">4. MuJoCo 是什么</a>
     <a href="#ours">5. 和我们的关系</a>
-    <a href="#src">6. 出处</a>
+    <a href="#cloud">6. 在云上训练（RunPod）</a>
+    <a href="#src">7. 出处</a>
   </nav>
 
   <section id="tree">
@@ -246,7 +247,7 @@
         </tbody>
       </table>
     </div>
-    <p>“本机”指 conda 环境 <code>env_isaaclab3</code> 里 <code>pip list</code> 的版本（2026-11-25）；mujoco、mujoco-warp、newton 是装 Isaac Lab 3.0 时一起装进来的依赖。</p>
+    <p>“本机”指我们仿真环境里装的版本（2026-11-25）；mujoco、mujoco-warp、newton 是装 Isaac Lab 3.0 时一起装进来的依赖。</p>
   </section>
 
   <section id="pair">
@@ -295,24 +296,67 @@
     <h2>5. 和我们的关系</h2>
     <div class="tablewrap">
       <table class="dense">
-        <thead><tr><th>东西</th><th>用的平台</th><th>本机（RTX 5090）能不能训练</th></tr></thead>
+        <thead><tr><th>东西</th><th>用的平台</th><th>RTX 5090 上能不能训练</th></tr></thead>
         <tbody>
-          <tr><td><strong>sharpa-rl-lab</strong>（手里转圆柱）</td>
-            <td class="w">官方测过 Isaac Lab 2.2 / 2.3。我们移植到 Isaac Lab 3.0 + Isaac Sim 6.2，PhysX 后端，conda 环境 <code>env_isaaclab3</code>，16384 个并行环境</td>
-            <td class="w">能，见 <a href="task-rotate.html">任务 1</a></td></tr>
+          <tr><td><strong>sharpa-rl-lab</strong>（Sharpa 官方，手里转圆柱）</td>
+            <td class="w">官方测过 Isaac Lab 2.2 / 2.3。我们移植到 Isaac Lab 3.0 + Isaac Sim 6.2，PhysX 后端；<a href="task-chopsticks.html">任务 2</a>、<a href="task-chop-pickup.html">任务 3</a> 的筷子任务也建在这个移植版上</td>
+            <td class="w">能：本机见 <a href="task-rotate.html">任务 1</a>；云上见第 6 节</td></tr>
           <tr><td><strong>WM-Craftnet</strong>（Sharpa 官方另一项工作）</td>
-            <td class="w">Isaac Gym Preview 4 + Python 3.8 + PyTorch 2.1 / CUDA 11.8（据其 README 的安装要求）</td>
-            <td class="w">不能，只能拿它放出的模型做部署。原因有两层：Isaac Gym 自带的 PhysX GPU 库没有 RTX 50 系（sm_120）的代码，NVIDIA 确认不会再更新；PyTorch 要 2.7 起、用 CUDA 12.8 的版本才支持 50 系，2.1 / CUDA 11.8 不行</td></tr>
+            <td class="w">Isaac Gym Preview 4 + Python 3.8 + PyTorch 2.1 / CUDA 11.8（据其 README）</td>
+            <td class="w">不能，只能拿它放出的模型做部署：Isaac Gym 的 PhysX GPU 库没有 RTX 50 系（sm_120）的代码，NVIDIA 确认不再更新；PyTorch 要 2.7 起的 CUDA 12.8 版本才支持 50 系</td></tr>
           <tr><td><strong>sharpa-urdf-usd-xml</strong>（Sharpa 官方模型文件）</td>
-            <td class="w">Sharpa Wave 左手、右手、双手各给 URDF、USD、MuJoCo xml（MJCF）三种格式，分带手腕和带法兰两种。三条路线都能直接用</td>
-            <td class="w">不涉及训练；许可 GitHub 标为 “Other”，看仓库里的 LICENSE.txt</td></tr>
+            <td class="w">左手、右手、双手各给 URDF、USD、MJCF 三种格式，分带手腕和带法兰两种，三条路线都能直接用；许可 GitHub 标为 “Other”，见仓库里的 LICENSE.txt</td>
+            <td class="w">不涉及训练</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
+  <section id="cloud">
+    <h2>6. 在云上训练（RunPod）</h2>
+    <div class="explain">
+      <p><strong>现状（2026-12-31）</strong>：RunPod 上租的一台 RTX 5090 能训练、能评估、能录视频，冒烟测试训练速度比本机快约 1.3 倍，评估结果和本机一致。还没在云上跑过正式训练。</p>
+    </div>
+
+    <h3>机器怎么选</h3>
+    <p>GPU Pod，RTX 5090 ×1（32 GB），Ubuntu 24.04 模板（不用带 PyTorch 的），Container Disk 50 GB，Network Volume 100 GB 挂在 <code>/workspace</code>。</p>
+    <ul>
+      <li><strong>选 5090，不选 H100 / H200 / B200</strong>：我们的训练吃单卡算力和 CPU 单核，不吃显存；那几种数据中心卡没有光追硬件，录视频用的 RTX 渲染不保证能用。这是按硬件规格的判断，没在那些卡上试过。</li>
+      <li><strong>Network Volume</strong>：机器删了，卷上的东西还在。卷绑定一个数据中心，建卷前先看那个数据中心有没有 5090。</li>
+      <li><strong>Container Disk 50 GB</strong>：环境解开约 27 GB，30 GB 的盘解完只剩 2.2 GB。</li>
+    </ul>
+
+    <h3>环境怎么放</h3>
+    <p>网络卷读写小文件很慢（实测每个 15–30 毫秒），环境约 35 万个文件，直接装在卷上推算要两个多小时。所以环境打成一个 12 GB 的包放在卷上，新机器一条命令解到本地盘，约半分钟（包还在缓存里时测的；真正新开的机器没测，可能要一两分钟）。</p>
+
+    <h3>和本机比</h3>
+    <div class="tablewrap">
+      <table class="dense">
+        <thead><tr><th>项目</th><th>云上（RunPod）</th><th>本机</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>稠密奖励训练速度</td><td>2.66 万步/秒</td><td>1.95 万步/秒</td><td class="w">云上约 1.37 倍</td></tr>
+          <tr><td>稀疏奖励训练速度</td><td>2.40 万步/秒</td><td>1.80 万步/秒</td><td class="w">云上约 1.33 倍</td></tr>
+          <tr><td>一轮正式训练用时</td><td>稠密约 1 小时 50 分，稀疏约 3 小时 10 分（推算）</td><td>稠密 2 小时 28 分，稀疏 4 小时 9 分（实际）</td><td class="w">云上没跑完整过，按冒烟速度推算</td></tr>
+          <tr><td>夹东西的模型评估：到局末还夹着</td><td>85.9%（3230 局）</td><td>86.0%（3232 局）</td><td class="w">同一个模型</td></tr>
+          <tr><td>录视频</td><td>正面、侧面各 399 帧，黑帧 0</td><td>—</td><td class="w">画面和 <a href="task-chopsticks.html">任务 2</a> 页上本机录的一致</td></tr>
+          <tr><td>CPU</td><td>Ryzen 9 9950X</td><td>Core Ultra 9 285K</td><td class="w">快出的部分来自 CPU 还是别处，没单独查</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>两边都是 RTX 5090、8192 个并行环境；速度来自各跑 600 万步的冒烟测试。</p>
+
+    <h3>还没验证的</h3>
+    <ul>
+      <li>几小时的长训练稳不稳。</li>
+      <li>同一个卷同时挂几台机器并行训练。</li>
+      <li>真正新开机器的冷启动用时。</li>
+      <li>16384 个并行环境。</li>
+      <li>转圆柱（任务 1）的训练流程。</li>
+    </ul>
+  </section>
+
   <section id="src">
-    <h2>6. 出处</h2>
+    <h2>7. 出处</h2>
     <ol class="src">
       <li>Isaac Gym 停更、推荐 Isaac Lab：<a href="https://developer.nvidia.com/isaac-gym" target="_blank" rel="noopener">developer.nvidia.com/isaac-gym</a></li>
       <li>Isaac Gym Preview 4 的系统要求（Ubuntu 18.04/20.04、Python 3.6–3.8、驱动 470）、下载需同意许可：<a href="https://developer.nvidia.com/isaac-gym/download" target="_blank" rel="noopener">developer.nvidia.com/isaac-gym/download</a></li>
@@ -338,7 +382,7 @@
 </main>
 
 <footer class="wrap foot">
-  整理于 2026-11-25。
+  整理于 2026-11-25，2026-12-31 加云上训练。
 </footer>
 </body>
 </html>
