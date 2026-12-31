@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>相机支架（可选，还没打印） · 灵巧手</title>
+<title>相机支架 · 灵巧手</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
         <a class="ghost" href="index.html">← 首页</a>
       </nav>
     </div>
-    <h1>相机支架（可选，还没打印）</h1>
+    <h1>相机支架</h1>
     <p class="lede">给 Sharpa Wave 腕部装一只 D405 深度相机的打印支架（v3）。只有要在真手上试 WM-Craftnet 的模型时才需要；转圆柱和用筷子都不用它。</p>
   </div>
 </header>
@@ -24,7 +24,6 @@
   <section id="status">
     <div class="caveat">
       <ul>
-        <li><strong>什么时候需要</strong>：只给 WM-Craftnet 的模型在真手上提供相机画面。转圆柱和用筷子都不需要（筷子打算用的相机是另一套方案，见<a href="task-chopsticks.html">任务 2</a>）。</li>
         <li><strong>现状</strong>：设计做完了，没打印，要不要做还没定。底板、立柱、相机臂、相机头 4 个件，加打印垫片。Isaac Sim 复查通过（2026-11-26）：桌边版不夹会在 1 秒内翻下桌子；每个夹子 40 N 以上完全不动（20 N 夹不住，手拧紧即可）；夹子在相机画面里 0 像素。</li>
         <li><strong>如果要做，还差</strong>：量 4 项、买 G 型夹 × 2 和 M6 / M4 热熔铜螺母（<a href="#measure-todo">第 2 节</a>）；定立柱材料（<a href="#material">第 1 节</a>）。</li>
       </ul>
@@ -35,7 +34,7 @@
     <h2>1. 没定的两件事</h2>
     <h3 class="sub" id="material">立柱用什么材料</h3>
     <p>手头只有 PLA 和 TPU。立柱贴着手，手的外壳工作时可能到 60–70 °C（按规格估的，没实测）；PLA 在 55–60 °C 开始变软，长期受力会慢慢变形；TPU 太软，不能做结构件。底板、相机臂、相机头、垫片用 PLA 没问题。<strong>建议</strong>：立柱用 PETG（要另买一卷），其余用 PLA。</p>
-    <h3 class="sub" id="official">要不要按官方支架的相机位置另做相机头（2026-11-27 核对）</h3>
+    <h3 class="sub" id="official">要不要按官方支架的相机位置另做相机头</h3>
     <ul class="plain">
       <li>官方仓库 WM-Craftnet 的 wrist_camera_mount（4 孔、6 孔两版）是一整套要拧在光学平板上的支架，约 105 × 200 × 286 mm、约 460 g（估），不是单独的相机座。不能和 v3 的零件混装，<strong>v3 不用改</strong>。</li>
       <li>相机朝向两者完全一样。位置上官方比仿真配置高约 9 mm：它把配置里的位置当成相机前脸中心，而深度图的原点其实在左镜头。v3 是按仿真配置放的。</li>
@@ -111,7 +110,7 @@
   </section>
 
   <section id="measure-done">
-    <h2>3. 已量的 12 项（2026-11-26，都不用重量）</h2>
+    <h2>3. 已量的 12 项</h2>
     <div class="tablewrap">
       <table class="dense">
         <thead><tr><th>项目</th><th>读数（mm）</th><th>结论</th></tr></thead>

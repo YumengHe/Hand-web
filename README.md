@@ -32,7 +32,7 @@ nohup ./serve.sh > /tmp/hand-web.log 2>&1 &
 - `start.html`：只用手的入门五步（带打勾进度）
 - `compare.html`：舞肌 2 和 Sharpa Wave 两只手的区别
 - `setup.html`：Sharpa 开箱、固定、接线、连电脑、关机
-- `camera-stand.html`：可选的腕部相机支架（只给 WM-Craftnet 的模型上真手用，还没打印）：现状、没定的事、要量的尺寸（可填、可复制）、已量的尺寸
+- `camera-stand.html`：腕部相机支架（WM-Craftnet 的模型上真手时用）：现状、没定的事、要量的尺寸。
 - `control-modes.html`：Sharpa Wave 的控制模式（零力、位置、导纳、MIT）
 - `units.html`：单位（Hz、ms、度/弧度、速度/加速度）和 Sharpa Wave 的物理限制（关节范围、速度、力矩），带 Hz 换算和平滑过渡计算器
 - `sims.html`：仿真平台（Isaac Gym / Sim / Lab、Newton、MuJoCo）的上下级和对比，以及和我们任务的关系
