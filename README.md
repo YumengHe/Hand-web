@@ -23,9 +23,9 @@ nohup ./serve.sh > /tmp/hand-web.log 2>&1 &
 我们的任务：
 
 - `task-rotate.html`：任务 1，手里转圆柱（sharpa-rl-lab）：流程、观测和动作、奖励、真手准备、我们的进度
-- `task-chopsticks.html`：任务 2，用筷子（已有工作总表、人手握筷子研究、路线、难点、对我们的意义）；相关文章在文献库里带细标签 `chopsticks`
+- `task-chopsticks.html`：任务 2，用筷子夹东西（掌心朝下握两根 START 筷子夹起小方块；稠密、稀疏两条奖励线；第一阶段“按指令开 / 合”；握法、上真手的相机方案、训练记录，已有文献折叠在页尾）；相关文章在文献库里带细标签 `chopsticks`
 - `task-chop-pickup.html`：任务 3，从筷架上拿起两根筷子（掌心朝下；目前只有写死动作的仿真摸底，训练未开始）
-- `task-chop-pinch.html`：任务 4，筷子夹东西（掌心朝下夹住台子上的小方块；稠密奖励线 v17 和稀疏奖励线 s1、s2……两条线，训练未开始）
+- `task-chop-pinch.html`：旧的任务 4 页，已并入任务 2，只做跳转
 
 知识：
 
