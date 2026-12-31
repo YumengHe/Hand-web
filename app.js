@@ -120,7 +120,7 @@
   }
   var starredIds = function (list) { return list.filter(isStarred).map(function (p) { return p.id; }); };
 
-  // task-rotate.html 的“相关文献”表复用这些；下面是文献库页面自己的逻辑
+  // 下面是文献库页面自己的逻辑
   window.HandPapers = { el: el, getJSON: getJSON, paperUrl: paperUrl, byDateDesc: byDateDesc, relRank: relRank, REL: REL,
     isStarred: isStarred, starFirst: starFirst, starButton: starButton };
   if (!$('list')) return;
