@@ -18,7 +18,7 @@ nohup ./serve.sh > /tmp/hand-web.log 2>&1 &
 ## 结构
 
 - `index.html`：首页，只放各页面的入口，分“我们的任务”和“知识”两类
-- `style.css`：所有页面共用的样式。各页顶部的站内导航（`nav.sitenav`：首页 / 任务 / 知识）是每页手写的同一份 HTML，加页面时每页都要改，本页写成 `<span class="ghost is-current">`
+- `style.css`：所有页面共用的样式。各页顶部只有一个“← 首页”（`nav.sitenav`），不放其他页面的链接；页面之间的入口都在首页。
 
 我们的任务：
 
