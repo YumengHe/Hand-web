@@ -195,7 +195,7 @@ dof_limit_diff(in deg): [0.5 0.4 0.2 0.2 -0 -0.1 0.2 0 0 -0 0.2 0 -0.2 0.1 0.7 0
       <p><strong>以后怎么避免</strong>：通电前先把手放到空旷的地方，四周至少空出一个手掌的距离，线别放在手指旁边；出了故障<strong>先断电重启</strong>，不要带着故障反复校准；闪红灯就立刻停下来。</p>
       <p><strong>想自己查故障码</strong>：软件的日志在 <code>~/.sharpa-wave/logs/日期/</code>。故障码的含义在 <code>/opt/sharpa-wave-sdk/include/SharpaWaveSDK.h</code> 里，日志里的十进制数要先换成十六进制，比如 834 = 0x0342。</p>
     </details>
-    <p class="aside">做到这里，下面“五个步骤”里的第一步就完成了一大半，剩下的是改用代码而不是界面去控制它。</p>
+    <p class="aside">做到这里，<a href="start.html">入门五步</a>的第一步就完成了一大半，剩下的是改用代码而不是界面去控制它。</p>
 
     <h3 class="sub" id="power-off">第六部分：不用的时候怎么关</h3>
     <p><strong>这只手没有开关按钮，关机就是拔电源。</strong>它里面没有电池，电一断就彻底关了。</p>
@@ -219,121 +219,6 @@ dof_limit_diff(in deg): [0.5 0.4 0.2 0.2 -0 -0.1 0.2 0 0 -0 0.2 0 -0.2 0.1 0.7 0
     </div>
   </section>
 
-  <section id="measure">
-    <h2>WM-Craftnet 相机支架（v3）</h2>
-    <div class="caveat">
-      <ul>
-        <li><strong>还没打印，也不一定要打印</strong>：它只给 WM-Craftnet 的模型在真手上提供相机画面；转圆柱和用筷子都不需要它（筷子打算用的相机是另一套方案，见<a href="task-chopsticks.html">任务 2</a>）。要不要做还没定。</li>
-        <li><strong>设计做完了</strong>：底板、立柱、相机臂、相机头 4 个件，加打印垫片。Isaac Sim 复查通过（2026-11-26）：桌边版不夹会在 1 秒内翻下桌子；每个夹子 40 N 以上完全不动（20 N 夹不住，手拧紧即可）；夹子在相机画面里 0 像素。</li>
-        <li><strong>还没量</strong>：4 项，见<a href="#measure-todo">下面</a>。</li>
-        <li><strong>要买</strong>：G 型夹 × 2，M6 和 M4 热熔铜螺母；打立柱建议另买一卷 PETG。</li>
-        <li><strong>待定</strong>：<a href="#material">立柱用什么材料</a>；要不要另做按<a href="#official">官方位置</a>的相机头（建议先不做）。</li>
-      </ul>
-    </div>
-    <h3 class="sub" id="material">立柱用什么材料（待定）</h3>
-    <p>手头只有 PLA 和 TPU。立柱贴着手，手的外壳工作时可能到 60–70 °C（按规格估的，没实测）；PLA 在 55–60 °C 开始变软，长期受力会慢慢变形；TPU 太软，不能做结构件。底板、相机臂、相机头、垫片用 PLA 没问题。<strong>建议</strong>：买一卷 PETG 打立柱，其余现在就用 PLA 打。</p>
-    <h3 class="sub" id="official">官方新发布的支架：不和 v3 混用（2026-11-27 核对）</h3>
-    <ul class="plain">
-      <li>官方仓库 WM-Craftnet 的 wrist_camera_mount（4 孔、6 孔两版）是一整套要拧在光学平板上的支架，约 105 × 200 × 286 mm、约 460 g（估），不是单独的相机座。不能和 v3 的零件混装，<strong>v3 不用改</strong>。</li>
-      <li>相机朝向两者完全一样。位置上官方比仿真配置高约 9 mm：它把配置里的位置当成相机前脸中心，而深度图的原点其实在左镜头。v3 是按仿真配置放的。</li>
-      <li><strong>待定</strong>：先不做按官方位置的备用相机头；真机上效果不好时再把它当排查项。</li>
-    </ul>
-    <h3 class="sub" id="measure-todo">还没量的（4 项）</h3>
-    <div class="caveat m-note"><p>官方 M6 螺丝露出长度（装转接件之前量一下就行）、桌沿下面的净深 L 和净高 H（买夹子之前量）、M6 和 M4 铜螺母的外径和长度（买到后、打印立柱之前量）。</p></div>
-    <div class="m-buy"><b>要买的</b><p><strong>G 型夹（C 型夹）× 2</strong>：3 寸：开口 ≥ 75 mm、喉深 ≥ 50 mm（桌面板实测厚 25，3 寸够）。不要买 F 夹 / 快速夹：导轨伸出桌沿太多，会进相机画面。桌边版不固定必翻。两个夹子从桌子前沿夹住底板，垫块压在底板上立柱两侧的两个浅圆坑里，手拧紧即可。</p><p><strong>平垫不用买</strong>：所有长孔上的螺丝都垫打印垫片，和相机头一起打。</p></div>
-    <div class="explain">
-      <p>工具：一把游标卡尺（转接件和相机）加一把卷尺（桌子）。单位都是 mm。卡尺有三处能量：下面一对大的“外爪”夹外面的尺寸，上面一对小的“内爪”撑里面的尺寸，尾部伸出来的细杆量深度。卡尺量不到孔的中心，所以孔距都是量孔边、再加减一个孔径换算。</p>
-      <p>图里蓝色、橙色的小块是卡尺两个爪实际顶住的位置；红色箭头是卡尺读数；绿色虚线是换算出来的尺寸。 填的内容只存在这台电脑的浏览器里；填完点本节底部“复制结果”，贴给我们。</p>
-    </div>
-    <figure class="m-fig m-over"><div class="m-scroll"><img src="media/measure/overview.svg" width="700" height="814" alt="总览：从拇指一侧看整套支架，各项尺寸和 G 型夹在哪里" loading="lazy"></div></figure>
-    <article class="m-card" id="m-flange_screw_out">
-      <figure class="m-fig"><div class="m-scroll"><img src="media/measure/flange_screw_out.svg" width="700" height="510" alt="官方 M6 螺丝穿过转接件后露出多长：量法示意图" loading="lazy"></div></figure>
-      <div class="m-body">
-        <h4>官方 M6 螺丝穿过转接件后露出多长</h4>
-        <details class="m-gnote"><summary>法兰转接件（要先把手拆下来）：注意事项</summary><p>转接件夹在手和官方底座之间，螺丝孔和凸台都被挡住，不拆量不了。顺序：手断电、拔掉手腕线 → 一只手托住手，松开手腕一圈 6 颗 M4，取下手放稳 → 松开 4 颗 M6，取下转接件。这和以后把手换到新支架上的步骤一样。只想少拆一步的话：取下手之后不拆转接件，用外爪夹对角两颗 M6 螺丝头的外侧，读数减去一颗螺丝头的直径也是对角孔距（应约 50），但凸台和螺丝露出长度量不到。这几项的期望值来自官方图纸和 ISO 标准，出错的可能性小；不想现在拆手的话可以先打印，装的时候发现不对再改立柱。</p></details>
-        <p><b>怎么量</b>把一颗官方 M6 螺丝从转接件“朝手的那一面”穿进孔里，手指顶住螺丝头，翻过来让凸台朝上。</p>
-        <dl class="m-exp"><dt>卡尺读数</dt><dd>约 6.0 mm</dd><dt>换算</dt><dd>露出 = 螺丝杆长 10 − 孔底剩下的厚度 4 = 6</dd><dt>能用的范围</dt><dd>算出来 5.0 ~ 12.0 mm</dd></dl>
-        <p><b>为什么</b>决定螺丝能拧进立柱多深：太短吃不住力（要换长螺丝），太长会顶到孔底。</p>
-        
-        <div class="m-in" data-name="官方 M6 螺丝穿过转接件后露出多长"><label>读数 <input type="text" inputmode="decimal" data-m="flange_screw_out.r" data-label="读数" data-lo="5.0" data-hi="12.0"> mm</label><span class="m-warn" hidden>和预期差得多，照实填就行</span></div>
-        <p class="m-src">出处：Sharpa 官方转接件图纸（转接件厚 8、沉孔深 4）；螺丝是装箱清单里的 M6×10（见本页第一节）</p>
-      </div>
-    </article>
-    <article class="m-card" id="m-table_clearance">
-      <figure class="m-fig"><div class="m-scroll"><img src="media/measure/table_clearance.svg" width="700" height="512" alt="桌子：桌沿往里多深、往下多高是空的：量法示意图" loading="lazy"></div></figure>
-      <div class="m-body">
-        <h4>桌子：桌沿往里多深、往下多高是空的</h4>
-        
-        <p><b>怎么量</b>用卷尺或钢尺，量到厘米就行。</p>
-        <dl class="m-exp"><dt>能用的范围</dt><dd>L ≥ 60，H ≥ 100 mm</dd></dl>
-        <p><b>为什么</b>2 个 G 型夹要从桌子前沿伸进去 44 mm 压住底板上的两个圆坑，桌面板下面还要放得下夹子的下爪、螺杆和手柄。</p>
-        <p class="m-diff"><b>不一样时</b>把 L 和 H 告诉我；不够的话改用 4 颗 M6 把底板拧在桌上。</p>
-        <div class="m-in" data-name="桌子：桌沿往里多深、往下多高是空的"><label>L <input type="text" inputmode="decimal" data-m="table_clearance.L" data-label="L" data-lo="60"> mm</label><label>H <input type="text" inputmode="decimal" data-m="table_clearance.H" data-label="H" data-lo="100"> mm</label><span class="m-warn" hidden>和预期差得多，照实填就行</span></div>
-        <p class="m-src">出处：垫块中心离桌沿 44 mm 加垫块半径；100 是 3 寸 G 型夹螺杆加手柄的长度</p>
-      </div>
-    </article>
-    <article class="m-card" id="m-insert_m6">
-      <figure class="m-fig"><div class="m-scroll"><img src="media/measure/insert_m6.svg" width="700" height="480" alt="M6 热熔铜螺母：外径和长度（买到后）：量法示意图" loading="lazy"></div></figure>
-      <div class="m-body">
-        <h4>M6 热熔铜螺母：外径和长度（买到后）</h4>
-        <p class="m-src">最好在打印立柱之前买到并量好，孔径要按实物定。</p>
-        <p><b>怎么量</b>外径：外爪夹在滚花（斜纹）最粗的地方，转着量两三处取最大。长度：外爪夹住两个端面。</p>
-        <dl class="m-exp"><dt>应约</dt><dd>外径 8.5 ~ 9.0，长度 ≤ 10 mm</dd></dl>
-        <p><b>为什么</b>立柱正面 4 个压铜螺母的孔现在是 Ø8.0、深 10，按孔径 = 外径 − 0.4 ~ 0.5 定的。</p>
-        <p class="m-diff"><b>不一样时</b>把外径和长度告诉我，我改孔再出图。</p>
-        <div class="m-in" data-name="M6 热熔铜螺母：外径和长度（买到后）"><label>外径 <input type="text" inputmode="decimal" data-m="insert_m6.d" data-label="外径"> mm</label><label>长度 <input type="text" inputmode="decimal" data-m="insert_m6.l" data-label="长度"> mm</label><span class="m-warn" hidden>和预期差得多，照实填就行</span></div>
-        <p class="m-src">出处：常见规格，没有实物</p>
-      </div>
-    </article>
-    <article class="m-card" id="m-insert_m4">
-      <figure class="m-fig"><div class="m-scroll"><img src="media/measure/insert_m4.svg" width="700" height="480" alt="M4 热熔铜螺母：外径和长度（买到后）：量法示意图" loading="lazy"></div></figure>
-      <div class="m-body">
-        <h4>M4 热熔铜螺母：外径和长度（买到后）</h4>
-        <p class="m-src">最好在打印立柱之前买到并量好，孔径要按实物定。</p>
-        <p><b>怎么量</b>和 M6 的一样：外径夹滚花最粗处，长度夹两个端面。</p>
-        <dl class="m-exp"><dt>应约</dt><dd>外径 6.0 ~ 6.2，长度 ≤ 8 mm</dd></dl>
-        <p><b>为什么</b>立柱侧面 2 个压铜螺母的孔现在是 Ø5.6、深 9。</p>
-        <p class="m-diff"><b>不一样时</b>把外径和长度告诉我。</p>
-        <div class="m-in" data-name="M4 热熔铜螺母：外径和长度（买到后）"><label>外径 <input type="text" inputmode="decimal" data-m="insert_m4.d" data-label="外径"> mm</label><label>长度 <input type="text" inputmode="decimal" data-m="insert_m4.l" data-label="长度"> mm</label><span class="m-warn" hidden>和预期差得多，照实填就行</span></div>
-        <p class="m-src">出处：常见规格，没有实物</p>
-      </div>
-    </article>
-    <h3 class="sub" id="measure-done">已量的（12 项，2026-11-26，都不用重量）</h3>
-    <div class="tablewrap">
-      <table class="dense">
-        <thead><tr><th>项目</th><th>读数（mm）</th><th>结论</th></tr></thead>
-        <tbody>
-          <tr id="m-flange_hole_d"><td>转接件：螺丝孔的直径</td><td>6.5</td><td class="w">符合（图纸 6.6）</td></tr>
-          <tr id="m-flange_holes_diag"><td>转接件：对角两个孔的孔距</td><td>读数 56.5 → 孔距 50.0</td><td class="w">符合（50.0）</td></tr>
-          <tr id="m-flange_holes_adj"><td>转接件：相邻两个孔的孔距</td><td>读数 42 → 孔距 35.5</td><td class="w">符合（35.36）</td></tr>
-          <tr id="m-flange_pilot_d"><td>转接件：中间圆凸台的直径</td><td>31</td><td class="w">能装（图纸 31.5，立柱凹坑 Ø32；读到整毫米）</td></tr>
-          <tr id="m-flange_pilot_h"><td>转接件：圆凸台高出平面多少</td><td>2</td><td class="w">符合（2.0）</td></tr>
-          <tr id="m-d405_body"><td>D405：机身的宽、高、厚</td><td>宽 42，高 42，厚 23</td><td class="w">符合（42 × 42 × 23）</td></tr>
-          <tr id="m-d405_m3_spacing"><td>D405：背面两个 M3 螺孔的孔距</td><td>单孔内径 2，两孔最远孔壁读数 23 → 孔距 21</td><td class="w">datasheet 是 20，实测 21 ± 1。不用重量：过孔已改成长孔，孔距 19.3 ~ 21.7 都能装</td></tr>
-          <tr id="m-d405_m3_edges"><td>D405：螺孔离机身四条边多远</td><td>A 22，B 19，C 13</td><td class="w">A + B 对不上机身高度（应约 44.9），多半是 B 量到了螺丝近侧。不用重量：过孔已改成长孔，孔心到顶面 17.4 ~ 24.6 都能装，定位靠顶面贴鳍片</td></tr>
-          <tr id="m-d405_usb_side"><td>D405：USB-C 口在哪一面</td><td>是，在左侧面（从背后看）</td><td class="w">符合：竖装后 USB 口朝上前方</td></tr>
-          <tr id="m-d405_top_flat"><td>D405：顶面平不平</td><td>直（平的）</td><td class="w">符合：可以当滚转靠山面</td></tr>
-          <tr id="m-table_thickness"><td>桌子：桌面有多厚</td><td>25</td><td class="w">用 3 寸 G 型夹（开口 75 ≥ 25 + 12 + 5）</td></tr>
-          <tr id="m-wrist_plug"><td>手腕线插头：硬的那段有多长</td><td>47</td><td class="w">可以：按 47 mm 做了光线投射，插头和垂下的线在画面里 0 像素（被手腕和转接件挡住）。线要往下垂，不要往指尖方向甩</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3 class="sub">装的时候再看</h3>
-    <ul class="plain">
-      <li><strong>手腕线最小能弯多急、垂下来的那段会不会进相机画面</strong>：装好后看深度预览：画面右边缘不应该出现线。</li>
-      <li><strong>如果不用铜螺母、改用 M6×20 螺丝加六角螺母：螺丝头高度不能超过 4 mm</strong>：买螺丝时看规格（薄头内六角 DIN 7984），或用卡尺外爪量螺丝头的高度。</li>
-      <li><strong>手长时间工作后法兰转接件有多烫</strong>：用测温枪量，用来核对<a href="#material">立柱材料</a>的估算。</li>
-      <li><strong>装好后相机的实际角度</strong>：用仿真里的参考图叠在深度预览上核对轮廓。</li>
-      <li><strong>G 型夹的实际外形</strong>：夹好后看深度预览：画面里不应该出现夹子。设计按“竖梁伸出桌沿 ≤ 20 mm、上爪高出底板 ≤ 25 mm”留了 5.7° 余量；F 夹（导轨式）的导轨太高，不要用。</li>
-    </ul>
-    <div class="m-copy">
-      <button type="button" id="m-copy">复制结果</button>
-      <button type="button" id="m-clear">清空</button>
-      <span id="m-copy-msg" class="aside" aria-live="polite"></span>
-    </div>
-    <textarea id="m-out" class="m-out" rows="6" readonly hidden aria-label="复制的文本"></textarea>
-  </section>
-
   <section>
     <h2>下一步</h2>
     <p>手能连上电脑、能拖滑块动起来之后，去 <a href="start.html">只用手的入门五步</a>，从第一步开始。</p>
@@ -344,58 +229,5 @@ dof_limit_diff(in deg): [0.5 0.4 0.2 0.2 -0 -0.1 0.2 0 0 -0 0.2 0 -0.2 0.1 0.7 0
   <p>整理自 Sharpa 官方用户手册，加上我们自己装的时候踩的坑。整理于 2026-11-15。</p>
 </footer>
 
-<script>
-(function () {
-  var KEY = 'hand.measure';
-  var store = {};
-  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
-  var fields = Array.prototype.slice.call(document.querySelectorAll('#measure [data-m]'));
-  function check(el) {
-    var box = el.closest('.m-in'); var warn = box && box.querySelector('.m-warn');
-    if (!warn) return;
-    var bad = Array.prototype.some.call(box.querySelectorAll('input[data-lo], input[data-hi]'), function (i) {
-      var v = parseFloat(i.value.replace(',', '.')); if (isNaN(v)) return false;
-      var lo = parseFloat(i.dataset.lo), hi = parseFloat(i.dataset.hi);
-      var out = (!isNaN(lo) && v < lo) || (!isNaN(hi) && v > hi);
-      i.classList.toggle('m-off', out); return out;
-    });
-    warn.hidden = !bad;
-  }
-  fields.forEach(function (el) {
-    if (store[el.dataset.m] != null) el.value = store[el.dataset.m];
-    check(el);
-    el.addEventListener('input', function () { store[el.dataset.m] = el.value; save(); check(el); });
-    el.addEventListener('change', function () { store[el.dataset.m] = el.value; save(); check(el); });
-  });
-  var msg = document.getElementById('m-copy-msg'), out = document.getElementById('m-out');
-  document.getElementById('m-copy').addEventListener('click', function () {
-    var lines = [];
-    document.querySelectorAll('#measure .m-in').forEach(function (box) {
-      var parts = [];
-      box.querySelectorAll('[data-m]').forEach(function (el) {
-        var v = el.value.trim(); if (!v) return;
-        var lab = el.dataset.label;
-        var unit = el.type === 'text' && el.inputMode === 'decimal' ? ' mm' : '';
-        parts.push(lab && box.querySelectorAll('[data-m]').length > 1 ? lab + ' ' + v + unit : v + unit);
-      });
-      if (parts.length) lines.push(box.dataset.name + '：' + parts.join('，'));
-    });
-    var text = lines.length ? lines.join('\n') : '';
-    if (!text) { msg.textContent = '还没有填任何一项'; return; }
-    out.value = text; out.hidden = false;
-    function fallback() { out.select(); try { document.execCommand('copy'); msg.textContent = '已复制 ' + lines.length + ' 项'; } catch (e) { msg.textContent = '自动复制失败，请手动复制下面的文本'; } }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { msg.textContent = '已复制 ' + lines.length + ' 项'; }, fallback);
-    } else fallback();
-  });
-  document.getElementById('m-clear').addEventListener('click', function () {
-    if (!confirm('清空所有填过的读数？')) return;
-    store = {}; save();
-    fields.forEach(function (el) { el.value = ''; check(el); });
-    out.hidden = true; msg.textContent = '';
-  });
-})();
-</script>
 </body>
 </html>
