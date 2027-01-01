@@ -7,10 +7,11 @@
 - playstation/.cache/rotate_logs/rotate_sharpa_MMDD_HHMMSS.csv（+ 同名 .json、.mp4，旧记录没有 json）
   CSV 20 Hz，state==3 为策略运行；f0–f4 = 拇/食/中/无名/小，已乘 force_scale 并过阈值，原始力 = f ÷ force_scale。
 - playstation/web/rotate_model_names.json：模型文件名 → 显示名。
-- Hand-web/data/real_runs_notes.json：人工填的圈数、结果判定、备注，以及旧记录缺的参数（fill）。
+- Hand-web/data/real_runs_notes.json：人工填的圈数、结果判定、备注、哪只手（hand，不写 = 右手），以及旧记录缺的参数（fill）。
 - external/sharpa-rl-lab-il3/logs/night_1125/t3/compare.json（可选）：hand-sim 算的拇-中指尖距。
 
 输出只含数字、文件名和人工备注；不写绝对路径、主机名、hand_sn。
+本机 rotate_logs 里没有原始记录的旧条目（比如在另一台电脑上录的）照原样保留在 real_runs.json 里。
 
 录像：每条进表记录的录像压小放进 Hand-web/media/runs/<id>.mp4（+ <id>.jpg 封面），json 里存站内相对路径。
 裁到手的区域（原片 640×480 → 340×300），15 fps，H.264 crf 32，无音轨，+faststart。
@@ -168,6 +169,12 @@ def metrics(path, fs):
     return out
 
 
+def start_key(x):
+    """排序用的开始时间。旧记录的 start 没有年份（'11-23 12:55:24'），都是 2026 年的。"""
+    st = x.get('start') or ''
+    return st if re.match(r'\d{4}-', st) else '2026-' + st
+
+
 def auto_verdict(m, run_s):
     if run_s is not None and run_s < 5:
         return '太短'
@@ -221,6 +228,7 @@ def main():
         runs.append({
             'id': rid,
             'start': start,
+            'hand': note.get('hand'),   # None = 右手；左手在 real_runs_notes.json 里写 hand
             'model': names.get(model, os.path.basename(model)) if model else None,
             'object': obj,
             'force_scale': r(fs, 3) if fs is not None else None,
@@ -257,7 +265,10 @@ def main():
         if os.path.exists(mp4):
             byid[rid]['video'] = 'media/runs/' + rid + '.mp4'
             byid[rid]['video_run_s'] = off
-    runs.sort(key=lambda x: x['id'], reverse=True)
+    # 换了电脑跑本脚本时，这里没有原始记录的条目（比如工作站上录的）照原样保留，不丢
+    kept = [x for x in load(OUT, {}).get('runs', []) if x.get('id') not in byid]
+    runs += kept
+    runs.sort(key=start_key, reverse=True)   # id 是 MMDD_HHMMSS 不带年份，跨年会排错，所以按开始时间排
     out = {
         'source': 'playstation/.cache/rotate_logs/rotate_sharpa_*.csv（+ .json）',
         'fingers': FINGERS,
@@ -269,6 +280,8 @@ def main():
     os.replace(OUT + '.tmp', OUT)   # playstation 可能同时在跑，整份替换
     nv = sum(1 for x in runs if x['video'])
     msg = f'学习站历史表 {len(runs)} 条（{nv} 条有录像），新压 {new} 段录像'
+    if kept:
+        msg += f'，其中 {len(kept)} 条本机没有原始记录、照原样保留'
     if fail:
         msg += f'，{fail} 段压缩失败'
     if not ff:
